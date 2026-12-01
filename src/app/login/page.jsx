@@ -9,6 +9,7 @@ import {
   Store, UserCheck, ShieldCheck, Sparkles, Eye, EyeOff, ArrowLeft,
   KeyRound, CheckCircle2
 } from 'lucide-react';
+import ThemeToggle from '../../components/ThemeToggle';
 
 function LoginForm() {
   const router = useRouter();
@@ -62,14 +63,14 @@ function LoginForm() {
     <div className="w-full space-y-6">
 
       {redirectTarget !== '/dashboard' && (
-        <div className="bg-amber-500/10 border border-amber-500/30 text-amber-300 p-3.5 rounded-2xl text-xs flex items-center gap-2.5 animate-in fade-in">
-          <ShieldAlert className="w-4 h-4 shrink-0 text-amber-400" />
-          <span>Please sign in to access: <strong className="text-white font-mono">{redirectTarget}</strong></span>
+        <div className="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300 p-3.5 rounded-2xl text-xs flex items-center gap-2.5 animate-in fade-in">
+          <ShieldAlert className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
+          <span>Please sign in to access: <strong className="text-slate-950 dark:text-white font-mono">{redirectTarget}</strong></span>
         </div>
       )}
       {error && (
-        <div className="bg-rose-950/80 border border-rose-800 text-rose-300 p-3.5 rounded-2xl text-xs flex items-center gap-2.5 shadow-lg animate-in fade-in">
-          <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+        <div className="bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 p-3.5 rounded-2xl text-xs flex items-center gap-2.5 shadow-sm dark:shadow-lg animate-in fade-in">
+          <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 dark:text-rose-400" />
           <span className="leading-relaxed">{error}</span>
         </div>
       )}
@@ -77,39 +78,39 @@ function LoginForm() {
       {/* Email / Password Form */}
       <form onSubmit={handleLogin} className="space-y-4">
         <div>
-          <label className="block text-xs font-bold text-slate-300 mb-1.5">Email Address</label>
+          <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
           <div className="relative">
-            <Mail className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
+            <Mail className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="e.g. pooja.reactnative@gmail.com"
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-950/90 border border-slate-700/80 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 font-medium transition shadow-inner"
+              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 font-medium transition shadow-inner"
             />
           </div>
         </div>
 
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="block text-xs font-bold text-slate-300">Password</label>
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">Password</label>
             <span className="text-[11px] text-slate-500">Secured via Supabase</span>
           </div>
           <div className="relative">
-            <Lock className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
+            <Lock className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
             <input
               type={showPassword ? 'text' : 'password'}
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full pl-10 pr-10 py-2.5 bg-slate-950/90 border border-slate-700/80 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 font-medium transition shadow-inner"
+              className="w-full pl-10 pr-10 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 font-medium transition shadow-inner"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3.5 top-2.5 text-slate-500 hover:text-white transition"
+              className="absolute right-3.5 top-2.5 text-slate-400 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition"
               title={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -120,7 +121,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full py-3 mt-2 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black rounded-xl text-xs shadow-xl shadow-amber-500/20 transition flex items-center justify-center space-x-2 transform hover:-translate-y-0.5"
+          className="w-full py-3 mt-2 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black rounded-xl text-xs shadow-xl shadow-amber-500/20 transition flex items-center justify-center space-x-2 transform hover:-translate-y-0.5 disabled:opacity-60"
         >
           <span>{submitting ? 'Authenticating...' : 'Sign In to Workspace'}</span>
           <ArrowRight className="w-4 h-4" />
@@ -128,20 +129,20 @@ function LoginForm() {
       </form>
 
       {/* Helpful Hint for Sellers */}
-      <div className="bg-slate-950/80 border border-slate-800/80 p-3.5 rounded-2xl text-[11px] text-slate-400 flex items-start gap-2.5">
-        <Store className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+      <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800/80 p-3.5 rounded-2xl text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-2.5">
+        <Store className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
         <span className="leading-relaxed">
-          <strong className="text-slate-200">Affiliated Seller?</strong> Sign in with the credentials created for you by your partner Repair Shop Admin.
+          <strong className="text-slate-900 dark:text-slate-200">Affiliated Seller?</strong> Sign in with the credentials created for you by your partner Repair Shop Admin.
         </span>
       </div>
 
       {/* Customer Notice & Registration links */}
-      <div className="pt-3 space-y-2 border-t border-slate-800 text-xs text-slate-400 text-center">
+      <div className="pt-3 space-y-2 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 text-center">
         <div>
           Repair workshop owner?{' '}
           <Link
             href={`/register${redirectTarget !== '/dashboard' ? `?redirect=${encodeURIComponent(redirectTarget)}` : ''}`}
-            className="font-bold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 ml-1"
+            className="font-bold text-amber-600 dark:text-amber-400 hover:text-amber-500 dark:hover:text-amber-300 inline-flex items-center gap-1 ml-1"
           >
             <span>Register Workshop Admin</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -150,7 +151,7 @@ function LoginForm() {
 
         <div className="text-[11px] text-slate-500 pt-1">
           Customer tracking a device? No account needed.{' '}
-          <Link href="/track" className="text-blue-400 hover:text-blue-300 font-bold inline-flex items-center gap-0.5 ml-1">
+          <Link href="/track" className="text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 font-bold inline-flex items-center gap-0.5 ml-1">
             <span>Track Repair Live</span>
             <ArrowRight className="w-3 h-3" />
           </Link>
@@ -163,22 +164,36 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950 relative overflow-hidden transition-colors duration-200">
 
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-amber-500/10 blur-[120px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-indigo-500/10 blur-[120px] pointer-events-none rounded-full" />
+      {/* Subtle studio dot grid & background ambient lighting */}
+      <div className="absolute inset-0 bg-studio-grid pointer-events-none opacity-60" />
+      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-amber-500/15 dark:bg-amber-500/10 blur-[120px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-indigo-500/15 dark:bg-indigo-500/10 blur-[120px] pointer-events-none rounded-full" />
 
       {/* Header */}
-      <header className="px-6 py-4 border-b border-slate-800/80 bg-slate-950/60 backdrop-blur-md relative z-20">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link href="/" className="inline-flex items-center space-x-2.5 text-xs text-slate-400 hover:text-white transition">
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Home</span>
-          </Link>
-          <div className="flex items-center space-x-2 text-[11px] text-slate-400">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Supabase Live Connection</span>
+      <header className="px-4 sm:px-6 py-3.5 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/70 backdrop-blur-xl relative z-20 transition-colors duration-200">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+          <div className="flex items-center gap-4">
+            <Link href="/" className="inline-flex items-center space-x-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition">
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to Home</span>
+            </Link>
+            <div className="hidden sm:flex items-center gap-2 pl-4 border-l border-slate-200 dark:border-slate-800">
+              <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-slate-950 shadow-sm">
+                <Wrench className="w-3.5 h-3.5" />
+              </div>
+              <span className="font-black text-sm tracking-tight text-slate-900 dark:text-white">
+                SmartFix<span className="text-amber-500">Hub</span>
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:flex items-center space-x-2 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
+              <span>Supabase Live Connection</span>
+            </div>
+            <ThemeToggle />
           </div>
         </div>
       </header>
@@ -190,52 +205,52 @@ export default function LoginPage() {
           {/* LEFT COLUMN: BRAND STORY & QUICK ACCESS */}
           <div className="lg:col-span-6 space-y-8 text-center lg:text-left">
 
-            <div className="inline-flex items-center space-x-2 bg-slate-900 border border-slate-800 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-300 shadow-md">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <div className="inline-flex items-center space-x-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-xs dark:shadow-md">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
               <span>SmartFix Hub Platform Access</span>
             </div>
 
             <div className="space-y-3">
-              <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-5xl font-black text-slate-950 dark:text-white tracking-tight leading-tight">
                 Welcome Back to Your{' '}
-                <span className="bg-gradient-to-r from-amber-400 via-orange-400 to-indigo-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-amber-500 via-orange-500 to-indigo-500 dark:from-amber-400 dark:via-orange-400 dark:to-indigo-400 bg-clip-text text-transparent">
                   Repair Workspace
                 </span>
               </h1>
-              <p className="text-sm sm:text-base text-slate-400 max-w-lg leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-lg mx-auto lg:mx-0 leading-relaxed">
                 Log in to access your role-based dashboard, track live device tickets, manage customer referrals, and settle 2% commissions seamlessly.
               </p>
             </div>
 
             {/* Quick Role Badges */}
             <div className="space-y-3 pt-2 text-left max-w-md mx-auto lg:mx-0">
-              <div className="flex items-center space-x-3 bg-slate-900/60 border border-slate-800/80 p-3 rounded-2xl">
-                <div className="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-xs">
+                <div className="w-8 h-8 rounded-xl bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                   <Wrench className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-white">Repair Shop Admin</div>
-                  <div className="text-[11px] text-slate-400">Diagnosis, parts billing, work order dispatch &amp; seller payouts</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Repair Shop Admin</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">Diagnosis, parts billing, work order dispatch &amp; seller payouts</div>
                 </div>
               </div>
 
-              <div className="flex items-center space-x-3 bg-slate-900/60 border border-slate-800/80 p-3 rounded-2xl">
-                <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-xs">
+                <div className="w-8 h-8 rounded-xl bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                   <Store className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-white">Affiliated Accessory Seller</div>
-                  <div className="text-[11px] text-slate-400">Refer walk-in device repairs &amp; track 2% commission balance</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Affiliated Accessory Seller</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">Refer walk-in device repairs &amp; track 2% commission balance</div>
                 </div>
               </div>
 
-              <div className="flex items-center space-x-3 bg-slate-900/60 border border-slate-800/80 p-3 rounded-2xl">
-                <div className="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-xs">
+                <div className="w-8 h-8 rounded-xl bg-blue-500/15 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                   <UserCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-white">Customer &amp; Device Owner</div>
-                  <div className="text-[11px] text-slate-400">View real-time diagnostic progress &amp; itemized repair invoice</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Customer &amp; Device Owner</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">View real-time diagnostic progress &amp; itemized repair invoice</div>
                 </div>
               </div>
             </div>
@@ -244,21 +259,21 @@ export default function LoginPage() {
 
           {/* RIGHT COLUMN: LOGIN CARD */}
           <div className="lg:col-span-6 w-full max-w-lg mx-auto">
-            <div className="bg-slate-900/90 border border-slate-800/90 rounded-3xl p-6 sm:p-9 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+            <div className="bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 sm:p-9 shadow-xl dark:shadow-2xl backdrop-blur-xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-bl-full pointer-events-none" />
 
               <div className="mb-6 space-y-1">
-                <div className="flex items-center space-x-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">
+                <div className="flex items-center space-x-2 text-amber-600 dark:text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">
                   <KeyRound className="w-4 h-4" />
                   <span>Secure Sign-In</span>
                 </div>
-                <h2 className="text-2xl font-black text-white">Sign In to Account</h2>
-                <p className="text-xs text-slate-400">
+                <h2 className="text-2xl font-black text-slate-950 dark:text-white">Sign In to Account</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Enter your verified email and password to continue
                 </p>
               </div>
 
-              <Suspense fallback={<div className="p-12 text-center text-xs text-slate-400">Loading sign in form...</div>}>
+              <Suspense fallback={<div className="p-12 text-center text-xs text-slate-500 dark:text-slate-400">Loading sign in form...</div>}>
                 <LoginForm />
               </Suspense>
 
@@ -269,10 +284,10 @@ export default function LoginPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 bg-slate-950 py-6 text-xs text-slate-500 text-center flex flex-col sm:flex-row items-center justify-center gap-2">
+      <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950 py-6 px-4 text-xs text-slate-500 text-center flex flex-col sm:flex-row items-center justify-center gap-2 relative z-10 transition-colors duration-200">
         <span>SmartFix Hub &bull; Hyperlocal Mobile Repair &amp; 2% Referral Platform &bull; Powered by Next.js &amp; Supabase</span>
         <span className="hidden sm:inline">&bull;</span>
-        <Link href="/super-admin/login" className="text-slate-600 hover:text-purple-400 text-[11px] transition">
+        <Link href="/super-admin/login" className="text-slate-500 dark:text-slate-600 hover:text-purple-600 dark:hover:text-purple-400 text-[11px] font-medium transition">
           Restricted Super Admin Portal
         </Link>
       </footer>
