@@ -89,7 +89,7 @@ export function getProductImage(product) {
 }
 
 export function formatWhatsAppPhone(phone) {
-  if (!phone) return '919845011223';
+  if (!phone) return '917224009337';
   let clean = String(phone).replace(/[^0-9]/g, '');
   // Strip leading 0 if 11 digits (e.g. 09845011223)
   if (clean.length === 11 && clean.startsWith('0')) {
@@ -108,8 +108,8 @@ export function getWhatsAppInquiryUrl(params = {}) {
   const shopLabel = params.shopName || 'Partner Store';
   const brandLabel = params.brand ? ` (${params.brand})` : '';
 
-  const message = 
-`Hello ${shopLabel}! 👋
+  const message =
+    `Hello ${shopLabel}! 👋
 I found your product on *SmartFix Hub Marketplace*:
 
 📦 *${params.productName || 'Product'}*${brandLabel}
@@ -193,7 +193,7 @@ export function getWhatsAppRepairTrackingUrl({
   const cleanStatus = status || 'Job Registered / In Inspection';
 
   const message =
-`📱 *SMARTFIX HUB • REPAIR ACKNOWLEDGMENT*
+    `📱 *SMARTFIX HUB • REPAIR ACKNOWLEDGMENT*
 ━━━━━━━━━━━━━━━━━━━━
 
 Hello *${customerName || 'Valued Customer'}* 👋,
@@ -233,7 +233,7 @@ export function getWhatsAppAdminRepairAlertUrl({
   sellerPhone,
   notes,
 }) {
-  const targetPhone = formatWhatsAppPhone(adminPhone || '919845011223');
+  const targetPhone = formatWhatsAppPhone(adminPhone || '917224009337');
   const cleanTicket = String(ticketId || '').trim().toUpperCase();
   const trackUrl = typeof window !== 'undefined'
     ? `${window.location.origin}/track?ticket=${cleanTicket}`
@@ -252,7 +252,7 @@ export function getWhatsAppAdminRepairAlertUrl({
   const formattedNotes = formatIntakeNotesForWhatsApp(notes);
 
   const message =
-`🚨 *NEW REPAIR JOB ALERT* 🚨
+    `🚨 *NEW REPAIR JOB ALERT* 🚨
 *SmartFix Workshop Dispatch*
 ━━━━━━━━━━━━━━━━━━━━
 
@@ -366,7 +366,7 @@ export function getWhatsAppSuperAdminRegistrationAlertUrl({
   const targetPhone = formatWhatsAppPhone(
     superAdminPhone ||
     (typeof process !== 'undefined' ? process.env.NEXT_PUBLIC_SUPER_ADMIN_PHONE : null) ||
-    '919845011223'
+    '917224009337'
   );
 
   const superAdminUrl = typeof window !== 'undefined'
@@ -378,7 +378,7 @@ export function getWhatsAppSuperAdminRegistrationAlertUrl({
     : new Date().toLocaleString('en-IN');
 
   const message =
-`🔔 *NEW WORKSHOP REGISTRATION ALERT* 🔔
+    `🔔 *NEW WORKSHOP REGISTRATION ALERT* 🔔
 *SmartFix Platform Governance*
 ━━━━━━━━━━━━━━━━━━━━
 

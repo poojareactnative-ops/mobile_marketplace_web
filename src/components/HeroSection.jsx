@@ -692,7 +692,7 @@ export default function HeroSection() {
             </Link>
 
             <a
-              href="https://wa.me/919845011223"
+              href="https://wa.me/917224009337"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-5 py-3 rounded-2xl

@@ -690,7 +690,7 @@ export default function SellerPage() {
                                   )}
                                   <a
                                     href={getWhatsAppAdminRepairAlertUrl({
-                                      adminPhone: job.admin_phone || assignedAdmin?.phone || user?.adminPhone || '+91 98450 11223',
+                                      adminPhone: job.admin_phone || assignedAdmin?.phone || user?.adminPhone || '+91 7224009337',
                                       ticketId: job.ticket_id,
                                       customerName: job.customer_name,
                                       customerPhone: job.customer_phone,
@@ -1320,7 +1320,7 @@ export default function SellerPage() {
             onSubmit={handleCreateReferral}
             currentSeller={user}
             sellerUser={user}
-            adminPhone={assignedAdmin?.phone || user?.adminPhone || '+91 98450 11223'}
+            adminPhone={assignedAdmin?.phone || user?.adminPhone || '+91 7224009337'}
           />
 
           {/* ============================================================== */}

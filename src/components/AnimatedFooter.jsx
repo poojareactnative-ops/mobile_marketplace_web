@@ -117,8 +117,8 @@ export default function AnimatedFooter() {
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                <a href="tel:+919845011223" className="hover:text-amber-400 transition text-slate-300 font-medium">
-                  +91 98450 11223
+                <a href="tel:+917224009337" className="hover:text-amber-400 transition text-slate-300 font-medium">
+                  +91 7224009337
                 </a>
               </p>
               <p className="flex items-center gap-2">
@@ -154,7 +154,7 @@ export default function AnimatedFooter() {
 
               {/* WhatsApp Community Icon */}
               <a
-                href="https://wa.me/919845011223"
+                href="https://wa.me/917224009337"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp Community"

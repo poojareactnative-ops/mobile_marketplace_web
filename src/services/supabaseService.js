@@ -31,8 +31,8 @@ export const supabaseService = {
     const rawImages = Array.isArray(referralData.images)
       ? referralData.images.filter(Boolean)
       : referralData.image_url
-      ? [referralData.image_url]
-      : [];
+        ? [referralData.image_url]
+        : [];
     const primaryImageUrl = rawImages[0] || referralData.image_url || null;
 
     // Resolve assigned Workshop / Admin Phone for WhatsApp alerts
@@ -45,7 +45,7 @@ export const supabaseService = {
           adminPhone = s[0].phone;
           if (!shopName) shopName = s[0].name;
         }
-      } catch (e) {}
+      } catch (e) { }
     }
     if (!adminPhone && referralData.adminId) {
       try {
@@ -53,10 +53,10 @@ export const supabaseService = {
         if (Array.isArray(p) && p[0]) {
           adminPhone = p[0].phone;
         }
-      } catch (e) {}
+      } catch (e) { }
     }
     if (!adminPhone) {
-      adminPhone = '+91 98450 11223';
+      adminPhone = '+91 7224009337';
     }
 
     // Append intake photos to notes for guaranteed storage even if DB columns aren't migrated
@@ -97,7 +97,7 @@ export const supabaseService = {
         message: `${newJob.seller_name || 'Partner Seller'} referred ${newJob.customer_name}'s ${newJob.device_brand} ${newJob.device_model}. Issue: ${newJob.problem_description}.`,
         recipientRole: 'ADMIN',
       });
-    } catch (e) {}
+    } catch (e) { }
 
     try {
       const res = await supabaseRest('repair_jobs', {
@@ -302,7 +302,7 @@ export const supabaseService = {
             body: updates,
           });
           if (Array.isArray(row) && row[0]) updatedRows.push(row[0]);
-        } catch (e) {}
+        } catch (e) { }
       }
     }
 
@@ -315,7 +315,7 @@ export const supabaseService = {
             method: 'PATCH',
             body: { commission_status: 'PAID', paid_at: now },
           });
-        } catch (e) {}
+        } catch (e) { }
       }
     }
 
@@ -331,7 +331,7 @@ export const supabaseService = {
         recipientRole: 'SELLER',
         recipientId: sellerId,
       });
-    } catch (e) {}
+    } catch (e) { }
 
     return {
       success: true,
@@ -1025,8 +1025,8 @@ export const supabaseService = {
 
       return adminsList.map((admin) => {
         const ownedShop = shopByOwner[admin.id] || null;
-        const adminJobs = jobsList.filter(j => 
-          (j.admin_id === admin.id) || 
+        const adminJobs = jobsList.filter(j =>
+          (j.admin_id === admin.id) ||
           (ownedShop && j.shop_id === ownedShop.id)
         );
         const completedJobs = adminJobs.filter(j => j.status === 'COMPLETED');

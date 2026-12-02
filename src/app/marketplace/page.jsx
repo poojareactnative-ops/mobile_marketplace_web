@@ -507,7 +507,7 @@ export default function MarketplacePage() {
                   type="tel"
                   value={newProduct.sellerPhone}
                   onChange={(e) => setNewProduct({ ...newProduct, sellerPhone: e.target.value })}
-                  placeholder="e.g. +91 98450 11223 (Customer queries will route directly here)"
+                  placeholder="e.g. +91 7224009337 (Customer queries will route directly here)"
                   className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-amber-500"
                 />
                 <span className="text-[10px] text-slate-500">

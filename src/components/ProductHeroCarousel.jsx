@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { 
-  ChevronLeft, ChevronRight, Sparkles, Tag, ShoppingBag, 
+import {
+  ChevronLeft, ChevronRight, Sparkles, Tag, ShoppingBag,
   Store, MapPin, ArrowRight, CheckCircle2, ShieldCheck, Star
 } from 'lucide-react';
 import { supabaseService } from '../services/supabaseService';
@@ -26,12 +26,12 @@ const SHOWCASE_PRODUCTS = [
     ],
     features: ['65W Fast Charging', 'Dual Port (Type-C + USB-A)', 'Surge & Temperature Protection'],
     stock: 15,
-    seller_phone: '919845011223',
+    seller_phone: '917224009337',
     uploader_name: 'SmartFix Accessories',
     shop: {
       name: 'SmartFix Accessories',
       address: 'Main Commercial Galleria, Shop #4',
-      phone: '+91 98450 11223',
+      phone: '+91 7224009337',
       rating: '4.9',
     },
     theme: 'amber',
@@ -229,35 +229,35 @@ export default function ProductHeroCarousel() {
   };
 
   const themeStyle = getThemeStyles(currentProduct.theme);
-  const sellerPhone = currentProduct.seller_phone || currentProduct.phone || currentProduct.shop?.phone || '919845011223';
+  const sellerPhone = currentProduct.seller_phone || currentProduct.phone || currentProduct.shop?.phone || '917224009337';
   const sellerName = currentProduct.uploader_name || currentProduct.seller?.name || currentProduct.shop?.name || 'Verified Seller';
   const isRealProduct = currentProduct.id && !String(currentProduct.id).startsWith('showcase-');
 
   return (
-    <div 
+    <div
       className="w-full relative overflow-hidden bg-slate-950 border-b border-slate-800/80 bg-studio-grid selection:bg-amber-500 selection:text-slate-950"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Background Animated Glow Spotlights */}
-      <div 
-        className={`absolute -top-32 -left-32 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none transition-all duration-1000 ${themeStyle.glow}`} 
+      <div
+        className={`absolute -top-32 -left-32 w-[34rem] h-[34rem] rounded-full blur-[140px] pointer-events-none transition-all duration-1000 ${themeStyle.glow}`}
       />
-      <div 
-        className="absolute top-1/2 right-0 w-[30rem] h-[30rem] bg-indigo-600/10 rounded-full blur-[130px] pointer-events-none" 
+      <div
+        className="absolute top-1/2 right-0 w-[30rem] h-[30rem] bg-indigo-600/10 rounded-full blur-[130px] pointer-events-none"
       />
 
       {/* Main Full-Width Hero Container */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
-        
+
         {/* Slides Track */}
         <div className="relative min-h-[460px] sm:min-h-[420px] flex items-center">
-          
+
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
+
             {/* Left Content Column (7 Cols on desktop) */}
             <div className="lg:col-span-7 space-y-6 text-left">
-              
+
               {/* Badges & Status Row */}
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-black bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-lg shadow-orange-500/20">
@@ -313,7 +313,7 @@ export default function ProductHeroCarousel() {
               {currentProduct.features && (
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   {currentProduct.features.map((feat, idx) => (
-                    <div 
+                    <div
                       key={idx}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-slate-200 font-semibold"
                     >
@@ -373,9 +373,9 @@ export default function ProductHeroCarousel() {
 
             {/* Right Column: High-End Cinematic Product Showcase Card (5 Cols on desktop) */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              
+
               <div className={`w-full max-w-md bento-card rounded-3xl p-5 sm:p-6 shadow-2xl border transition duration-500 relative overflow-hidden ${themeStyle.cardAccent}`}>
-                
+
                 {/* Glow ribbon */}
                 <div className="absolute top-0 right-0 w-36 h-36 bg-gradient-to-br from-white/10 to-transparent rounded-bl-full pointer-events-none" />
 
@@ -432,11 +432,10 @@ export default function ProductHeroCarousel() {
                           key={idx}
                           type="button"
                           onClick={() => setActiveImageIdx(idx)}
-                          className={`relative w-12 h-12 rounded-xl overflow-hidden border-2 transition shrink-0 ${
-                            idx === activeImageIdx
-                              ? 'border-amber-400 shadow-md scale-105'
-                              : 'border-slate-800 hover:border-slate-600 opacity-60 hover:opacity-100'
-                          }`}
+                          className={`relative w-12 h-12 rounded-xl overflow-hidden border-2 transition shrink-0 ${idx === activeImageIdx
+                            ? 'border-amber-400 shadow-md scale-105'
+                            : 'border-slate-800 hover:border-slate-600 opacity-60 hover:opacity-100'
+                            }`}
                         >
                           <img src={img} alt={`thumb-${idx}`} className="w-full h-full object-cover" />
                         </button>
@@ -508,19 +507,17 @@ export default function ProductHeroCarousel() {
                   key={prod.id || idx}
                   type="button"
                   onClick={() => setCurrentIndex(idx)}
-                  className={`text-left p-2.5 rounded-xl transition duration-300 relative overflow-hidden group ${
-                    isActive
-                      ? 'bg-slate-900 border border-slate-700/80 shadow-lg'
-                      : 'hover:bg-slate-900/40 border border-transparent'
-                  }`}
+                  className={`text-left p-2.5 rounded-xl transition duration-300 relative overflow-hidden group ${isActive
+                    ? 'bg-slate-900 border border-slate-700/80 shadow-lg'
+                    : 'hover:bg-slate-900/40 border border-transparent'
+                    }`}
                 >
                   {/* Progress Line */}
-                  <div 
-                    className={`absolute bottom-0 left-0 h-0.5 transition-all duration-300 ${
-                      isActive 
-                        ? 'w-full bg-gradient-to-r from-amber-400 to-emerald-400' 
-                        : 'w-0 group-hover:w-full bg-slate-700'
-                    }`} 
+                  <div
+                    className={`absolute bottom-0 left-0 h-0.5 transition-all duration-300 ${isActive
+                      ? 'w-full bg-gradient-to-r from-amber-400 to-emerald-400'
+                      : 'w-0 group-hover:w-full bg-slate-700'
+                      }`}
                   />
 
                   <div className="flex items-center justify-between text-[11px] font-bold">
