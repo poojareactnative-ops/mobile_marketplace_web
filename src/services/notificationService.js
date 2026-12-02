@@ -49,12 +49,20 @@ class NotificationService {
       is_read: false,
     };
 
-    // Keep immediate in-memory cache for ultra-fast UI response
-    const cachedAlert = {
+    const res = await supabaseRest('notifications', {
+      method: 'POST',
+      body: newAlert,
+    });
+
+    const saved = Array.isArray(res) && res[0] ? res[0] : {
       id: `alert-${Date.now()}`,
       created_at: new Date().toISOString(),
-      read: false,
       ...newAlert,
+    };
+
+    const cachedAlert = {
+      ...saved,
+      read: Boolean(saved.is_read),
     };
     this.memoryCache = [cachedAlert, ...this.memoryCache].slice(0, 50);
 
@@ -65,16 +73,7 @@ class NotificationService {
       window.dispatchEvent(new CustomEvent('smartfix_new_notification', { detail: cachedAlert }));
     }
 
-    try {
-      const res = await supabaseRest('notifications', {
-        method: 'POST',
-        body: newAlert,
-      });
-      return Array.isArray(res) && res[0] ? res[0] : cachedAlert;
-    } catch (e) {
-      console.warn('Database notification insert notice:', e.message);
-      return cachedAlert;
-    }
+    return saved;
   }
 
   // 2. Fetch all notifications from Supabase
@@ -115,14 +114,10 @@ class NotificationService {
       window.dispatchEvent(new CustomEvent('smartfix_notifications_read'));
     }
 
-    try {
-      await supabaseRest('notifications?is_read=eq.false', {
-        method: 'PATCH',
-        body: { is_read: true },
-      });
-    } catch (e) {
-      // ignore
-    }
+    await supabaseRest('notifications?is_read=eq.false', {
+      method: 'PATCH',
+      body: { is_read: true },
+    });
   }
 
   // 5. Clear all notifications
@@ -132,13 +127,9 @@ class NotificationService {
       window.dispatchEvent(new CustomEvent('smartfix_notifications_read'));
     }
 
-    try {
-      await supabaseRest('notifications', {
-        method: 'DELETE',
-      });
-    } catch (e) {
-      // ignore
-    }
+    await supabaseRest('notifications?id=not.is.null', {
+      method: 'DELETE',
+    });
   }
 }
 

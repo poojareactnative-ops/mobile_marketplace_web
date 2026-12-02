@@ -176,8 +176,24 @@ CREATE TABLE IF NOT EXISTS products (
     price NUMERIC(12, 2) NOT NULL,
     stock INTEGER NOT NULL DEFAULT 0,
     image_url TEXT,
+    images TEXT[] NOT NULL DEFAULT '{}',
+    description TEXT,
+    seller_phone TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'products' AND column_name = 'images') THEN
+        ALTER TABLE products ADD COLUMN images TEXT[] NOT NULL DEFAULT '{}';
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'products' AND column_name = 'description') THEN
+        ALTER TABLE products ADD COLUMN description TEXT;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'products' AND column_name = 'seller_phone') THEN
+        ALTER TABLE products ADD COLUMN seller_phone TEXT;
+    END IF;
+END $$;
 
 -- ====================================================================
 -- TABLE 6: OFFERS (Promotional Discounts)
@@ -197,12 +213,12 @@ CREATE TABLE IF NOT EXISTS offers (
 -- ====================================================================
 CREATE TABLE IF NOT EXISTS inquiries (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    item_type TEXT NOT NULL CHECK (item_type IN ('PRODUCT', 'OFFER', 'REPAIR')),
+    item_type TEXT NOT NULL CHECK (item_type IN ('PRODUCT', 'OFFER', 'REPAIR', 'REMINDER')),
     item_id TEXT,
     item_title TEXT NOT NULL,
     shop_id UUID REFERENCES shops(id) ON DELETE SET NULL,
     shop_name TEXT,
-    owner_role TEXT NOT NULL CHECK (owner_role IN ('ADMIN', 'SELLER')),
+    owner_role TEXT NOT NULL CHECK (owner_role IN ('ADMIN', 'SELLER', 'SUPER_ADMIN')),
     customer_name TEXT NOT NULL,
     customer_phone TEXT NOT NULL,
     message TEXT,

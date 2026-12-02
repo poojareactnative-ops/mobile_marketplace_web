@@ -5,7 +5,6 @@ import Navbar from '../components/Navbar';
 import HeroSection from '../components/HeroSection';
 import HowItWorksSection from '../components/HowItWorksSection';
 import ComingSoonSection from '../components/ComingSoonSection';
-import NearbyMarketplace from '../components/NearbyMarketplace';
 import AnimatedFooter from '../components/AnimatedFooter';
 
 export default function LandingPage() {
@@ -24,10 +23,7 @@ export default function LandingPage() {
       {/* 4. UPCOMING COMING SOON MODULES */}
       <ComingSoonSection />
 
-      {/* 5. VERIFIED PARTNER MARKETPLACE */}
-      <NearbyMarketplace />
-
-      {/* 6. ANIMATED WAVING FOOTER (Matching Reference Design) */}
+      {/* 5. ANIMATED WAVING FOOTER (Matching Reference Design) */}
       <AnimatedFooter />
 
     </div>

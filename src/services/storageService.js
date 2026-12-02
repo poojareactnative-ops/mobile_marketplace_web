@@ -1,7 +1,6 @@
 import { supabase } from '../lib/supabase';
 
 const PRIMARY_BUCKET = 'product-images';
-const FALLBACK_BUCKET = 'products';
 
 /**
  * Upload a single product image file to Supabase Storage
@@ -33,13 +32,13 @@ export async function uploadProductImageFile(file, options = {}) {
   const randomSuffix = Math.random().toString(36).substring(2, 8);
   const filePath = `${folder}/${timestamp}_${randomSuffix}_${baseName}.${cleanExt}`;
 
-  let targetBucket = requestedBucket;
+  const targetBucket = requestedBucket;
 
   if (!supabase || !supabase.storage) {
     throw new Error('Supabase storage client is initializing. Please try again.');
   }
 
-  let uploadResult = await supabase.storage
+  const uploadResult = await supabase.storage
     .from(targetBucket)
     .upload(filePath, file, {
       cacheControl: '3600',
@@ -47,27 +46,11 @@ export async function uploadProductImageFile(file, options = {}) {
       contentType: file.type || 'image/jpeg',
     });
 
-  // If primary bucket failed (e.g. Bucket not found), try fallback bucket
-  if (uploadResult.error) {
-    console.warn(`[Supabase Storage] Upload to bucket "${targetBucket}" failed:`, uploadResult.error.message);
-
-    if (targetBucket !== FALLBACK_BUCKET) {
-      targetBucket = FALLBACK_BUCKET;
-      uploadResult = await supabase.storage
-        .from(targetBucket)
-        .upload(filePath, file, {
-          cacheControl: '3600',
-          upsert: true,
-          contentType: file.type || 'image/jpeg',
-        });
-    }
-  }
-
   if (uploadResult.error) {
     const msg = uploadResult.error.message || 'Storage upload error';
     if (msg.toLowerCase().includes('bucket not found')) {
       throw new Error(
-        `Supabase storage bucket "${requestedBucket}" was not found. Please create the public bucket "${PRIMARY_BUCKET}" in your Supabase Dashboard or run the provided SQL.`
+        `Supabase storage bucket "${targetBucket}" was not found. Please create the public bucket "${PRIMARY_BUCKET}" in your Supabase Dashboard.`
       );
     }
     throw new Error(`Upload failed: ${msg}`);
@@ -131,16 +114,4 @@ export async function uploadMultipleProductImages(fileList, options = {}, onProg
   }
 
   return results;
-}
-
-/**
- * Fallback helper: Convert File to base64 Data URL
- */
-export function fileToDataUrl(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = (error) => reject(error);
-    reader.readAsDataURL(file);
-  });
 }

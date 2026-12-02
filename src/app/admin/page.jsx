@@ -14,7 +14,7 @@ import RoleGuard from '../../components/RoleGuard';
 import { supabaseService } from '../../services/supabaseService';
 import { useAuth } from '../../context/AuthContext';
 import { getWhatsAppRepairTrackingUrl, getRepairJobImages } from '../../utils/productImages';
-import { uploadProductImageFile, fileToDataUrl } from '../../services/storageService';
+import { uploadProductImageFile } from '../../services/storageService';
 import {
   Wrench, Store, Clock, UserPlus, CheckCircle2, Phone, Mail,
   MessageSquare, Plus, Search, Filter, RefreshCw, AlertCircle,
@@ -32,14 +32,13 @@ export default function AdminPage() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // Active Tab
-  const [activeTab, setActiveTab] = useState('REPAIRS'); // 'REPAIRS' | 'COMMISSIONS' | 'SELLERS' | 'INQUIRIES' | 'MARKETPLACE'
+  const [activeTab, setActiveTab] = useState('REPAIRS'); // 'REPAIRS' | 'COMMISSIONS' | 'SELLERS' | 'INQUIRIES'
 
   // Data states
   const [jobs, setJobs] = useState([]);
   const [commissions, setCommissions] = useState({ data: [], summary: {} });
   const [sellers, setSellers] = useState([]);
   const [inquiries, setInquiries] = useState([]);
-  const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Filters & Search
@@ -83,10 +82,8 @@ export default function AdminPage() {
         const uploaded = await uploadProductImageFile(file, { folder: 'repair_intake' });
         if (uploaded?.url) newUrls.push(uploaded.url);
       } catch (err) {
-        try {
-          const dataUrl = await fileToDataUrl(file);
-          newUrls.push(dataUrl);
-        } catch (convErr) {}
+        console.error('Photo upload failed:', err.message);
+        alert(err.message || 'Failed to upload photo to Supabase Storage.');
       }
     }
     setDirectTicketPhotos((prev) => [...prev, ...newUrls]);
@@ -98,18 +95,16 @@ export default function AdminPage() {
   const loadData = useCallback(async () => {
     try {
       setLoading(true);
-      const [j, c, s, inq, prods] = await Promise.all([
+      const [j, c, s, inq] = await Promise.all([
         supabaseService.getRepairJobs({ adminId: user?.id }),
         supabaseService.getCommissions({ adminId: user?.id }),
         supabaseService.getAffiliatedSellers(user?.id),
         supabaseService.getInquiries({ ownerRole: 'ADMIN' }),
-        supabaseService.getProducts(),
       ]);
       setJobs(j || []);
       setCommissions(c || { data: [], summary: {} });
       setSellers(s || []);
       setInquiries(inq || []);
-      setProducts((prods || []).filter(p => p.uploader_role === 'ADMIN'));
     } catch (err) {
       console.error('Failed to load admin repair jobs:', err);
     } finally {
@@ -260,13 +255,6 @@ export default function AdminPage() {
       icon: MessageSquare,
       count: inquiries.length,
       countClass: inquiries.length > 0 ? 'bg-blue-500/20 text-blue-300' : 'bg-slate-800 text-slate-400',
-    },
-    {
-      id: 'MARKETPLACE',
-      label: 'Products Catalog',
-      icon: ShoppingBag,
-      count: products.length,
-      countClass: 'bg-slate-800 text-slate-400',
     },
   ];
 
@@ -1142,53 +1130,6 @@ export default function AdminPage() {
                     ))}
                   </div>
                 )}
-              </div>
-            )}
-
-            {/* TAB CONTENT 5: SHOP MARKETPLACE CATALOG */}
-            {activeTab === 'MARKETPLACE' && (
-              <div className="space-y-6 animate-in fade-in duration-300">
-                <div className="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl flex items-center justify-between">
-                  <div>
-                    <h3 className="font-extrabold text-white text-base">Shop Marketplace Products</h3>
-                    <p className="text-xs text-slate-400 mt-1">
-                      Manage mobile accessories visible to customers across the public marketplace.
-                    </p>
-                  </div>
-                  <Link
-                    href="/marketplace"
-                    className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-amber-400 rounded-xl text-xs font-bold transition flex items-center gap-1.5"
-                  >
-                    <span>Go to Public Marketplace</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-
-                {/* Products */}
-                <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4">
-                  <h4 className="font-bold text-white text-sm flex items-center gap-2 border-b border-slate-800 pb-3">
-                    <ShoppingBag className="w-4 h-4 text-emerald-400" />
-                    <span>My Uploaded Products ({products.length})</span>
-                  </h4>
-
-                  {products.length === 0 ? (
-                    <div className="p-8 text-center text-slate-500 text-xs">No products uploaded yet.</div>
-                  ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {products.map(p => (
-                        <div key={p.id} className="p-3 bg-slate-950 rounded-2xl border border-slate-800 flex items-center justify-between text-xs">
-                          <div>
-                            <div className="font-bold text-white">{p.name}</div>
-                            <div className="text-[11px] text-slate-400">{p.brand} &bull; ₹{p.price}</div>
-                          </div>
-                          <span className="text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                            {p.stock} in stock
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
               </div>
             )}
 

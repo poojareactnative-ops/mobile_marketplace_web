@@ -60,11 +60,11 @@ export default function AboutMePage() {
             </Link>
 
             <Link
-              href="/marketplace"
+              href="/track"
               className="px-7 py-4 bg-white hover:bg-slate-50 dark:bg-slate-900/90 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-amber-600 dark:text-amber-400 font-bold rounded-2xl text-sm transition flex items-center space-x-2 shadow-sm dark:shadow-lg backdrop-blur-md transform hover:-translate-y-0.5"
             >
               <Store className="w-4 h-4 text-amber-500 dark:text-amber-400" />
-              <span>Browse Products Catalog</span>
+              <span>Track Live Repair</span>
             </Link>
           </div>
 
@@ -357,7 +357,7 @@ export default function AboutMePage() {
             Ready to Explore the Platform?
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-            Discover verified repair services, browse genuine accessories, or log in as a shop partner to start earning 2% referrals.
+            Track live device repairs, refer repair jobs as a shop partner, or join the workshop network to start earning 2% referrals.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -365,13 +365,13 @@ export default function AboutMePage() {
               href="/"
               className="px-6 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-xl text-xs shadow-md transition transform hover:-translate-y-0.5"
             >
-              Go to Home &amp; Shop Deals
+              Go to Home
             </Link>
             <Link
-              href="/marketplace"
+              href="/track"
               className="px-6 py-3.5 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-emerald-600 dark:text-emerald-400 font-bold rounded-xl text-xs transition shadow-xs transform hover:-translate-y-0.5"
             >
-              Browse Products Catalog
+              Track Repair Live
             </Link>
             <Link
               href="/login"
@@ -399,8 +399,8 @@ export default function AboutMePage() {
               Home
             </Link>
             <span>&bull;</span>
-            <Link href="/marketplace" className="hover:text-slate-900 dark:hover:text-slate-200 transition">
-              Marketplace
+            <Link href="/track" className="hover:text-slate-900 dark:hover:text-slate-200 transition">
+              Track Repair
             </Link>
             <span>&bull;</span>
             <Link href="/aboutme" className="hover:text-amber-500 dark:hover:text-amber-400 transition text-amber-600 dark:text-amber-400 font-semibold">

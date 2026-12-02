@@ -10,28 +10,19 @@ import ImageLightboxModal from '../../components/ImageLightboxModal';
 import RoleGuard from '../../components/RoleGuard';
 import { supabaseService } from '../../services/supabaseService';
 import { useAuth } from '../../context/AuthContext';
-import MultiImageUploader from '../../components/MultiImageUploader';
-import { getProductImages, getProductImage, getWhatsAppInquiryUrl, getWhatsAppRepairTrackingUrl, getWhatsAppAdminRepairAlertUrl, getRepairJobImages, POPULAR_PRESET_IMAGES } from '../../utils/productImages';
+import { getWhatsAppRepairTrackingUrl, getWhatsAppAdminRepairAlertUrl, getRepairJobImages } from '../../utils/productImages';
 import {
   Store, CheckCircle2, Smartphone, Search, AlertCircle, MessageSquare, Phone, Plus,
-  RefreshCw, IndianRupee, ShoppingBag, Trash2, ArrowRight,
+  RefreshCw, IndianRupee, ArrowRight,
   ShieldCheck, KeyRound, AlertTriangle,
   UserCheck, Lock, Eye, EyeOff, Wrench
 } from 'lucide-react';
-
-const CATEGORIES = [
-  'Chargers & Cables',
-  'Cases & Covers',
-  'Screen Protectors',
-  'Power Banks',
-  'Audio',
-];
 
 export default function SellerPage() {
   const { user, isDefaultPassword, updatePassword } = useAuth();
 
   // Active Tab
-  const [activeTab, setActiveTab] = useState('REFERRALS'); // 'REFERRALS' | 'COMMISSIONS' | 'PRODUCTS' | 'INQUIRIES' | 'TRACKER' | 'PROFILE'
+  const [activeTab, setActiveTab] = useState('REFERRALS'); // 'REFERRALS' | 'COMMISSIONS' | 'INQUIRIES' | 'TRACKER' | 'PROFILE'
 
   // Reset Default Password Modal State
   const [isResetPasswordOpen, setIsResetPasswordOpen] = useState(false);
@@ -61,7 +52,6 @@ export default function SellerPage() {
   const [jobs, setJobs] = useState([]);
   const [commissions, setCommissions] = useState({ data: [], summary: {} });
   const [inquiries, setInquiries] = useState([]);
-  const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Filters & Search
@@ -71,19 +61,6 @@ export default function SellerPage() {
   // Modals state
   const [isReferralOpen, setIsReferralOpen] = useState(false);
   const [isPayoutModalOpen, setIsPayoutModalOpen] = useState(false);
-  const [isAddProductOpen, setIsAddProductOpen] = useState(false);
-  const [newProduct, setNewProduct] = useState({
-    name: '',
-    brand: '',
-    category: 'Chargers & Cables',
-    price: '',
-    stock: '',
-    image_url: '',
-    images: [],
-    sellerPhone: user?.phone || '',
-    description: '',
-  });
-  const [productLoading, setProductLoading] = useState(false);
 
   // Dedicated Ticket tracker state
   const [ticketInput, setTicketInput] = useState('');
@@ -102,16 +79,14 @@ export default function SellerPage() {
   const loadData = useCallback(async () => {
     try {
       setLoading(true);
-      const [list, comm, inq, prods] = await Promise.all([
+      const [list, comm, inq] = await Promise.all([
         supabaseService.getRepairJobs({ sellerId: user?.id }),
         supabaseService.getCommissions({ sellerId: user?.id }),
         supabaseService.getInquiries({ ownerRole: 'SELLER' }),
-        supabaseService.getProducts(),
       ]);
       setJobs(list || []);
       setCommissions(comm || { data: [], summary: {} });
       setInquiries(inq || []);
-      setProducts((prods || []).filter(p => p.uploader_name === user?.shopName || p.seller_id === user?.id));
 
       // Resolve assigned Admin Workshop profile / phone
       let adminData = null;
@@ -148,61 +123,6 @@ export default function SellerPage() {
     });
     await loadData();
     return res;
-  };
-
-  // Handle Add Product
-  const handleAddProduct = async (e) => {
-    e.preventDefault();
-    if (!newProduct.name || !newProduct.price) {
-      alert('Please fill in product name and price');
-      return;
-    }
-
-    try {
-      setProductLoading(true);
-      await supabaseService.addProduct({
-        ...newProduct,
-        sellerId: user?.id,
-        shopId: user?.shopId || null,
-        sellerPhone: newProduct.sellerPhone || user?.phone || null,
-        uploaderName: user?.shopName || user?.name || 'Accessory Partner',
-        uploaderRole: 'SELLER',
-      });
-      setIsAddProductOpen(false);
-      setNewProduct({ name: '', brand: '', category: 'Chargers & Cables', price: '', stock: '', image_url: '', images: [], sellerPhone: user?.phone || '', description: '' });
-      await loadData();
-      alert('Product published to marketplace successfully!');
-    } catch (err) {
-      alert('Error adding product: ' + err.message);
-    } finally {
-      setProductLoading(false);
-    }
-  };
-
-  const handleOpenAddProduct = () => {
-    setNewProduct({
-      name: '',
-      brand: '',
-      category: 'Chargers & Cables',
-      price: '',
-      stock: '',
-      image_url: '',
-      images: [],
-      sellerPhone: user?.phone || '',
-      description: '',
-    });
-    setIsAddProductOpen(true);
-  };
-
-  // Handle Delete Product
-  const handleDeleteProduct = async (id) => {
-    if (!confirm('Are you sure you want to remove this product from your inventory?')) return;
-    try {
-      await supabaseService.deleteProduct(id);
-      await loadData();
-    } catch (err) {
-      alert('Error: ' + err.message);
-    }
   };
 
   // Dedicated Ticket tracking
@@ -340,7 +260,7 @@ export default function SellerPage() {
                   {user?.shopName || user?.name || 'Partner Accessory Store'} &mdash; Partner Workbench
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-400 max-w-2xl leading-relaxed">
-                  Refer walk-in customers with damaged phones to your affiliated repair hub, track repair progress, earn strictly 2% on completed billings, and manage your accessory catalog.
+                  Refer walk-in customers with damaged phones to your affiliated repair hub, track repair progress, and earn strictly 2% on completed billings.
                 </p>
                 {user?.shopName && (
                   <div className="text-xs text-amber-400 font-semibold pt-1">
@@ -373,7 +293,7 @@ export default function SellerPage() {
             </div>
 
             {/* Quick Metrics Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-6 mt-6 border-t border-slate-800/80">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-6 mt-6 border-t border-slate-800/80">
               <div className="bg-slate-950/70 border border-slate-800/80 p-3.5 rounded-2xl">
                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total 2% Earned</div>
                 <div className="text-xl font-black text-emerald-400 mt-1">₹{totalCommissionEarned.toLocaleString('en-IN')}</div>
@@ -397,11 +317,6 @@ export default function SellerPage() {
               <div className="bg-slate-950/70 border border-slate-800/80 p-3.5 rounded-2xl">
                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Completed Repairs</div>
                 <div className="text-xl font-black text-teal-400 mt-1">{completedJobsCount}</div>
-              </div>
-
-              <div className="bg-slate-950/70 border border-slate-800/80 p-3.5 rounded-2xl">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Store Products</div>
-                <div className="text-xl font-black text-purple-400 mt-1">{products.length}</div>
               </div>
             </div>
           </div>
@@ -430,18 +345,6 @@ export default function SellerPage() {
               <IndianRupee className="w-4 h-4" />
               <span>2% Earnings Ledger</span>
               <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-950/40">₹{pendingCommission}</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('PRODUCTS')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition ${activeTab === 'PRODUCTS'
-                ? 'bg-emerald-600 text-white shadow-md font-black'
-                : 'text-slate-400 hover:text-white'
-                }`}
-            >
-              <ShoppingBag className="w-4 h-4" />
-              <span>My Store Inventory</span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-950/40">{products.length}</span>
             </button>
 
             <button
@@ -690,7 +593,7 @@ export default function SellerPage() {
                                   )}
                                   <a
                                     href={getWhatsAppAdminRepairAlertUrl({
-                                      adminPhone: job.admin_phone || assignedAdmin?.phone || user?.adminPhone || '+91 7224009337',
+                                      adminPhone: job.admin_phone || assignedAdmin?.phone || user?.adminPhone || '',
                                       ticketId: job.ticket_id,
                                       customerName: job.customer_name,
                                       customerPhone: job.customer_phone,
@@ -830,134 +733,7 @@ export default function SellerPage() {
           )}
 
           {/* ============================================================== */}
-          {/* TAB 3: STORE ACCESSORY PRODUCTS CATALOG                         */}
-          {/* ============================================================== */}
-          {activeTab === 'PRODUCTS' && (
-            <div className="space-y-4 animate-in fade-in duration-300">
-              <div className="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h3 className="font-extrabold text-white text-base">My Store Accessory Products</h3>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Products listed here are shown to marketplace customers with instant WhatsApp inquiry.
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleOpenAddProduct}
-                  className="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl text-xs shadow transition flex items-center gap-1.5 shrink-0"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>+ Upload New Accessory</span>
-                </button>
-              </div>
-
-              {products.length === 0 ? (
-                <div className="bg-slate-900 border border-slate-800 rounded-3xl p-12 text-center text-slate-500 space-y-3">
-                  <ShoppingBag className="w-10 h-10 mx-auto text-slate-700" />
-                  <div className="text-sm font-bold text-slate-300">No products uploaded yet</div>
-                  <p className="text-xs text-slate-500 max-w-md mx-auto">
-                    Start publishing chargers, tempered glass, cables, or phone cases to attract customers in your neighborhood.
-                  </p>
-                  <button
-                    onClick={handleOpenAddProduct}
-                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition"
-                  >
-                    Upload First Product
-                  </button>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {products.map((p) => (
-                    <div key={p.id} className="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-3xl p-5 shadow-lg flex flex-col justify-between space-y-3 transition overflow-hidden">
-                      <div className="space-y-3">
-                        {/* Product Thumbnail */}
-                        <div className="relative w-full h-40 rounded-2xl overflow-hidden bg-slate-950 border border-slate-800">
-                          <img
-                            src={getProductImage(p)}
-                            alt={p.name}
-                            className="w-full h-full object-cover"
-                            loading="lazy"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60" />
-                          <span className="absolute top-2.5 left-2.5 text-[10px] font-bold text-slate-300 uppercase bg-slate-950/90 px-2 py-0.5 rounded-lg border border-slate-700 backdrop-blur-sm">
-                            {p.category}
-                          </span>
-                          <span className="absolute top-2.5 right-2.5 text-[10px] text-emerald-400 font-bold bg-slate-950/90 px-2 py-0.5 rounded-full border border-emerald-500/30 backdrop-blur-sm">
-                            ● {p.stock} In Stock
-                          </span>
-                          {getProductImages(p).length > 1 && (
-                            <span className="absolute bottom-2.5 right-2.5 text-[9px] font-black text-slate-200 bg-slate-950/90 px-2 py-0.5 rounded-full border border-slate-700 backdrop-blur-sm">
-                              📷 {getProductImages(p).length} photos
-                            </span>
-                          )}
-                        </div>
-
-                        <div>
-                          <div className="text-[11px] text-amber-400 font-semibold">{p.brand || 'Accessories'}</div>
-                          <Link href={`/products/${p.id}`} className="hover:underline">
-                            <h4 className="font-extrabold text-white text-base mt-0.5 leading-snug line-clamp-1 hover:text-emerald-400 transition">
-                              {p.name}
-                            </h4>
-                          </Link>
-                        </div>
-
-                        <div className="text-2xl font-black text-white pt-1">
-                          ₹{Number(p.price).toLocaleString('en-IN')}
-                        </div>
-                      </div>
-
-                      {/* Action buttons */}
-                      <div className="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          {/* Test WhatsApp Inquiry Button */}
-                          <a
-                            href={getWhatsAppInquiryUrl({
-                              phone: p.seller_phone || user?.phone,
-                              productName: p.name,
-                              price: p.price,
-                              shopName: user?.shopName,
-                              brand: p.brand,
-                            })}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-2.5 py-1.5 bg-[#25D366]/20 hover:bg-[#25D366] text-[#25D366] hover:text-slate-950 font-bold rounded-xl text-[11px] transition flex items-center gap-1 border border-[#25D366]/30 shadow-sm"
-                            title="Test WhatsApp customer inquiry link"
-                          >
-                            <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
-                              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.06-2.222-.572-1.828-.757-3.003-2.617-3.094-2.738-.09-.122-.74-1.024-.74-1.953 0-.929.479-1.386.65-1.577.171-.191.373-.239.498-.239.125 0 .25.002.359.007.114.005.267-.043.418.32.155.373.53 1.293.576 1.388.046.096.077.208.016.331-.061.123-.092.2-.183.308-.092.107-.193.24-.275.322-.093.093-.19.194-.082.38.109.186.483.797 1.036 1.29 0.713.636 1.314.833 1.5.926.186.093.295.077.404-.047.109-.123.468-.544.592-.73.125-.187.25-.156.421-.093.171.062 1.089.513 1.276.607.187.094.312.14.359.219.046.078.046.452-.098.857z" />
-                            </svg>
-                            <span>WhatsApp Preview</span>
-                          </a>
-
-                          {/* Live Product Link */}
-                          <Link
-                            href={`/products/${p.id}`}
-                            className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-[11px] transition flex items-center gap-1"
-                          >
-                            <span>View Live</span>
-                            <ArrowRight className="w-3 h-3" />
-                          </Link>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteProduct(p.id)}
-                          className="text-rose-400 hover:text-rose-300 transition p-1.5 rounded-lg hover:bg-rose-500/10"
-                          title="Delete Product"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* ============================================================== */}
-          {/* TAB 4: CUSTOMER INQUIRIES & LEADS                               */}
+          {/* TAB 3: CUSTOMER INQUIRIES & LEADS                               */}
           {/* ============================================================== */}
           {activeTab === 'INQUIRIES' && (
             <div className="space-y-4 animate-in fade-in duration-300">
@@ -1320,150 +1096,9 @@ export default function SellerPage() {
             onSubmit={handleCreateReferral}
             currentSeller={user}
             sellerUser={user}
-            adminPhone={assignedAdmin?.phone || user?.adminPhone || '+91 7224009337'}
+            adminPhone={assignedAdmin?.phone || user?.adminPhone || ''}
           />
 
-          {/* ============================================================== */}
-          {/* MODAL 2: ADD ACCESSORY PRODUCT                                  */}
-          {/* ============================================================== */}
-          {isAddProductOpen && (
-            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95">
-                <div className="flex justify-between items-center border-b border-slate-800 pb-3">
-                  <div>
-                    <h3 className="text-base font-extrabold text-white">Upload New Accessory Product</h3>
-                    <p className="text-xs text-slate-400 mt-0.5">Publish products to customers within walking distance</p>
-                  </div>
-                  <button onClick={() => setIsAddProductOpen(false)} className="text-slate-400 hover:text-white text-xl font-bold">&times;</button>
-                </div>
-
-                <form onSubmit={handleAddProduct} className="space-y-3 text-xs">
-                  <div>
-                    <label className="block font-bold text-slate-300 mb-1">Product Title</label>
-                    <input
-                      type="text"
-                      required
-                      value={newProduct.name}
-                      onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })}
-                      placeholder="e.g. 65W GaN Fast Charger"
-                      className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block font-bold text-slate-300 mb-1">Brand</label>
-                      <input
-                        type="text"
-                        required
-                        value={newProduct.brand}
-                        onChange={(e) => setNewProduct({ ...newProduct, brand: e.target.value })}
-                        placeholder="e.g. Anker / Spigen"
-                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500"
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-bold text-slate-300 mb-1">Category</label>
-                      <select
-                        value={newProduct.category}
-                        onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
-                        className="w-full px-3 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500"
-                      >
-                        {CATEGORIES.map(c => (
-                          <option key={c} value={c}>{c}</option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block font-bold text-slate-300 mb-1">Selling Price (₹)</label>
-                      <input
-                        type="number"
-                        required
-                        min="1"
-                        value={newProduct.price}
-                        onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })}
-                        placeholder="999"
-                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-bold focus:outline-none focus:border-emerald-500"
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-bold text-slate-300 mb-1">Stock Quantity</label>
-                      <input
-                        type="number"
-                        required
-                        min="1"
-                        value={newProduct.stock}
-                        onChange={(e) => setNewProduct({ ...newProduct, stock: e.target.value })}
-                        placeholder="15"
-                        className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-bold focus:outline-none focus:border-emerald-500"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Seller WhatsApp Number */}
-                  <div>
-                    <label className="block font-bold text-slate-300 mb-1 flex items-center justify-between">
-                      <span>WhatsApp Phone Number</span>
-                      <span className="text-[10px] text-emerald-400 font-semibold">Customer chats land here</span>
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={newProduct.sellerPhone}
-                      onChange={(e) => setNewProduct({ ...newProduct, sellerPhone: e.target.value })}
-                      placeholder="e.g. 9876543210 (10 digits)"
-                      className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-mono focus:outline-none focus:border-emerald-500 text-xs"
-                    />
-                  </div>
-
-                  {/* Multi-Image Uploader (Supabase Storage & Multiple Photos) */}
-                  <MultiImageUploader
-                    images={newProduct.images}
-                    onChange={(updatedImages) =>
-                      setNewProduct({
-                        ...newProduct,
-                        images: updatedImages,
-                        image_url: updatedImages[0] || '',
-                      })
-                    }
-                    maxImages={6}
-                  />
-
-                  {/* Product Description */}
-                  <div>
-                    <label className="block font-bold text-slate-300 mb-1">Product Description (Optional)</label>
-                    <textarea
-                      rows="2"
-                      value={newProduct.description}
-                      onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })}
-                      placeholder="Details on compatibility, material, fast charging wattage..."
-                      className="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-emerald-500 text-xs"
-                    />
-                  </div>
-
-                  <div className="flex justify-end gap-2 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setIsAddProductOpen(false)}
-                      className="px-4 py-2 rounded-xl text-slate-400 hover:bg-slate-800 font-bold"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={productLoading}
-                      className="px-5 py-2 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg"
-                    >
-                      {productLoading ? 'Publishing...' : 'Publish Product'}
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          )}
 
           {/* ============================================================== */}
           {/* MODAL 3: RESET DEFAULT PASSWORD POPUP (TRIGGERED ON LOGIN)     */}

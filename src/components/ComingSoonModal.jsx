@@ -12,6 +12,8 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { supabaseService } from '../services/supabaseService';
+import { notificationService } from '../services/notificationService';
 
 export const COMING_SOON_FEATURES = {
   FAULT: {
@@ -38,9 +40,12 @@ export default function ComingSoonModal({ feature, onClose }) {
   const { user } = useAuth();
   const [reminderEmail, setReminderEmail] = useState('');
   const [reminderSet, setReminderSet] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     if (!feature) return;
+    setSubmitError('');
     if (user?.email) {
       setReminderEmail(user.email);
     }
@@ -62,31 +67,63 @@ export default function ComingSoonModal({ feature, onClose }) {
 
   const isFault = feature.type === 'FAULT';
 
-  const handleSetReminder = (e) => {
+  const handleSetReminder = async (e) => {
     e.preventDefault();
-    if (!reminderEmail.trim()) return;
+    const cleanEmail = reminderEmail.trim();
+    if (!cleanEmail) return;
 
     try {
-      const existing = JSON.parse(localStorage.getItem('smartfix_feature_reminders') || '[]');
-      const normalizedEmail = reminderEmail.trim().toLowerCase();
-      const duplicate = existing.some(
-        (item) =>
-          item.feature === feature.title &&
-          item.email?.toLowerCase() === normalizedEmail
-      );
-      if (!duplicate) {
-        existing.push({
-          email: reminderEmail.trim(),
-          feature: feature.title,
-          date: new Date().toISOString(),
-        });
-        localStorage.setItem('smartfix_feature_reminders', JSON.stringify(existing));
-      }
-    } catch {
-      // Ignore storage failures in restricted browser contexts
-    }
+      setSubmitting(true);
+      setSubmitError('');
 
-    setReminderSet(true);
+      await supabaseService.submitCustomerInquiry({
+        itemType: 'REMINDER',
+        itemId: feature.type,
+        itemTitle: feature.title,
+        shopName: 'SmartFix Platform',
+        ownerRole: 'SUPER_ADMIN',
+        customerName: user?.name || cleanEmail,
+        customerPhone: user?.phone || cleanEmail,
+        message: `Launch reminder requested for ${feature.title} (${cleanEmail}).`,
+      });
+
+      try {
+        await notificationService.addNotificationAlert({
+          type: 'FEATURE_REMINDER',
+          title: `🔔 Launch Reminder Request: ${feature.title}`,
+          message: `${cleanEmail} requested a launch notification for ${feature.title}.`,
+          recipientRole: 'SUPER_ADMIN',
+        });
+      } catch (notifErr) {
+        console.warn('Reminder notification warning:', notifErr.message);
+      }
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('smartfix_feature_reminders') || '[]');
+        const normalizedEmail = cleanEmail.toLowerCase();
+        const duplicate = existing.some(
+          (item) =>
+            item.feature === feature.title &&
+            item.email?.toLowerCase() === normalizedEmail
+        );
+        if (!duplicate) {
+          existing.push({
+            email: cleanEmail,
+            feature: feature.title,
+            date: new Date().toISOString(),
+          });
+          localStorage.setItem('smartfix_feature_reminders', JSON.stringify(existing));
+        }
+      } catch {
+        // Ignore browser storage errors in private mode; DB record already saved
+      }
+
+      setReminderSet(true);
+    } catch (err) {
+      setSubmitError(err.message || 'Could not save launch reminder. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -167,6 +204,11 @@ export default function ComingSoonModal({ feature, onClose }) {
             </div>
           ) : (
             <form onSubmit={handleSetReminder} className="space-y-2">
+              {submitError && (
+                <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+                  {submitError}
+                </p>
+              )}
               <div className="flex gap-2">
                 <input
                   type="email"
@@ -178,9 +220,10 @@ export default function ComingSoonModal({ feature, onClose }) {
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-xl text-xs shadow-md transition whitespace-nowrap"
+                  disabled={submitting}
+                  className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-xl text-xs shadow-md transition whitespace-nowrap disabled:opacity-60"
                 >
-                  Remind Me
+                  {submitting ? 'Saving...' : 'Remind Me'}
                 </button>
               </div>
               <p className="text-[10px] text-slate-400">

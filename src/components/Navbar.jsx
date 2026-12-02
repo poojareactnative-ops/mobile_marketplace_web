@@ -50,7 +50,6 @@ export default function Navbar() {
 
   const navLinks = [
     { href: '/', label: 'Home', icon: null },
-    { href: '/marketplace', label: 'Products', icon: ShoppingBag },
     { href: '/track', label: 'Track Repair', icon: Search },
     { href: '/aboutme', label: 'About', icon: User },
   ];
@@ -170,14 +169,6 @@ export default function Navbar() {
                           )}
                         </Link>
                       )}
-                      <Link
-                        href="/marketplace"
-                        onClick={() => setShowUserMenu(false)}
-                        className="w-full text-left px-3 py-2 rounded-xl text-xs text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition flex items-center gap-2 font-medium"
-                      >
-                        <ShoppingBag className="w-3.5 h-3.5 text-emerald-500" />
-                        <span>Products</span>
-                      </Link>
 
                       {/* Common Fault Solutions (Coming Soon) */}
                       <button
@@ -238,11 +229,11 @@ export default function Navbar() {
                   Sign In
                 </Link>
                 <Link
-                  href="/#nearby"
+                  href="/register"
                   className="px-3.5 py-1.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-xl text-xs shadow-md transition flex items-center space-x-1"
                 >
                   <Sparkles className="w-3 h-3" />
-                  <span>Shop Deals</span>
+                  <span>Register Workshop</span>
                 </Link>
               </div>
             )}
@@ -381,12 +372,12 @@ export default function Navbar() {
                   Sign In
                 </Link>
                 <Link
-                  href="/#nearby"
+                  href="/register"
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full py-2.5 px-3 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black rounded-xl text-xs text-center shadow-md transition flex items-center justify-center gap-1"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Shop Deals</span>
+                  <span>Register Shop</span>
                 </Link>
               </div>
             ) : (

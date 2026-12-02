@@ -679,7 +679,7 @@ export default function HeroSection() {
           {/* CTA Buttons (Touch-friendly & full-width friendly on mobile) */}
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 max-w-sm mx-auto lg:mx-0">
             <Link
-              href="/marketplace"
+              href="/track"
               className="w-full sm:w-auto px-5 py-3 rounded-2xl
                 bg-slate-950 hover:bg-slate-800
                 dark:bg-white dark:hover:bg-slate-100
@@ -687,8 +687,8 @@ export default function HeroSection() {
                 text-xs font-extrabold transition shadow-md
                 flex items-center justify-center gap-2 transform active:scale-95"
             >
-              <ShoppingBag className="w-4 h-4" />
-              <span>Shop Accessories</span>
+              <Search className="w-4 h-4" />
+              <span>Track Repair Live</span>
             </Link>
 
             <a

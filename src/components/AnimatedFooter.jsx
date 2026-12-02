@@ -83,13 +83,8 @@ export default function AnimatedFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/#nearby" className="hover:text-white transition duration-150 inline-block">
-                  Repair Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/marketplace" className="hover:text-white transition duration-150 inline-block">
-                  Accessories Marketplace
+                <Link href="/register" className="hover:text-white transition duration-150 inline-block">
+                  Register Workshop
                 </Link>
               </li>
               <li>
@@ -173,15 +168,6 @@ export default function AnimatedFooter() {
               >
                 <Camera className="w-4 h-4" />
               </a>
-
-              {/* Shopping Bag Icon */}
-              <Link
-                href="/marketplace"
-                aria-label="Marketplace Store"
-                className="w-9 h-9 rounded-full border border-zinc-800 hover:border-amber-500/40 bg-zinc-950/60 hover:bg-amber-500/10 text-slate-400 hover:text-amber-400 flex items-center justify-center transition hover:scale-105"
-              >
-                <ShoppingBag className="w-4 h-4" />
-              </Link>
             </div>
 
             <div className="pt-2 text-[11px] text-zinc-500">

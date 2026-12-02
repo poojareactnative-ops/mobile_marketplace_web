@@ -25,7 +25,7 @@ const STEPS = [
   {
     step: '03',
     title: 'Walk-In or Fast Pickup',
-    description: 'Visit the local store in 5 minutes for express 45-minute repair diagnostics or pick up genuine chargers, cables, and screen protectors.',
+    description: 'Visit your verified repair lab for express 45-minute diagnostics, live status milestones, and warranty-backed device pickup.',
     icon: Wrench,
     accent: 'cyan',
   },

@@ -7,7 +7,7 @@ import {
   X, Copy, Check, Sparkles, User, Phone, IndianRupee, ArrowRight, Wrench
 } from 'lucide-react';
 import { getWhatsAppRepairTrackingUrl, getWhatsAppAdminRepairAlertUrl } from '../utils/productImages';
-import { uploadProductImageFile, fileToDataUrl } from '../services/storageService';
+import { uploadProductImageFile } from '../services/storageService';
 
 // Popular Indian smartphone brands for quick 1-tap mobile selection
 const POPULAR_BRANDS = ['Apple', 'Samsung', 'OnePlus', 'Xiaomi', 'Vivo', 'Realme', 'Oppo', 'Other'];
@@ -54,7 +54,14 @@ export default function SellerReferralModal({
 
   useEffect(() => {
     if (createdJob) {
-      setTargetAdminPhone(createdJob.admin_phone || adminPhone || sellerUser?.adminPhone || currentSeller?.adminPhone || '+91 7224009337');
+      setTargetAdminPhone(
+        createdJob.admin_phone ||
+          adminPhone ||
+          sellerUser?.adminPhone ||
+          currentSeller?.adminPhone ||
+          process.env.NEXT_PUBLIC_SUPER_ADMIN_PHONE ||
+          ''
+      );
     }
   }, [createdJob, adminPhone, sellerUser, currentSeller]);
 
@@ -90,13 +97,7 @@ export default function SellerReferralModal({
           newUrls.push(uploaded.url);
         }
       } catch (err) {
-        console.warn('Direct upload failed, using Data URL fallback:', err.message);
-        try {
-          const dataUrl = await fileToDataUrl(file);
-          newUrls.push(dataUrl);
-        } catch (convErr) {
-          console.error('File conversion failed:', convErr);
-        }
+        setError(err.message || 'Failed to upload photo to Supabase Storage.');
       }
     }
 
@@ -367,7 +368,7 @@ export default function SellerReferralModal({
 
                   <a
                     href={getWhatsAppAdminRepairAlertUrl({
-                      adminPhone: targetAdminPhone || createdJob.admin_phone || adminPhone || seller?.adminPhone || '+91 7224009337',
+                      adminPhone: targetAdminPhone || createdJob.admin_phone || adminPhone || seller?.adminPhone || '',
                       ticketId: createdJob.ticket_id,
                       customerName: createdJob.customer_name,
                       customerPhone: createdJob.customer_phone,

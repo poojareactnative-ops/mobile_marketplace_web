@@ -3,13 +3,22 @@
  * Works seamlessly with both @supabase/supabase-js and pure REST/PostgREST
  */
 
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+
+function assertSupabaseConfigured() {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    throw new Error(
+      'Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.'
+    );
+  }
+}
 
 let supabaseClient = null;
 
 export function getSupabase() {
   if (supabaseClient) return supabaseClient;
+  assertSupabaseConfigured();
   try {
     const { createClient } = require('@supabase/supabase-js');
     if (createClient) {
@@ -35,6 +44,7 @@ export const supabase = new Proxy({}, {
  * Universal PostgREST REST client wrapper for Supabase
  */
 export async function supabaseRest(endpoint, options = {}) {
+  assertSupabaseConfigured();
   const method = options.method || 'GET';
   const headers = {
     'apikey': SUPABASE_ANON_KEY,

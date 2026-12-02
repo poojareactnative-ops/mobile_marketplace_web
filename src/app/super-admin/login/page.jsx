@@ -32,10 +32,10 @@ function SuperAdminLoginForm() {
     }
   }, [loading, isAuthenticated, role, router, redirectTarget]);
 
-  // Quick fill helper for platform test
+  // Quick fill helper for platform test (matches schema.sql seed)
   const handleQuickFill = () => {
     setEmail('superadmin@smartfix.com');
-    setPassword('SuperAdmin@123');
+    setPassword('Admin@123');
     setError('');
   };
 

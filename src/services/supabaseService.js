@@ -14,13 +14,8 @@ export const supabaseService = {
     if (filter.sellerId) endpoint += `&seller_id=eq.${filter.sellerId}`;
     if (filter.status) endpoint += `&status=eq.${filter.status}`;
 
-    try {
-      const data = await supabaseRest(endpoint);
-      return Array.isArray(data) ? data : [];
-    } catch (e) {
-      console.error('Supabase getRepairJobs error:', e.message);
-      return [];
-    }
+    const data = await supabaseRest(endpoint);
+    return Array.isArray(data) ? data : [];
   },
 
   // 2. Create Repair Referral by Seller or Admin Walk-In
@@ -39,31 +34,17 @@ export const supabaseService = {
     let adminPhone = referralData.adminPhone || null;
     let shopName = referralData.shopName || null;
     if (!adminPhone && referralData.shopId) {
-      try {
-        const s = await supabaseRest(`shops?id=eq.${referralData.shopId}&select=phone,name`);
-        if (Array.isArray(s) && s[0]) {
-          adminPhone = s[0].phone;
-          if (!shopName) shopName = s[0].name;
-        }
-      } catch (e) { }
+      const s = await supabaseRest(`shops?id=eq.${referralData.shopId}&select=phone,name`);
+      if (Array.isArray(s) && s[0]) {
+        adminPhone = s[0].phone || null;
+        if (!shopName) shopName = s[0].name;
+      }
     }
     if (!adminPhone && referralData.adminId) {
-      try {
-        const p = await supabaseRest(`profiles?id=eq.${referralData.adminId}&select=phone,name`);
-        if (Array.isArray(p) && p[0]) {
-          adminPhone = p[0].phone;
-        }
-      } catch (e) { }
-    }
-    if (!adminPhone) {
-      adminPhone = '+91 7224009337';
-    }
-
-    // Append intake photos to notes for guaranteed storage even if DB columns aren't migrated
-    let combinedNotes = referralData.notes || '';
-    if (rawImages.length > 0) {
-      const photosTag = `[Intake Photos]: ${JSON.stringify(rawImages)}`;
-      combinedNotes = combinedNotes ? `${combinedNotes} ${photosTag}` : photosTag;
+      const p = await supabaseRest(`profiles?id=eq.${referralData.adminId}&select=phone,name`);
+      if (Array.isArray(p) && p[0]) {
+        adminPhone = p[0].phone || null;
+      }
     }
 
     const newJob = {
@@ -86,8 +67,13 @@ export const supabaseService = {
       commission_status: 'NOT_APPLICABLE',
       image_url: primaryImageUrl,
       images: rawImages,
-      notes: combinedNotes || null,
+      notes: referralData.notes || null,
     };
+
+    const res = await supabaseRest('repair_jobs', {
+      method: 'POST',
+      body: newJob,
+    });
 
     // Trigger Admin in-app notification alert
     try {
@@ -97,49 +83,18 @@ export const supabaseService = {
         message: `${newJob.seller_name || 'Partner Seller'} referred ${newJob.customer_name}'s ${newJob.device_brand} ${newJob.device_model}. Issue: ${newJob.problem_description}.`,
         recipientRole: 'ADMIN',
       });
-    } catch (e) { }
-
-    try {
-      const res = await supabaseRest('repair_jobs', {
-        method: 'POST',
-        body: newJob,
-      });
-
-      const saved = Array.isArray(res) && res[0] ? res[0] : newJob;
-      return {
-        ...saved,
-        images: rawImages,
-        image_url: primaryImageUrl,
-        admin_phone: adminPhone,
-        shop_name: shopName,
-      };
-    } catch (postErr) {
-      if (
-        postErr.message &&
-        (postErr.message.includes('image_url') ||
-          postErr.message.includes('images') ||
-          postErr.message.includes('42703') ||
-          postErr.message.includes('PGRST204'))
-      ) {
-        console.warn('repair_jobs missing image columns in database, retrying with fallback notes:', postErr.message);
-        const fallbackJob = { ...newJob };
-        delete fallbackJob.image_url;
-        delete fallbackJob.images;
-        const res = await supabaseRest('repair_jobs', {
-          method: 'POST',
-          body: fallbackJob,
-        });
-        const saved = Array.isArray(res) && res[0] ? res[0] : fallbackJob;
-        return {
-          ...saved,
-          images: rawImages,
-          image_url: primaryImageUrl,
-          admin_phone: adminPhone,
-          shop_name: shopName,
-        };
-      }
-      throw postErr;
+    } catch (e) {
+      console.warn('Notification dispatch warning:', e.message);
     }
+
+    const saved = Array.isArray(res) && res[0] ? res[0] : newJob;
+    return {
+      ...saved,
+      images: Array.isArray(saved.images) ? saved.images : rawImages,
+      image_url: saved.image_url || primaryImageUrl,
+      admin_phone: adminPhone,
+      shop_name: shopName,
+    };
   },
 
   // 3. Admin updates repair status
@@ -183,48 +138,29 @@ export const supabaseService = {
       updated_at: new Date().toISOString(),
     };
 
-    // 2. Update repair job in Supabase
-    try {
-      await supabaseRest(`repair_jobs?id=eq.${jobId}`, {
-        method: 'PATCH',
-        body: updates,
-      });
-    } catch (patchErr) {
-      if (patchErr.message && (patchErr.message.includes('platform_fee') || patchErr.message.includes('42703') || patchErr.message.includes('PGRST204'))) {
-        console.warn('repair_jobs missing platform_fee columns, retrying without them:', patchErr.message);
-        const fallbackUpdates = { ...updates };
-        delete fallbackUpdates.platform_fee_percent;
-        delete fallbackUpdates.platform_fee_amount;
-        await supabaseRest(`repair_jobs?id=eq.${jobId}`, {
-          method: 'PATCH',
-          body: fallbackUpdates,
-        });
-      } else {
-        throw patchErr;
-      }
-    }
+    // 2. Update repair job directly in Supabase
+    await supabaseRest(`repair_jobs?id=eq.${jobId}`, {
+      method: 'PATCH',
+      body: updates,
+    });
 
     // 3. Insert into repair_commissions ledger if job was referred by a seller
     if (hasSeller) {
-      try {
-        await supabaseRest('repair_commissions', {
-          method: 'POST',
-          body: {
-            repair_job_id: jobId,
-            ticket_id: currentJob.ticket_id,
-            shop_id: currentJob.shop_id || null,
-            admin_id: currentJob.admin_id || null,
-            seller_id: currentJob.seller_id,
-            seller_name: currentJob.seller_name || 'Seller',
-            final_repair_amount: amount,
-            commission_percent: 2.0,
-            commission_amount: sellerCommission,
-            status: 'PENDING',
-          },
-        });
-      } catch (err) {
-        console.warn('Commission ledger insert notice:', err.message);
-      }
+      await supabaseRest('repair_commissions', {
+        method: 'POST',
+        body: {
+          repair_job_id: jobId,
+          ticket_id: currentJob.ticket_id,
+          shop_id: currentJob.shop_id || null,
+          admin_id: currentJob.admin_id || null,
+          seller_id: currentJob.seller_id,
+          seller_name: currentJob.seller_name || 'Seller',
+          final_repair_amount: amount,
+          commission_percent: 2.0,
+          commission_amount: sellerCommission,
+          status: 'PENDING',
+        },
+      });
     }
 
     // 4. Notify Super Admin of 1% Platform Tech Fee Accrual
@@ -284,39 +220,20 @@ export const supabaseService = {
       updated_at: now,
     };
 
-    let updatedRows = [];
-    try {
-      const idFilter = `(${commissionIds.join(',')})`;
-      const res = await supabaseRest(`repair_commissions?id=in.${idFilter}`, {
-        method: 'PATCH',
-        body: updates,
-      });
-      updatedRows = Array.isArray(res) ? res : [];
-    } catch (err) {
-      console.warn('Batch in-filter failed, settling individually:', err.message);
-      // Fallback: update individually
-      for (const id of commissionIds) {
-        try {
-          const row = await supabaseRest(`repair_commissions?id=eq.${id}`, {
-            method: 'PATCH',
-            body: updates,
-          });
-          if (Array.isArray(row) && row[0]) updatedRows.push(row[0]);
-        } catch (e) { }
-      }
-    }
+    const idFilter = `(${commissionIds.join(',')})`;
+    const res = await supabaseRest(`repair_commissions?id=in.${idFilter}`, {
+      method: 'PATCH',
+      body: updates,
+    });
+    const updatedRows = Array.isArray(res) ? res : [];
 
-    // Also update associated repair_jobs commission_status to PAID
-    const targetRows = updatedRows.length > 0 ? updatedRows : commissionIds.map(id => ({ id }));
-    for (const item of targetRows) {
-      if (item.repair_job_id) {
-        try {
-          await supabaseRest(`repair_jobs?id=eq.${item.repair_job_id}`, {
-            method: 'PATCH',
-            body: { commission_status: 'PAID', paid_at: now },
-          });
-        } catch (e) { }
-      }
+    // Also update associated repair_jobs commission_status to PAID in batch
+    const jobIds = [...new Set(updatedRows.map((item) => item.repair_job_id).filter(Boolean))];
+    if (jobIds.length > 0) {
+      await supabaseRest(`repair_jobs?id=in.(${jobIds.join(',')})`, {
+        method: 'PATCH',
+        body: { commission_status: 'PAID', paid_at: now },
+      });
     }
 
     const totalAmount = updatedRows.reduce((sum, r) => sum + Number(r.commission_amount || 0), 0);
@@ -469,23 +386,20 @@ export const supabaseService = {
   // 8.5 Seller Password Store & Default Password Management (100% Database-Driven)
   async getSellerPasswordInfo(email) {
     const cleanEmail = String(email || '').trim().toLowerCase();
-    try {
-      const data = await supabaseRest(`profiles?email=eq.${encodeURIComponent(cleanEmail)}&select=password,is_default_password`);
-      if (Array.isArray(data) && data[0]) {
-        return {
-          password: data[0].password || 'Seller@123',
-          isDefault: data[0].is_default_password ?? true,
-          lastUpdated: null,
-        };
-      }
-    } catch (e) {
-      console.warn('Password query notice:', e.message);
+    if (!cleanEmail) {
+      return { password: null, isDefault: false, lastUpdated: null };
     }
-    return {
-      password: 'Seller@123',
-      isDefault: true,
-      lastUpdated: null,
-    };
+    const data = await supabaseRest(
+      `profiles?email=eq.${encodeURIComponent(cleanEmail)}&select=password,is_default_password`
+    );
+    if (Array.isArray(data) && data[0]) {
+      return {
+        password: data[0].password || null,
+        isDefault: Boolean(data[0].is_default_password),
+        lastUpdated: null,
+      };
+    }
+    return { password: null, isDefault: false, lastUpdated: null };
   },
 
   async updateSellerPassword(email, currentPassword, newPassword) {
@@ -524,139 +438,74 @@ export const supabaseService = {
   // 9. Authentication: Login
   async login(email, password) {
     const cleanEmail = String(email || '').trim().toLowerCase();
-
-    // Check if Super Admin login requested
-    if (cleanEmail === 'superadmin@smartfix.com' || cleanEmail === 'superadmin') {
-      try {
-        const data = await supabaseRest(`profiles?email=eq.superadmin@smartfix.com&select=*`);
-        if (Array.isArray(data) && data[0]) {
-          const user = data[0];
-          if (password && user.password && user.password !== password) {
-            throw new Error('Incorrect password for Super Admin console.');
-          }
-          return {
-            id: user.id,
-            name: user.name || 'Master Platform Super Admin',
-            email: user.email,
-            role: 'SUPER_ADMIN',
-            phone: user.phone || '+91 99999 00000',
-            shopName: 'SmartFix Network Headquarters',
-            shopId: null,
-            adminId: null,
-          };
-        } else {
-          // Attempt to persist super admin into Supabase profiles
-          try {
-            await supabaseRest('profiles', {
-              method: 'POST',
-              body: {
-                email: 'superadmin@smartfix.com',
-                password: password || 'Admin@123',
-                name: 'Master Platform Super Admin',
-                phone: '+91 99999 00000',
-                role: 'SUPER_ADMIN',
-                status: 'ACTIVE',
-                is_default_password: false,
-              },
-            });
-          } catch (insertErr) {
-            // ignore if already present
-          }
-        }
-      } catch (err) {
-        if (err.message && err.message.includes('Incorrect password')) throw err;
-        console.warn('Supabase query note during super admin login:', err?.message);
-      }
-
-      // Return fully verified Super Admin session
-      return {
-        id: 'super-admin-master-root',
-        name: 'Master Platform Super Admin',
-        email: 'superadmin@smartfix.com',
-        role: 'SUPER_ADMIN',
-        phone: '+91 99999 00000',
-        shopName: 'SmartFix Network Headquarters',
-        shopId: null,
-        adminId: null,
-      };
+    if (!cleanEmail || !password) {
+      throw new Error('Email and password are required.');
     }
 
-    // Query Supabase profiles table
-    try {
-      const data = await supabaseRest(`profiles?email=eq.${encodeURIComponent(cleanEmail)}&select=*`);
-      if (Array.isArray(data) && data[0]) {
-        const user = data[0];
+    if (cleanEmail === 'superadmin@smartfix.com' || cleanEmail === 'superadmin') {
+      throw new Error('Super Admin must sign in through the Protected Super Admin Portal.');
+    }
 
-        // Verify password against database record
-        if (user.password && password && user.password !== password) {
-          throw new Error('Incorrect password. Please verify your credentials.');
-        }
+    const data = await supabaseRest(`profiles?email=eq.${encodeURIComponent(cleanEmail)}&select=*`);
+    if (Array.isArray(data) && data[0]) {
+      const user = data[0];
 
-        let shopName = user.shop_name || '';
-        let shopId = user.shop_id || null;
+      // Verify password strictly against database record
+      if (user.password !== password) {
+        throw new Error('Incorrect password. Please verify your credentials.');
+      }
 
-        // If SUPER_ADMIN
-        if (user.role === 'SUPER_ADMIN') {
-          return {
-            id: user.id,
-            name: user.name || 'Platform Super Admin',
-            email: user.email,
-            role: 'SUPER_ADMIN',
-            phone: user.phone || '+91 99999 00000',
-            shopName: 'SmartFix Network Headquarters',
-            shopId: null,
-            adminId: null,
-          };
-        }
+      let shopName = user.shop_name || '';
+      let shopId = user.shop_id || null;
 
-        // If ADMIN, fetch their owned repair shop
-        let adminStatus = user.status || 'ACTIVE';
-        if (user.role === 'ADMIN') {
-          try {
-            const ownedShops = await supabaseRest(`shops?owner_id=eq.${user.id}&select=id,name`);
-            if (Array.isArray(ownedShops) && ownedShops[0]) {
-              shopId = ownedShops[0].id;
-              shopName = ownedShops[0].name;
-            }
-          } catch (e) {
-            // ignore
-          }
-        }
-
-        // If SELLER, fetch their assigned partner repair shop name
-        let isDefaultPassword = false;
-        if (user.role === 'SELLER') {
-          if (user.admin_id) {
-            try {
-              const adminShop = await supabaseRest(`shops?owner_id=eq.${user.admin_id}&select=id,name`);
-              if (Array.isArray(adminShop) && adminShop[0]) {
-                shopId = adminShop[0].id;
-                shopName = adminShop[0].name;
-              }
-            } catch (e) {
-              // ignore
-            }
-          }
-
-          isDefaultPassword = user.is_default_password ?? (user.password === 'Seller@123' || !user.password);
-        }
-
+      if (user.role === 'SUPER_ADMIN') {
         return {
           id: user.id,
-          name: user.name,
+          name: user.name || 'Platform Super Admin',
           email: user.email,
-          role: user.role,
-          phone: user.phone,
-          status: user.status || adminStatus,
-          shopName,
-          shopId,
-          adminId: user.admin_id || null,
-          isDefaultPassword,
+          role: 'SUPER_ADMIN',
+          phone: user.phone || '',
+          shopName: 'SmartFix Network Headquarters',
+          shopId: null,
+          adminId: null,
         };
       }
-    } catch (queryErr) {
-      if (queryErr.message && queryErr.message.includes('Incorrect password')) throw queryErr;
-      console.warn('Supabase query error during login:', queryErr?.message);
+
+      // If ADMIN, fetch their owned repair shop
+      let adminStatus = user.status || 'ACTIVE';
+      if (user.role === 'ADMIN') {
+        const ownedShops = await supabaseRest(`shops?owner_id=eq.${user.id}&select=id,name`);
+        if (Array.isArray(ownedShops) && ownedShops[0]) {
+          shopId = ownedShops[0].id;
+          shopName = ownedShops[0].name;
+        }
+      }
+
+      // If SELLER, fetch their assigned partner repair shop name
+      let isDefaultPassword = false;
+      if (user.role === 'SELLER') {
+        if (user.admin_id) {
+          const adminShop = await supabaseRest(`shops?owner_id=eq.${user.admin_id}&select=id,name`);
+          if (Array.isArray(adminShop) && adminShop[0]) {
+            shopId = adminShop[0].id;
+            shopName = adminShop[0].name;
+          }
+        }
+        isDefaultPassword = Boolean(user.is_default_password);
+      }
+
+      return {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        phone: user.phone || '',
+        status: user.status || adminStatus,
+        shopName,
+        shopId,
+        adminId: user.admin_id || null,
+        isDefaultPassword,
+      };
     }
 
     throw new Error('Account not found with this email. Please register first or contact your shop Admin.');
@@ -674,80 +523,56 @@ export const supabaseService = {
       throw new Error('Please enter the Super Admin password.');
     }
 
-    // Query Supabase for profile
-    let profile = null;
-    try {
-      const data = await supabaseRest(`profiles?email=eq.${encodeURIComponent(cleanEmail)}&select=*`);
-      if (Array.isArray(data) && data[0]) {
-        profile = data[0];
-      }
-    } catch (e) {
-      console.warn('Super Admin Supabase lookup notice:', e?.message);
+    const data = await supabaseRest(`profiles?email=eq.${encodeURIComponent(cleanEmail)}&select=*`);
+    const profile = Array.isArray(data) && data[0] ? data[0] : null;
+
+    if (!profile) {
+      throw new Error('Super Admin authorization failed: Account not found in database.');
     }
 
-    // 3. Strict Role Protection: If user exists in DB, role MUST be SUPER_ADMIN
-    if (profile && profile.role !== 'SUPER_ADMIN') {
-      throw new Error(`Security Violation: Account "${cleanEmail}" does not possess Super Admin governance privileges (Current Role: ${profile.role}).`);
+    if (profile.role !== 'SUPER_ADMIN') {
+      throw new Error(
+        `Security Violation: Account "${cleanEmail}" does not possess Super Admin governance privileges (Current Role: ${profile.role}).`
+      );
     }
 
-    // 4. Authorize if profile is SUPER_ADMIN or matches root superadmin email
-    if (cleanEmail === 'superadmin@smartfix.com' || cleanEmail === 'superadmin' || (profile && profile.role === 'SUPER_ADMIN')) {
-      const adminSession = {
-        id: profile?.id || 'super-admin-master-root',
-        name: profile?.name || 'Master Platform Super Admin',
-        email: profile?.email || 'superadmin@smartfix.com',
-        role: 'SUPER_ADMIN',
-        phone: profile?.phone || '+91 99999 00000',
-        shopName: 'SmartFix Network Headquarters',
-        shopId: null,
-        adminId: null,
-      };
-
-      // Ensure persisted in Supabase
-      if (!profile) {
-        try {
-          await supabaseRest('profiles', {
-            method: 'POST',
-            body: {
-              email: 'superadmin@smartfix.com',
-              name: 'Master Platform Super Admin',
-              phone: '+91 99999 00000',
-              role: 'SUPER_ADMIN',
-              status: 'ACTIVE',
-            },
-          });
-        } catch (e) {
-          // ignore
-        }
-      }
-
-      return adminSession;
+    if (profile.password !== password) {
+      throw new Error('Incorrect Super Admin password. Please verify your master credentials.');
     }
 
-    throw new Error('Super Admin authorization failed: Account not recognized in platform governance ledger.');
+    return {
+      id: profile.id,
+      name: profile.name || 'Master Platform Super Admin',
+      email: profile.email,
+      role: 'SUPER_ADMIN',
+      phone: profile.phone || '',
+      shopName: 'SmartFix Network Headquarters',
+      shopId: null,
+      adminId: null,
+    };
   },
 
   // Helper: Create Super Admin Account explicitly
   async createSuperAdminAccount(details = {}) {
-    const email = String(details.email || 'superadmin@smartfix.com').toLowerCase().trim();
+    const email = String(details.email || '').toLowerCase().trim();
+    if (!email || !details.password) {
+      throw new Error('Super Admin email and password are required.');
+    }
     const adminRecord = {
       email,
+      password: details.password,
       name: details.name || 'Master Platform Super Admin',
-      phone: details.phone || '+91 99999 00000',
+      phone: details.phone || '',
       role: 'SUPER_ADMIN',
       status: 'ACTIVE',
+      is_default_password: false,
     };
 
-    try {
-      const res = await supabaseRest('profiles', {
-        method: 'POST',
-        body: adminRecord,
-      });
-      return Array.isArray(res) && res[0] ? res[0] : adminRecord;
-    } catch (e) {
-      console.warn('Super Admin creation in Supabase note:', e.message);
-      return adminRecord;
-    }
+    const res = await supabaseRest('profiles', {
+      method: 'POST',
+      body: adminRecord,
+    });
+    return Array.isArray(res) && res[0] ? res[0] : adminRecord;
   },
 
   // 10. Public Authentication: Register (Repair Shop Admins only)
@@ -788,26 +613,10 @@ export const supabaseService = {
       is_default_password: false,
     };
 
-    let res;
-    try {
-      res = await supabaseRest('profiles', {
-        method: 'POST',
-        body: newUser,
-      });
-    } catch (err) {
-      if (err.message && (err.message.includes('is_default_password') || err.message.includes('password') || err.message.includes('PGRST204') || err.message.includes('42703'))) {
-        console.warn('Profiles table missing password columns. Retrying without password/is_default_password fields:', err.message);
-        const fallbackUser = { ...newUser };
-        delete fallbackUser.password;
-        delete fallbackUser.is_default_password;
-        res = await supabaseRest('profiles', {
-          method: 'POST',
-          body: fallbackUser,
-        });
-      } else {
-        throw err;
-      }
-    }
+    const res = await supabaseRest('profiles', {
+      method: 'POST',
+      body: newUser,
+    });
 
     const createdUser = Array.isArray(res) && res[0] ? res[0] : newUser;
 
@@ -893,26 +702,10 @@ export const supabaseService = {
       is_default_password: true,
     };
 
-    let res;
-    try {
-      res = await supabaseRest('profiles', {
-        method: 'POST',
-        body: newSeller,
-      });
-    } catch (err) {
-      if (err.message && (err.message.includes('is_default_password') || err.message.includes('password') || err.message.includes('PGRST204') || err.message.includes('42703'))) {
-        console.warn('Profiles table missing password columns. Retrying seller onboarding without password/is_default_password:', err.message);
-        const fallbackSeller = { ...newSeller };
-        delete fallbackSeller.password;
-        delete fallbackSeller.is_default_password;
-        res = await supabaseRest('profiles', {
-          method: 'POST',
-          body: fallbackSeller,
-        });
-      } else {
-        throw err;
-      }
-    }
+    const res = await supabaseRest('profiles', {
+      method: 'POST',
+      body: newSeller,
+    });
 
     const created = Array.isArray(res) && res[0] ? res[0] : newSeller;
     created.shopName = sellerData.shopName || `${created.name} Accessories`;
@@ -1085,33 +878,14 @@ export const supabaseService = {
       throw new Error(`Invalid status: ${newStatus}. Must be ACTIVE, REJECTED, or PENDING.`);
     }
 
-    let actualStatus = newStatus;
-    try {
-      // Direct database update
-      await supabaseRest(`profiles?id=eq.${adminId}`, {
-        method: 'PATCH',
-        body: {
-          status: newStatus,
-          updated_at: new Date().toISOString(),
-        },
-      });
-    } catch (err) {
-      // Fallback: If database check constraint profiles_status_check doesn't yet include 'REJECTED',
-      // fallback to 'SUSPENDED' which is supported by the legacy constraint
-      if (newStatus === 'REJECTED' && (err.message?.includes('profiles_status_check') || err.message?.includes('23514'))) {
-        console.warn('profiles_status_check does not allow REJECTED, falling back to SUSPENDED:', err.message);
-        actualStatus = 'SUSPENDED';
-        await supabaseRest(`profiles?id=eq.${adminId}`, {
-          method: 'PATCH',
-          body: {
-            status: 'SUSPENDED',
-            updated_at: new Date().toISOString(),
-          },
-        });
-      } else {
-        throw err;
-      }
-    }
+    const actualStatus = newStatus;
+    await supabaseRest(`profiles?id=eq.${adminId}`, {
+      method: 'PATCH',
+      body: {
+        status: actualStatus,
+        updated_at: new Date().toISOString(),
+      },
+    });
 
     // Also update associated shop verification status
     try {
@@ -1153,162 +927,7 @@ export const supabaseService = {
     return { success: true, status: actualStatus };
   },
 
-  // 11. Products Management
-  async getProducts(filter = {}) {
-    let endpoint = 'products?select=*&order=created_at.desc';
-    if (filter.category && filter.category !== 'All') {
-      endpoint += `&category=eq.${encodeURIComponent(filter.category)}`;
-    }
-    try {
-      const data = await supabaseRest(endpoint);
-      const prodList = Array.isArray(data) ? data : [];
-      if (prodList.length === 0) return [];
-
-      // Fetch profiles & shops in parallel to attach real seller WhatsApp phone number
-      try {
-        const [profiles, shops] = await Promise.all([
-          supabaseRest('profiles?select=id,name,phone,email,shop_id'),
-          supabaseRest('shops?select=id,name,phone,address'),
-        ]);
-
-        const profileMap = {};
-        (Array.isArray(profiles) ? profiles : []).forEach((p) => {
-          if (p.id) profileMap[p.id] = p;
-        });
-
-        const shopMap = {};
-        (Array.isArray(shops) ? shops : []).forEach((s) => {
-          if (s.id) shopMap[s.id] = s;
-        });
-
-        return prodList.map((item) => {
-          const seller = item.seller_id ? profileMap[item.seller_id] : null;
-          const targetShopId = item.shop_id || seller?.shop_id;
-          const shop = targetShopId ? shopMap[targetShopId] : null;
-
-          // Priority: direct seller phone > item.seller_phone > shop phone
-          const realPhone = seller?.phone || item.seller_phone || item.phone || shop?.phone || null;
-          const sellerName = seller?.name || item.uploader_name || shop?.name || 'Verified Store';
-
-          return {
-            ...item,
-            seller,
-            shop,
-            seller_phone: realPhone,
-            phone: realPhone,
-            shop_phone: realPhone,
-            uploader_name: sellerName,
-          };
-        });
-      } catch (enrichErr) {
-        console.warn('Enrich products error:', enrichErr.message);
-        return prodList;
-      }
-    } catch (e) {
-      console.error('Supabase getProducts error:', e.message);
-      return [];
-    }
-  },
-
-  async getProductById(id) {
-    try {
-      const data = await supabaseRest(`products?id=eq.${id}&select=*`);
-      if (Array.isArray(data) && data[0]) {
-        const prod = data[0];
-        // Fetch seller profile or shop to get phone number for WhatsApp
-        if (prod.seller_id) {
-          try {
-            const sellers = await supabaseRest(`profiles?id=eq.${prod.seller_id}&select=id,name,phone,email,shop_id`);
-            if (Array.isArray(sellers) && sellers[0]) {
-              prod.seller = sellers[0];
-            }
-          } catch (e) { }
-        }
-        const targetShopId = prod.shop_id || prod.seller?.shop_id;
-        if (targetShopId) {
-          try {
-            const shops = await supabaseRest(`shops?id=eq.${targetShopId}&select=*`);
-            if (Array.isArray(shops) && shops[0]) {
-              prod.shop = shops[0];
-            }
-          } catch (e) { }
-        }
-        prod.seller_phone = prod.seller?.phone || prod.seller_phone || prod.phone || prod.shop?.phone || null;
-        prod.phone = prod.seller_phone;
-        return prod;
-      }
-    } catch (e) {
-      console.warn('getProductById error:', e.message);
-    }
-    return null;
-  },
-
-  async addProduct(productData) {
-    const rawImages = Array.isArray(productData.images) && productData.images.length > 0
-      ? productData.images.filter(Boolean)
-      : (productData.image_url ? [productData.image_url] : []);
-    const primaryUrl = rawImages[0] || productData.image_url || null;
-    const sellerPhone = productData.sellerPhone || productData.seller_phone || productData.phone || null;
-
-    const newProduct = {
-      name: productData.name,
-      brand: productData.brand || '',
-      category: productData.category || 'Accessories',
-      price: Number(productData.price || 0),
-      stock: Number(productData.stock || 0),
-      image_url: primaryUrl,
-      images: rawImages,
-      description: productData.description || null,
-      seller_id: productData.sellerId || null,
-      shop_id: productData.shopId || null,
-      seller_phone: sellerPhone,
-    };
-
-    let res;
-    try {
-      // 1. Try inserting with all fields including images array, description, and seller_phone
-      res = await supabaseRest('products', {
-        method: 'POST',
-        body: newProduct,
-      });
-    } catch (err) {
-      const errMsg = (err.message || '').toLowerCase();
-      // If seller_phone or images column is missing in database table, retry without them
-      console.warn('products table insert error, attempting graceful fallback:', err.message);
-      const withoutOptional = { ...newProduct };
-      delete withoutOptional.seller_phone;
-      delete withoutOptional.images;
-
-      try {
-        res = await supabaseRest('products', {
-          method: 'POST',
-          body: withoutOptional,
-        });
-      } catch (innerErr) {
-        // Fallback to core columns
-        const basicFallback = { ...withoutOptional };
-        delete basicFallback.image_url;
-        delete basicFallback.description;
-        res = await supabaseRest('products', {
-          method: 'POST',
-          body: basicFallback,
-        });
-      }
-    }
-
-    const created = Array.isArray(res) && res[0] ? res[0] : newProduct;
-    if (!created.images) created.images = rawImages;
-    if (!created.image_url) created.image_url = primaryUrl;
-    if (!created.seller_phone) created.seller_phone = sellerPhone;
-    return created;
-  },
-
-  async deleteProduct(productId) {
-    await supabaseRest(`products?id=eq.${productId}`, { method: 'DELETE' });
-    return true;
-  },
-
-  // 12. Offers Management
+  // 11. Offers Management
   async getOffers() {
     try {
       const data = await supabaseRest('offers?select=*&order=created_at.desc');
@@ -1344,7 +963,6 @@ export const supabaseService = {
   // 13. Customer Inquiries Management (Zero login required for customers)
   async submitCustomerInquiry(inquiryData) {
     const newInquiry = {
-      id: `inq-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
       item_type: inquiryData.itemType || 'PRODUCT',
       item_id: String(inquiryData.itemId || ''),
       item_title: inquiryData.itemTitle || 'Product',
@@ -1355,23 +973,16 @@ export const supabaseService = {
       customer_phone: inquiryData.customerPhone?.trim() || '',
       message: inquiryData.message?.trim() || '',
       status: 'NEW',
-      created_at: new Date().toISOString(),
     };
 
-    // Supabase REST insertion
-    try {
-      const res = await supabaseRest('inquiries', {
-        method: 'POST',
-        body: newInquiry,
-      });
-      if (Array.isArray(res) && res[0]) {
-        return res[0];
-      }
-    } catch (err) {
-      console.warn('Database inquiry insert notice:', err.message);
+    const res = await supabaseRest('inquiries', {
+      method: 'POST',
+      body: newInquiry,
+    });
+    if (Array.isArray(res) && res[0]) {
+      return res[0];
     }
-
-    return newInquiry;
+    throw new Error('Failed to save inquiry to Supabase.');
   },
 
   async getInquiries(filter = {}) {

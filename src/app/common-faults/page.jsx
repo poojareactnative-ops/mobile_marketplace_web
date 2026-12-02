@@ -312,7 +312,7 @@ export default function CommonFaultsPage() {
                       </span>
                     </div>
                     <Link
-                      href={`https://wa.me/919999999999?text=Hi%20SmartFix,%20I%20need%20help%20with%20fault:%20${encodeURIComponent(
+                      href={`https://wa.me/${(process.env.NEXT_PUBLIC_SUPPORT_PHONE || '').replace(/[^0-9]/g, '')}?text=Hi%20SmartFix,%20I%20need%20help%20with%20fault:%20${encodeURIComponent(
                         fault.title
                       )}`}
                       target="_blank"
