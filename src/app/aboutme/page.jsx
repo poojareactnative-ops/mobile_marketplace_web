@@ -72,8 +72,8 @@ export default function AboutMePage() {
           <div className="pt-6 max-w-4xl mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               <div className="bento-card p-4 rounded-2xl text-center space-y-1">
-                <div className="text-2xl font-black text-slate-900 dark:text-white">1–2 km</div>
-                <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Hyperlocal Geofence</div>
+                <div className="text-2xl font-black text-slate-900 dark:text-white">Verified</div>
+                <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Partner Network</div>
               </div>
               <div className="bento-card p-4 rounded-2xl text-center space-y-1">
                 <div className="text-2xl font-black text-amber-600 dark:text-amber-400">2% Split</div>
@@ -131,7 +131,7 @@ export default function AboutMePage() {
                 <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Core Tech Stack:</span>
                   <div className="flex flex-wrap gap-1.5 pt-1">
-                    {['Next.js 14 (App Router)', 'React 18', 'Node.js & Express', 'Supabase PostgreSQL', 'Tailwind CSS', 'Haversine GPS Algorithm', 'RESTful APIs', 'Role-Based Access Control'].map((skill, idx) => (
+                    {['Next.js 14 (App Router)', 'React 18', 'Node.js & Express', 'Supabase PostgreSQL', 'Tailwind CSS', 'Live Ticket Tracking', 'RESTful APIs', 'Role-Based Access Control'].map((skill, idx) => (
                       <span 
                         key={idx}
                         className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-medium text-slate-700 dark:text-slate-200"
@@ -235,15 +235,15 @@ export default function AboutMePage() {
                 <div className="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400">
                   <Compass className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">1. Hyperlocal Geofencing (1–2 km)</h3>
+                <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">1. Verified Partner Network</h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Real-time Haversine distance calculations ensure consumers only see repair centers and accessory stores within physical walking distance. No spam listings from distant cities.
+                  Consumers connect directly with verified repair labs and genuine accessory stores without spam listings, middlemen, or hidden service fees.
                 </p>
               </div>
 
               <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5" />
-                <span>Tight 1.0 km, 1.5 km &amp; 2.0 km filters</span>
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Direct WhatsApp &amp; OEM quality listings</span>
               </div>
             </div>
 
@@ -357,7 +357,7 @@ export default function AboutMePage() {
             Ready to Explore the Platform?
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-            Discover verified repair deals in your walking radius, browse accessories, or log in as a shop partner to start earning 2% referrals.
+            Discover verified repair services, browse genuine accessories, or log in as a shop partner to start earning 2% referrals.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -365,7 +365,7 @@ export default function AboutMePage() {
               href="/"
               className="px-6 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-xl text-xs shadow-md transition transform hover:-translate-y-0.5"
             >
-              Go to Home &amp; Nearby Deals
+              Go to Home &amp; Shop Deals
             </Link>
             <Link
               href="/marketplace"

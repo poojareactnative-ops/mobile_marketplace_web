@@ -71,9 +71,6 @@ export default function Navbar() {
               <span className="font-black text-base sm:text-lg tracking-tight text-slate-900 dark:text-white group-hover:text-amber-500 transition">
                 SmartFix<span className="text-amber-500">Hub</span>
               </span>
-              <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                1–2 km Labs
-              </span>
             </div>
           </Link>
 
@@ -245,7 +242,7 @@ export default function Navbar() {
                   className="px-3.5 py-1.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-xl text-xs shadow-md transition flex items-center space-x-1"
                 >
                   <Sparkles className="w-3 h-3" />
-                  <span>Nearby Deals</span>
+                  <span>Shop Deals</span>
                 </Link>
               </div>
             )}
@@ -389,7 +386,7 @@ export default function Navbar() {
                   className="w-full py-2.5 px-3 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black rounded-xl text-xs text-center shadow-md transition flex items-center justify-center gap-1"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Nearby Deals</span>
+                  <span>Shop Deals</span>
                 </Link>
               </div>
             ) : (

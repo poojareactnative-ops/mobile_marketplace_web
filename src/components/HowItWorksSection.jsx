@@ -10,8 +10,8 @@ import {
 const STEPS = [
   {
     step: '01',
-    title: 'Pinpoint Nearby Stores',
-    description: 'Our real-time GPS geofence identifies certified repair labs and mobile accessory shops strictly within a 1.0 to 2.0 km walking radius.',
+    title: 'Browse Verified Stores',
+    description: 'Discover certified repair labs and verified mobile accessory shops across our trusted partner network.',
     icon: Compass,
     accent: 'amber',
   },

@@ -24,7 +24,7 @@ export default function LandingPage() {
       {/* 4. UPCOMING COMING SOON MODULES */}
       <ComingSoonSection />
 
-      {/* 5. HYPERLOCAL NEARBY MARKETPLACE (1–2 KM RADIUS) */}
+      {/* 5. VERIFIED PARTNER MARKETPLACE */}
       <NearbyMarketplace />
 
       {/* 6. ANIMATED WAVING FOOTER (Matching Reference Design) */}

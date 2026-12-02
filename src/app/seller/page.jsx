@@ -838,7 +838,7 @@ export default function SellerPage() {
                 <div>
                   <h3 className="font-extrabold text-white text-base">My Store Accessory Products</h3>
                   <p className="text-xs text-slate-400 mt-1">
-                    Products listed here are shown to nearby customers within 1–2 km with instant WhatsApp inquiry.
+                    Products listed here are shown to marketplace customers with instant WhatsApp inquiry.
                   </p>
                 </div>
 

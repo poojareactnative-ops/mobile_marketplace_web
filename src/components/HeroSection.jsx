@@ -492,7 +492,7 @@ export default function HeroSection() {
 
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400
               leading-relaxed max-w-sm mx-auto lg:mx-0">
-              Direct walk-in to 1–2 km certified labs with zero markup, genuine OEM parts, and live milestone alerts.
+              Direct connection to certified repair labs with zero markup, genuine OEM parts, and live milestone alerts.
             </p>
           </div>
 
@@ -768,14 +768,14 @@ export default function HeroSection() {
               text-blue-600 dark:text-blue-400
               flex items-center justify-center shrink-0
               group-hover:scale-110 transition-transform duration-300">
-              <MapPin className="w-5 h-5" />
+              <Wrench className="w-5 h-5" />
             </div>
             <div>
               <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">
-                1–2 km Walking Radius
+                Direct Lab Connection
               </h4>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Direct lab connection with no middleman markup.
+                Direct technician support with no middleman markup.
               </p>
             </div>
           </div>

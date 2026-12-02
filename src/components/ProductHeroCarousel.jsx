@@ -358,8 +358,8 @@ export default function ProductHeroCarousel() {
                     href="#nearby"
                     className="w-full sm:w-auto justify-center px-5 sm:px-6 py-3.5 sm:py-4 bg-slate-900/90 hover:bg-slate-800/90 border border-slate-700/80 text-slate-200 hover:text-white font-bold rounded-2xl text-xs sm:text-sm transition flex items-center space-x-2 backdrop-blur-md transform active:scale-95"
                   >
-                    <MapPin className="w-4 h-4 text-amber-400" />
-                    <span>Explore Nearby (1–2 km) &darr;</span>
+                    <ShoppingBag className="w-4 h-4 text-amber-400" />
+                    <span>Explore Marketplace &darr;</span>
                   </a>
                 )}
               </div>

@@ -1152,7 +1152,7 @@ export default function AdminPage() {
                   <div>
                     <h3 className="font-extrabold text-white text-base">Shop Marketplace Products</h3>
                     <p className="text-xs text-slate-400 mt-1">
-                      Manage mobile accessories visible to customers within 1–2 km.
+                      Manage mobile accessories visible to customers across the public marketplace.
                     </p>
                   </div>
                   <Link
