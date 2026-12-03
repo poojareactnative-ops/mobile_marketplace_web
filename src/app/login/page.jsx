@@ -86,7 +86,7 @@ function LoginForm() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="e.g. pooja.reactnative@gmail.com"
+              placeholder="e.g. partner@smartfixhub.com"
               className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 font-medium transition shadow-inner"
             />
           </div>

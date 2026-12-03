@@ -64,12 +64,32 @@ CREATE TABLE IF NOT EXISTS shops (
     name TEXT NOT NULL,
     address TEXT NOT NULL,
     phone TEXT NOT NULL,
+    promo_title TEXT,
+    promo_description TEXT,
+    social_links JSONB NOT NULL DEFAULT '{}'::jsonb,
+    is_promoted BOOLEAN NOT NULL DEFAULT true,
     latitude NUMERIC(10, 7),
     longitude NUMERIC(10, 7),
     is_verified BOOLEAN NOT NULL DEFAULT true,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'shops' AND column_name = 'promo_title') THEN
+        ALTER TABLE shops ADD COLUMN promo_title TEXT;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'shops' AND column_name = 'promo_description') THEN
+        ALTER TABLE shops ADD COLUMN promo_description TEXT;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'shops' AND column_name = 'social_links') THEN
+        ALTER TABLE shops ADD COLUMN social_links JSONB NOT NULL DEFAULT '{}'::jsonb;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'shops' AND column_name = 'is_promoted') THEN
+        ALTER TABLE shops ADD COLUMN is_promoted BOOLEAN NOT NULL DEFAULT true;
+    END IF;
+END $$;
 
 CREATE INDEX IF NOT EXISTS idx_shops_owner ON shops(owner_id);
 

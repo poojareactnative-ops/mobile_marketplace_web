@@ -927,6 +927,199 @@ export const supabaseService = {
     return { success: true, status: actualStatus };
   },
 
+  // 12.9 Admin Profile, Promotional Bio, Social Media Links & Contact Management
+  async getAdminProfile(adminId) {
+    if (!adminId) return null;
+    const [profiles, shops] = await Promise.all([
+      supabaseRest(`profiles?id=eq.${adminId}&select=id,name,email,phone,role,status,shop_id`),
+      supabaseRest(`shops?owner_id=eq.${adminId}&select=*`),
+    ]);
+
+    const profile = Array.isArray(profiles) && profiles[0] ? profiles[0] : null;
+    let shop = Array.isArray(shops) && shops[0] ? shops[0] : null;
+
+    if (!shop && profile?.shop_id) {
+      const byId = await supabaseRest(`shops?id=eq.${profile.shop_id}&select=*`);
+      shop = Array.isArray(byId) && byId[0] ? byId[0] : null;
+    }
+
+    const rawSocial =
+      shop?.social_links && typeof shop.social_links === 'object' ? shop.social_links : {};
+
+    return {
+      id: profile?.id || adminId,
+      name: profile?.name || '',
+      email: profile?.email || '',
+      phone: profile?.phone || shop?.phone || '',
+      status: profile?.status || 'ACTIVE',
+      shopId: shop?.id || profile?.shop_id || null,
+      shopName: shop?.name || '',
+      shopAddress: shop?.address || '',
+      promoTitle: shop?.promo_title || '',
+      promoDescription: shop?.promo_description || '',
+      isPromoted: shop?.is_promoted ?? true,
+      socialLinks: {
+        instagram: rawSocial.instagram || '',
+        facebook: rawSocial.facebook || '',
+        youtube: rawSocial.youtube || '',
+        website: rawSocial.website || '',
+      },
+    };
+  },
+
+  async updateAdminProfile(adminId, profileData) {
+    if (!adminId) {
+      throw new Error('Admin ID is required to update profile.');
+    }
+
+    const cleanName = String(profileData.name || '').trim();
+    const cleanEmail = String(profileData.email || '').trim().toLowerCase();
+    const cleanPhone = String(profileData.phone || '').trim();
+    const cleanShopName = String(profileData.shopName || '').trim();
+    const cleanShopAddress = String(profileData.shopAddress || '').trim();
+    const cleanPromoTitle = String(profileData.promoTitle || '').trim();
+    const cleanPromoDesc = String(profileData.promoDescription || '').trim();
+    const isPromoted = profileData.isPromoted !== false;
+
+    if (!cleanName || !cleanShopName || !cleanPhone || !cleanEmail) {
+      throw new Error('Owner name, workshop name, contact phone, and email are required.');
+    }
+
+    const socialLinks = {
+      instagram: String(profileData.socialLinks?.instagram || '').trim(),
+      facebook: String(profileData.socialLinks?.facebook || '').trim(),
+      youtube: String(profileData.socialLinks?.youtube || '').trim(),
+      website: String(profileData.socialLinks?.website || '').trim(),
+    };
+
+    const now = new Date().toISOString();
+
+    // 1. Update Admin profile contact info
+    await supabaseRest(`profiles?id=eq.${adminId}`, {
+      method: 'PATCH',
+      body: {
+        name: cleanName,
+        email: cleanEmail,
+        phone: cleanPhone,
+        updated_at: now,
+      },
+    });
+
+    // 2. Update or create linked workshop record
+    const existingShops = await supabaseRest(`shops?owner_id=eq.${adminId}&select=id`);
+    const existingShop = Array.isArray(existingShops) && existingShops[0] ? existingShops[0] : null;
+    const shopPayload = {
+      name: cleanShopName,
+      address: cleanShopAddress || 'Local Repair Hub',
+      phone: cleanPhone,
+      promo_title: cleanPromoTitle || null,
+      promo_description: cleanPromoDesc || null,
+      social_links: socialLinks,
+      is_promoted: isPromoted,
+      updated_at: now,
+    };
+
+    let savedShop = null;
+    if (existingShop?.id || profileData.shopId) {
+      const targetShopId = existingShop?.id || profileData.shopId;
+      const res = await supabaseRest(`shops?id=eq.${targetShopId}`, {
+        method: 'PATCH',
+        body: shopPayload,
+      });
+      savedShop = Array.isArray(res) && res[0] ? res[0] : { id: targetShopId, ...shopPayload };
+    } else {
+      const res = await supabaseRest('shops', {
+        method: 'POST',
+        body: {
+          owner_id: adminId,
+          is_verified: true,
+          ...shopPayload,
+        },
+      });
+      savedShop = Array.isArray(res) && res[0] ? res[0] : shopPayload;
+      if (savedShop?.id) {
+        await supabaseRest(`profiles?id=eq.${adminId}`, {
+          method: 'PATCH',
+          body: { shop_id: savedShop.id },
+        });
+      }
+    }
+
+    // 3. Sync browser session if currently logged in as this Admin
+    if (typeof window !== 'undefined') {
+      try {
+        const sessionUser = JSON.parse(localStorage.getItem('smartfix_session_user') || 'null');
+        if (sessionUser && sessionUser.id === adminId) {
+          const updatedSession = {
+            ...sessionUser,
+            name: cleanName,
+            email: cleanEmail,
+            phone: cleanPhone,
+            shopName: cleanShopName,
+            shopId: savedShop?.id || sessionUser.shopId || null,
+          };
+          localStorage.setItem('smartfix_session_user', JSON.stringify(updatedSession));
+          document.cookie = `smartfix_session_user=${encodeURIComponent(JSON.stringify(updatedSession))}; path=/; max-age=604800`;
+        }
+      } catch (e) { }
+    }
+
+    return {
+      id: adminId,
+      name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      shopId: savedShop?.id || profileData.shopId || null,
+      shopName: cleanShopName,
+      shopAddress: cleanShopAddress || 'Local Repair Hub',
+      promoTitle: cleanPromoTitle,
+      promoDescription: cleanPromoDesc,
+      isPromoted,
+      socialLinks,
+    };
+  },
+
+  async getPromotedWorkshops() {
+    const [shops, admins] = await Promise.all([
+      supabaseRest('shops?select=*&order=updated_at.desc'),
+      supabaseRest('profiles?role=eq.ADMIN&select=id,name,email,phone,status'),
+    ]);
+
+    const adminMap = {};
+    (Array.isArray(admins) ? admins : []).forEach((a) => {
+      if (a.id) adminMap[a.id] = a;
+    });
+
+    return (Array.isArray(shops) ? shops : [])
+      .filter((s) => {
+        const owner = s.owner_id ? adminMap[s.owner_id] : null;
+        const activeOwner = !owner || owner.status === 'ACTIVE';
+        return s.is_verified !== false && s.is_promoted !== false && activeOwner;
+      })
+      .map((s) => {
+        const owner = s.owner_id ? adminMap[s.owner_id] : null;
+        const rawSocial = s.social_links && typeof s.social_links === 'object' ? s.social_links : {};
+        return {
+          id: s.id,
+          ownerId: s.owner_id,
+          shopName: s.name,
+          address: s.address,
+          phone: s.phone || owner?.phone || '',
+          ownerName: owner?.name || 'Workshop Lead',
+          ownerEmail: owner?.email || '',
+          promoTitle: s.promo_title || '',
+          promoDescription: s.promo_description || '',
+          isPromoted: s.is_promoted !== false,
+          socialLinks: {
+            instagram: rawSocial.instagram || '',
+            facebook: rawSocial.facebook || '',
+            youtube: rawSocial.youtube || '',
+            website: rawSocial.website || '',
+          },
+        };
+      });
+  },
+
   // 11. Offers Management
   async getOffers() {
     try {

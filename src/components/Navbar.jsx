@@ -7,7 +7,7 @@ import {
   Wrench, ShieldCheck, Store, User, Database, LogOut,
   LogIn, UserPlus, ChevronDown, ShoppingBag, LayoutDashboard,
   Search, Sparkles, MapPin, Compass, KeyRound, Menu, X,
-  Sun, Moon, Monitor, MessageSquareQuote, AlertTriangle
+  Sun, Moon, Monitor, MessageSquareQuote, AlertTriangle, Megaphone
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -154,6 +154,16 @@ export default function Navbar() {
                         <LayoutDashboard className="w-3.5 h-3.5 text-amber-500" />
                         <span>{dashboardLabel}</span>
                       </Link>
+                      {user?.role === 'ADMIN' && (
+                        <Link
+                          href="/admin/profile"
+                          onClick={() => setShowUserMenu(false)}
+                          className="w-full text-left px-3 py-2 rounded-xl text-xs text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition flex items-center gap-2 font-medium"
+                        >
+                          <Megaphone className="w-3.5 h-3.5 text-amber-500" />
+                          <span>Workshop Profile &amp; Promo</span>
+                        </Link>
+                      )}
                       {user?.role === 'SELLER' && (
                         <Link
                           href="/seller/profile"
@@ -329,6 +339,17 @@ export default function Navbar() {
                 Coming Soon
               </span>
             </button>
+
+            {isAuthenticated && user?.role === 'ADMIN' && (
+              <Link
+                href="/admin/profile"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition"
+              >
+                <Megaphone className="w-4 h-4 text-amber-500" />
+                <span>Workshop Profile &amp; Promo</span>
+              </Link>
+            )}
 
             {isAuthenticated && user?.role === 'SELLER' && (
               <Link

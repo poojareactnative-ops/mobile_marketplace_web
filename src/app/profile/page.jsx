@@ -19,7 +19,7 @@ export default function GenericProfilePage() {
     if (role === 'SELLER') {
       router.replace('/seller/profile');
     } else if (role === 'ADMIN') {
-      router.replace('/admin');
+      router.replace('/admin/profile');
     } else if (role === 'SUPER_ADMIN') {
       router.replace('/super-admin');
     } else {

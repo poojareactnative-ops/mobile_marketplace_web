@@ -124,7 +124,15 @@ export function AuthProvider({ children }) {
     return res;
   };
 
-  // 4. Logout (Clears user session and redirects to home screen)
+  // 4. Update local session fields (e.g. after Admin updates workshop profile/contact)
+  const updateUserSession = (updates = {}) => {
+    if (!user) return;
+    const merged = { ...user, ...updates };
+    saveUserSession(merged);
+    return merged;
+  };
+
+  // 5. Logout (Clears user session and redirects to home screen)
   const logout = (redirectPath = '/') => {
     saveUserSession(null);
     if (typeof window !== 'undefined') {
@@ -142,6 +150,7 @@ export function AuthProvider({ children }) {
     superAdminLogin,
     register,
     updatePassword,
+    updateUserSession,
     logout,
     refreshSession,
   };

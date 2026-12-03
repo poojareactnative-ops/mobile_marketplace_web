@@ -11,6 +11,7 @@ import InvoiceWarrantyModal from '../../components/InvoiceWarrantyModal';
 import ImageLightboxModal from '../../components/ImageLightboxModal';
 import NotificationBell from '../../components/NotificationBell';
 import RoleGuard from '../../components/RoleGuard';
+import AdminProfileEditor from '../../components/AdminProfileEditor';
 import { supabaseService } from '../../services/supabaseService';
 import { useAuth } from '../../context/AuthContext';
 import { getWhatsAppRepairTrackingUrl, getRepairJobImages } from '../../utils/productImages';
@@ -21,7 +22,7 @@ import {
   Layers, ArrowRight, IndianRupee, FileText, ChevronRight, Sparkles,
   ShieldCheck, Check, Smartphone, Tag, ShoppingBag, Trash2, ArrowUpRight,
   Menu, X, LogOut, ArrowLeft, LayoutDashboard, Home, ExternalLink, Printer, Award,
-  Camera, Image as ImageIcon, UploadCloud, Loader2, Zap
+  Camera, Image as ImageIcon, UploadCloud, Loader2, Zap, Megaphone
 } from 'lucide-react';
 
 export default function AdminPage() {
@@ -255,6 +256,13 @@ export default function AdminPage() {
       icon: MessageSquare,
       count: inquiries.length,
       countClass: inquiries.length > 0 ? 'bg-blue-500/20 text-blue-300' : 'bg-slate-800 text-slate-400',
+    },
+    {
+      id: 'PROFILE',
+      label: 'Profile & Promotion',
+      icon: Megaphone,
+      count: 'Promote',
+      countClass: 'bg-amber-500/20 text-amber-300',
     },
   ];
 
@@ -1130,6 +1138,13 @@ export default function AdminPage() {
                     ))}
                   </div>
                 )}
+              </div>
+            )}
+
+            {/* TAB CONTENT 5: ADMIN PROFILE & WORKSHOP PROMOTION */}
+            {activeTab === 'PROFILE' && (
+              <div className="animate-in fade-in duration-300">
+                <AdminProfileEditor onSaved={() => loadData()} />
               </div>
             )}
 
