@@ -202,7 +202,7 @@ export default function SellerPage() {
   const completedJobsCount = jobs.filter(j => j.status === 'COMPLETED').length;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-slate-950">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-slate-950 transition-colors duration-200">
       <Navbar />
 
       <RoleGuard allowedRoles={['SELLER', 'SUPER_ADMIN']}>
@@ -210,17 +210,17 @@ export default function SellerPage() {
 
           {/* DEFAULT PASSWORD ALERT BANNER */}
           {(isDefaultPassword || supabaseService.getSellerPasswordInfo(user?.email)?.isDefault) && (
-            <div className="bg-amber-500/10 border border-amber-500/40 text-amber-300 p-4 sm:p-5 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+            <div className="bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/40 text-amber-800 dark:text-amber-300 p-4 sm:p-5 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="font-black text-sm text-white flex items-center gap-2">
+                  <div className="font-black text-sm text-slate-950 dark:text-white flex items-center gap-2 flex-wrap">
                     <span>Default Password Active &bull; Action Required</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono">Seller@123</span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 font-mono">Seller@123</span>
                   </div>
-                  <p className="text-xs text-amber-300/80 mt-0.5 leading-relaxed">
+                  <p className="text-xs text-amber-800/80 dark:text-amber-300/80 mt-0.5 leading-relaxed">
                     Your partner store account is currently using the system default password. Please reset your password to secure referral earnings and catalog access.
                   </p>
                 </div>
@@ -236,7 +236,7 @@ export default function SellerPage() {
                 </button>
                 <Link
                   href="/seller/profile"
-                  className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs transition border border-slate-700/80 flex items-center gap-1.5"
+                  className="px-4 py-2.5 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-bold rounded-xl text-xs transition border border-slate-200 dark:border-slate-700/80 flex items-center gap-1.5"
                 >
                   <span>Go to Profile</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -246,24 +246,24 @@ export default function SellerPage() {
           )}
 
           {/* 1. SELLER STORE PROFILE & HEADER */}
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden backdrop-blur-xl">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl dark:shadow-2xl relative overflow-hidden backdrop-blur-xl">
             <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 blur-3xl pointer-events-none rounded-full" />
             <div className="absolute bottom-0 left-0 w-80 h-80 bg-amber-500/10 blur-3xl pointer-events-none rounded-full" />
 
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-black border border-emerald-500/30">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-xs font-black border border-emerald-500/30">
                   <Store className="w-3.5 h-3.5" />
                   <span>Affiliated Mobile Accessory Store (2% Referral Partner)</span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-black text-slate-950 dark:text-white tracking-tight">
                   {user?.shopName || user?.name || 'Partner Accessory Store'} &mdash; Partner Workbench
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-400 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
                   Refer walk-in customers with damaged phones to your affiliated repair hub, track repair progress, and earn strictly 2% on completed billings.
                 </p>
                 {user?.shopName && (
-                  <div className="text-xs text-amber-400 font-semibold pt-1">
+                  <div className="text-xs text-amber-600 dark:text-amber-400 font-semibold pt-1">
                     Assigned Partner Repair Hub: <strong>{user?.shopName}</strong>
                   </div>
                 )}
@@ -284,7 +284,7 @@ export default function SellerPage() {
                   type="button"
                   onClick={loadData}
                   disabled={loading}
-                  className="p-2.5 bg-slate-950 hover:bg-slate-800 text-slate-400 hover:text-white rounded-xl border border-slate-800 transition"
+                  className="p-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-950 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white rounded-xl border border-slate-200 dark:border-slate-800 transition"
                   title="Refresh Data"
                 >
                   <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -293,77 +293,77 @@ export default function SellerPage() {
             </div>
 
             {/* Quick Metrics Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-6 mt-6 border-t border-slate-800/80">
-              <div className="bg-slate-950/70 border border-slate-800/80 p-3.5 rounded-2xl">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total 2% Earned</div>
-                <div className="text-xl font-black text-emerald-400 mt-1">₹{totalCommissionEarned.toLocaleString('en-IN')}</div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-6 mt-6 border-t border-slate-200 dark:border-slate-800/80">
+              <div className="bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 p-3.5 rounded-2xl">
+                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total 2% Earned</div>
+                <div className="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-1">₹{totalCommissionEarned.toLocaleString('en-IN')}</div>
               </div>
 
-              <div className="bg-slate-950/70 border border-slate-800/80 p-3.5 rounded-2xl">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Pending Payout</div>
-                <div className="text-xl font-black text-amber-400 mt-1">₹{pendingCommission.toLocaleString('en-IN')}</div>
+              <div className="bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 p-3.5 rounded-2xl">
+                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Pending Payout</div>
+                <div className="text-xl font-black text-amber-600 dark:text-amber-400 mt-1">₹{pendingCommission.toLocaleString('en-IN')}</div>
               </div>
 
-              <div className="bg-slate-950/70 border border-slate-800/80 p-3.5 rounded-2xl">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Paid to Bank/UPI</div>
-                <div className="text-xl font-black text-white mt-1">₹{paidCommission.toLocaleString('en-IN')}</div>
+              <div className="bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 p-3.5 rounded-2xl">
+                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Paid to Bank/UPI</div>
+                <div className="text-xl font-black text-slate-950 dark:text-white mt-1">₹{paidCommission.toLocaleString('en-IN')}</div>
               </div>
 
-              <div className="bg-slate-950/70 border border-slate-800/80 p-3.5 rounded-2xl">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Referrals Sent</div>
-                <div className="text-xl font-black text-blue-400 mt-1">{jobs.length}</div>
+              <div className="bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 p-3.5 rounded-2xl">
+                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Referrals Sent</div>
+                <div className="text-xl font-black text-blue-600 dark:text-blue-400 mt-1">{jobs.length}</div>
               </div>
 
-              <div className="bg-slate-950/70 border border-slate-800/80 p-3.5 rounded-2xl">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Completed Repairs</div>
-                <div className="text-xl font-black text-teal-400 mt-1">{completedJobsCount}</div>
+              <div className="bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 p-3.5 rounded-2xl">
+                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Completed Repairs</div>
+                <div className="text-xl font-black text-teal-600 dark:text-teal-400 mt-1">{completedJobsCount}</div>
               </div>
             </div>
           </div>
 
           {/* 2. TAB CONTROLS */}
-          <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-900 border border-slate-800 rounded-2xl">
+          <div className="flex flex-wrap items-center gap-2 p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm">
             <button
               onClick={() => setActiveTab('REFERRALS')}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition ${activeTab === 'REFERRALS'
                 ? 'bg-emerald-600 text-white shadow-md font-black'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
                 }`}
             >
               <Smartphone className="w-4 h-4" />
               <span>Repair Referrals Queue</span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-950/40">{jobs.length}</span>
+              <span className={`px-2 py-0.5 rounded-full text-[10px] ${activeTab === 'REFERRALS' ? 'bg-slate-950/25 text-white' : 'bg-slate-100 dark:bg-slate-950/40 text-slate-700 dark:text-slate-300'}`}>{jobs.length}</span>
             </button>
 
             <button
               onClick={() => setActiveTab('COMMISSIONS')}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition ${activeTab === 'COMMISSIONS'
                 ? 'bg-emerald-600 text-white shadow-md font-black'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
                 }`}
             >
               <IndianRupee className="w-4 h-4" />
               <span>2% Earnings Ledger</span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-950/40">₹{pendingCommission}</span>
+              <span className={`px-2 py-0.5 rounded-full text-[10px] ${activeTab === 'COMMISSIONS' ? 'bg-slate-950/25 text-white' : 'bg-slate-100 dark:bg-slate-950/40 text-slate-700 dark:text-slate-300'}`}>₹{pendingCommission}</span>
             </button>
 
             <button
               onClick={() => setActiveTab('INQUIRIES')}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition ${activeTab === 'INQUIRIES'
                 ? 'bg-emerald-600 text-white shadow-md font-black'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
                 }`}
             >
               <MessageSquare className="w-4 h-4" />
               <span>Customer Leads</span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-950/40">{inquiries.length}</span>
+              <span className={`px-2 py-0.5 rounded-full text-[10px] ${activeTab === 'INQUIRIES' ? 'bg-slate-950/25 text-white' : 'bg-slate-100 dark:bg-slate-950/40 text-slate-700 dark:text-slate-300'}`}>{inquiries.length}</span>
             </button>
 
             <button
               onClick={() => setActiveTab('TRACKER')}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition ${activeTab === 'TRACKER'
                 ? 'bg-emerald-600 text-white shadow-md font-black'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
                 }`}
             >
               <Search className="w-4 h-4" />
@@ -374,13 +374,13 @@ export default function SellerPage() {
               onClick={() => setActiveTab('PROFILE')}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition ${activeTab === 'PROFILE'
                 ? 'bg-emerald-600 text-white shadow-md font-black'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
                 }`}
             >
               <UserCheck className="w-4 h-4" />
               <span>Store Profile &amp; Security</span>
               {(isDefaultPassword || supabaseService.getSellerPasswordInfo(user?.email)?.isDefault) && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30 animate-pulse">
+                <span className="px-2 py-0.5 rounded-full text-[10px] bg-amber-500/20 text-amber-800 dark:text-amber-300 font-bold border border-amber-500/30 animate-pulse">
                   Reset Needed
                 </span>
               )}
@@ -394,15 +394,15 @@ export default function SellerPage() {
             <div className="space-y-4 animate-in fade-in duration-300">
 
               {/* Search & Status Filters */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900 p-4 rounded-2xl border border-slate-800">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div className="relative w-full sm:w-80">
-                  <Search className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
+                  <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400 dark:text-slate-500" />
                   <input
                     type="text"
                     value={jobSearch}
                     onChange={(e) => setJobSearch(e.target.value)}
                     placeholder="Search by ticket, customer, phone, device..."
-                    className="w-full pl-9 pr-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500 font-medium"
+                    className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-medium"
                   />
                 </div>
 
@@ -414,7 +414,7 @@ export default function SellerPage() {
                       onClick={() => setStatusFilter(st)}
                       className={`px-3 py-1.5 rounded-xl font-bold transition ${statusFilter === st
                         ? 'bg-emerald-600 text-white shadow'
-                        : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
+                        : 'bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white border border-slate-200 dark:border-slate-800'
                         }`}
                     >
                       {st.replace('_', ' ')}
@@ -424,23 +424,23 @@ export default function SellerPage() {
               </div>
 
               {/* Referrals Table */}
-              <div className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
-                <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-                  <h3 className="font-extrabold text-white text-sm">Customer Referrals Dispatched to Admin Hub</h3>
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xl">
+                <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                  <h3 className="font-extrabold text-slate-950 dark:text-white text-sm">Customer Referrals Dispatched to Admin Hub</h3>
                   <button
                     onClick={() => setIsReferralOpen(true)}
-                    className="text-xs font-bold text-emerald-400 hover:text-emerald-300 transition"
+                    className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300 transition"
                   >
                     + Create New Referral
                   </button>
                 </div>
 
                 {loading ? (
-                  <div className="p-12 text-center text-slate-400 text-xs">Loading referrals from Supabase...</div>
+                  <div className="p-12 text-center text-slate-500 dark:text-slate-400 text-xs">Loading referrals from Supabase...</div>
                 ) : filteredJobs.length === 0 ? (
                   <div className="p-12 text-center text-slate-500 space-y-3">
-                    <Smartphone className="w-10 h-10 mx-auto text-slate-700" />
-                    <div className="text-sm font-bold text-slate-300">No referral tickets found</div>
+                    <Smartphone className="w-10 h-10 mx-auto text-slate-400 dark:text-slate-700" />
+                    <div className="text-sm font-bold text-slate-700 dark:text-slate-300">No referral tickets found</div>
                     <p className="text-xs text-slate-500 max-w-md mx-auto">
                       When a customer visits your store with a damaged phone, click &quot;+ New Repair Referral Ticket&quot; to send the job to the partner repair hub and earn 2%.
                     </p>
@@ -454,7 +454,7 @@ export default function SellerPage() {
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-950/80 text-slate-400 uppercase font-bold border-b border-slate-800">
+                      <thead className="bg-slate-50 dark:bg-slate-950/80 text-slate-600 dark:text-slate-400 uppercase font-bold border-b border-slate-200 dark:border-slate-800">
                         <tr>
                           <th className="py-3.5 px-4">Ticket</th>
                           <th className="py-3.5 px-4">Customer Details</th>
@@ -466,15 +466,15 @@ export default function SellerPage() {
                           <th className="py-3.5 px-4 text-right">Send Ticket</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800/80 font-medium">
+                      <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800/80 font-medium">
                         {filteredJobs.map((job) => {
                           const isCompleted = job.status === 'COMPLETED';
                           const isPaid = job.commission_status === 'PAID';
                           const jobImages = getRepairJobImages(job);
                           return (
-                            <tr key={job.id} className="hover:bg-slate-800/30 transition">
+                            <tr key={job.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition">
                               <td className="py-3 px-4">
-                                <div className="font-mono font-black text-amber-400 text-sm">{job.ticket_id}</div>
+                                <div className="font-mono font-black text-amber-600 dark:text-amber-400 text-sm">{job.ticket_id}</div>
                                 <div className="text-[10px] text-slate-500">
                                   {new Date(job.created_at).toLocaleDateString('en-IN', {
                                     day: 'numeric',
@@ -484,9 +484,9 @@ export default function SellerPage() {
                               </td>
 
                               <td className="py-3 px-4">
-                                <div className="font-bold text-white">{job.customer_name}</div>
-                                <div className="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5">
-                                  <Phone className="w-3 h-3 text-slate-500" />
+                                <div className="font-bold text-slate-950 dark:text-white">{job.customer_name}</div>
+                                <div className="text-[11px] text-slate-600 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
+                                  <Phone className="w-3 h-3 text-slate-400 dark:text-slate-500" />
                                   <span>{job.customer_phone}</span>
                                 </div>
                               </td>
@@ -500,7 +500,7 @@ export default function SellerPage() {
                                         setLightboxImages(jobImages);
                                         setLightboxTitle(`${job.ticket_id} • ${job.device_brand} ${job.device_model} Photos`);
                                       }}
-                                      className="relative group shrink-0 rounded-xl overflow-hidden border border-slate-700 w-11 h-11 bg-slate-950 hover:border-emerald-400 transition shadow"
+                                      className="relative group shrink-0 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 w-11 h-11 bg-slate-100 dark:bg-slate-950 hover:border-emerald-400 transition shadow"
                                       title="Click to view device intake photos"
                                     >
                                       <img src={jobImages[0]} alt="device" className="w-full h-full object-cover group-hover:scale-110 transition duration-200" />
@@ -510,10 +510,10 @@ export default function SellerPage() {
                                     </button>
                                   )}
                                   <div className="min-w-0">
-                                    <div className="font-bold text-slate-200">
+                                    <div className="font-bold text-slate-900 dark:text-slate-200">
                                       {job.device_brand} &bull; {job.device_model}
                                     </div>
-                                    <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                                    <div className="text-[11px] text-slate-600 dark:text-slate-400 truncate mt-0.5">
                                       {job.problem_description}
                                     </div>
                                   </div>
@@ -522,12 +522,12 @@ export default function SellerPage() {
 
                               <td className="py-3 px-4">
                                 <span className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${job.status === 'COMPLETED'
-                                  ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                                  ? 'bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border-emerald-500/40'
                                   : job.status === 'IN_PROGRESS'
-                                    ? 'bg-blue-500/20 text-blue-400 border-blue-500/40'
+                                    ? 'bg-blue-500/15 dark:bg-blue-500/20 text-blue-700 dark:text-blue-400 border-blue-500/40'
                                     : job.status === 'ACCEPTED'
-                                      ? 'bg-purple-500/20 text-purple-400 border-purple-500/40'
-                                      : 'bg-amber-500/20 text-amber-400 border-amber-500/40'
+                                      ? 'bg-purple-500/15 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 border-purple-500/40'
+                                      : 'bg-amber-500/15 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 border-amber-500/40'
                                   }`}>
                                   {job.status.replace('_', ' ')}
                                 </span>
@@ -535,17 +535,17 @@ export default function SellerPage() {
 
                               <td className="py-3 px-4">
                                 {isCompleted ? (
-                                  <div className="font-black text-white text-sm">
+                                  <div className="font-black text-slate-950 dark:text-white text-sm">
                                     ₹{Number(job.final_amount).toLocaleString('en-IN')}
                                   </div>
                                 ) : (
-                                  <div className="text-slate-400 text-xs">Est: ₹{job.estimated_cost || 0}</div>
+                                  <div className="text-slate-600 dark:text-slate-400 text-xs">Est: ₹{job.estimated_cost || 0}</div>
                                 )}
                               </td>
 
                               <td className="py-3 px-4">
                                 {isCompleted ? (
-                                  <div className="font-black text-emerald-400 text-sm">
+                                  <div className="font-black text-emerald-600 dark:text-emerald-400 text-sm">
                                     ₹{Number(job.seller_commission_amount || 0).toLocaleString('en-IN')}
                                   </div>
                                 ) : (
@@ -556,8 +556,8 @@ export default function SellerPage() {
                               <td className="py-3 px-4">
                                 {isCompleted ? (
                                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isPaid
-                                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                                    : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                                    ? 'bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
+                                    : 'bg-amber-500/15 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 border border-amber-500/30'
                                     }`}>
                                     {isPaid ? 'PAID TO BANK' : 'PENDING SETTLEMENT'}
                                   </span>
@@ -582,7 +582,7 @@ export default function SellerPage() {
                                       })}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#25D366]/20 hover:bg-[#25D366] text-[#25D366] hover:text-slate-950 font-bold rounded-xl text-xs transition border border-[#25D366]/30 shadow-sm"
+                                      className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#25D366]/15 hover:bg-[#25D366] text-emerald-700 dark:text-[#25D366] hover:text-slate-950 font-bold rounded-xl text-xs transition border border-[#25D366]/30 shadow-sm"
                                       title="Send Tracking ID to Customer WhatsApp"
                                     >
                                       <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -607,7 +607,7 @@ export default function SellerPage() {
                                     })}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 font-bold rounded-xl text-xs transition border border-amber-500/30 shadow-sm"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-amber-500/15 hover:bg-amber-500 text-amber-700 dark:text-amber-300 hover:text-slate-950 font-bold rounded-xl text-xs transition border border-amber-500/30 shadow-sm"
                                     title="Alert Admin Workshop on WhatsApp"
                                   >
                                     <Wrench className="w-3.5 h-3.5" />
@@ -632,23 +632,23 @@ export default function SellerPage() {
           {/* ============================================================== */}
           {activeTab === 'COMMISSIONS' && (
             <div className="space-y-4 animate-in fade-in duration-300">
-              <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                 <div>
-                  <h3 className="font-extrabold text-white text-base">Your 2% Referral Commission Ledger</h3>
-                  <p className="text-xs text-slate-400 mt-1 max-w-xl">
+                  <h3 className="font-extrabold text-slate-950 dark:text-white text-base">Your 2% Referral Commission Ledger</h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
                     Every completed repair referred by your store earns you strictly 2% of the total billing amount. Payouts are settled directly by the Admin Hub via UPI.
                   </p>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 bg-slate-950 border border-slate-800 p-4 rounded-2xl shrink-0">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shrink-0">
                   <div>
-                    <div className="text-[10px] text-slate-400 uppercase font-bold">Awaiting Payout</div>
-                    <div className="text-2xl font-black text-amber-400">₹{pendingCommission}</div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">Awaiting Payout</div>
+                    <div className="text-2xl font-black text-amber-600 dark:text-amber-400">₹{pendingCommission}</div>
                   </div>
-                  <div className="hidden sm:block h-8 w-px bg-slate-800" />
+                  <div className="hidden sm:block h-8 w-px bg-slate-200 dark:bg-slate-800" />
                   <div>
-                    <div className="text-[10px] text-slate-400 uppercase font-bold">Total Paid to Date</div>
-                    <div className="text-2xl font-black text-emerald-400">₹{paidCommission}</div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">Total Paid to Date</div>
+                    <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400">₹{paidCommission}</div>
                   </div>
                   {pendingCommission > 0 && (
                     <button
@@ -664,22 +664,22 @@ export default function SellerPage() {
               </div>
 
               {/* Commission Ledger Table */}
-              <div className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
-                <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-                  <h4 className="font-bold text-white text-sm">Payout History &amp; UPI Reference Log</h4>
-                  <span className="text-xs text-slate-400">{commissions.data?.length || 0} payout records</span>
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xl">
+                <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                  <h4 className="font-bold text-slate-950 dark:text-white text-sm">Payout History &amp; UPI Reference Log</h4>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">{commissions.data?.length || 0} payout records</span>
                 </div>
 
                 {commissions.data?.length === 0 ? (
                   <div className="p-12 text-center text-slate-500 space-y-2">
-                    <IndianRupee className="w-10 h-10 mx-auto text-slate-700" />
-                    <div className="text-sm font-bold text-slate-300">No commission records yet</div>
+                    <IndianRupee className="w-10 h-10 mx-auto text-slate-400 dark:text-slate-700" />
+                    <div className="text-sm font-bold text-slate-700 dark:text-slate-300">No commission records yet</div>
                     <p className="text-xs text-slate-500">When your referred customers complete repairs at the admin shop, your 2% fees will reflect here.</p>
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-950/80 text-slate-400 uppercase font-bold border-b border-slate-800">
+                      <thead className="bg-slate-50 dark:bg-slate-950/80 text-slate-600 dark:text-slate-400 uppercase font-bold border-b border-slate-200 dark:border-slate-800">
                         <tr>
                           <th className="py-3.5 px-4">Ticket</th>
                           <th className="py-3.5 px-4">Final Repair Bill</th>
@@ -688,30 +688,30 @@ export default function SellerPage() {
                           <th className="py-3.5 px-4">UPI Reference / Settlement Date</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800/80 font-medium">
+                      <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800/80 font-medium">
                         {commissions.data.map((c) => {
                           const isPaid = c.status === 'PAID';
                           return (
-                            <tr key={c.id} className="hover:bg-slate-800/30 transition">
-                              <td className="py-3 px-4 font-mono font-bold text-amber-400">{c.ticket_id}</td>
-                              <td className="py-3 px-4 font-bold text-slate-200">
+                            <tr key={c.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition">
+                              <td className="py-3 px-4 font-mono font-bold text-amber-600 dark:text-amber-400">{c.ticket_id}</td>
+                              <td className="py-3 px-4 font-bold text-slate-800 dark:text-slate-200">
                                 ₹{Number(c.final_repair_amount).toLocaleString('en-IN')}
                               </td>
-                              <td className="py-3 px-4 font-black text-emerald-400 text-sm">
+                              <td className="py-3 px-4 font-black text-emerald-600 dark:text-emerald-400 text-sm">
                                 ₹{Number(c.commission_amount).toLocaleString('en-IN')}
                               </td>
                               <td className="py-3 px-4">
                                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isPaid
-                                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                                  : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                                  ? 'bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
+                                  : 'bg-amber-500/15 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 border border-amber-500/30'
                                   }`}>
                                   {c.status}
                                 </span>
                               </td>
-                              <td className="py-3 px-4 text-slate-400 text-[11px]">
+                              <td className="py-3 px-4 text-slate-600 dark:text-slate-400 text-[11px]">
                                 {isPaid ? (
                                   <div>
-                                    <div className="font-mono text-emerald-400 font-bold">{c.payment_reference}</div>
+                                    <div className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">{c.payment_reference}</div>
                                     <div className="text-[10px] text-slate-500">
                                       {c.paid_at ? new Date(c.paid_at).toLocaleDateString('en-IN') : 'Paid'}
                                     </div>
@@ -737,29 +737,29 @@ export default function SellerPage() {
           {/* ============================================================== */}
           {activeTab === 'INQUIRIES' && (
             <div className="space-y-4 animate-in fade-in duration-300">
-              <div className="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl">
-                <h3 className="font-extrabold text-white text-base">Incoming Product Inquiries &amp; Customer Leads</h3>
-                <p className="text-xs text-slate-400 mt-1">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-xl">
+                <h3 className="font-extrabold text-slate-950 dark:text-white text-base">Incoming Product Inquiries &amp; Customer Leads</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                   Questions sent by nearby customers browsing accessories uploaded by your store.
                 </p>
               </div>
 
               {inquiries.length === 0 ? (
-                <div className="bg-slate-900 border border-slate-800 rounded-3xl p-12 text-center text-slate-500 space-y-2">
-                  <MessageSquare className="w-10 h-10 mx-auto text-slate-700" />
-                  <div className="text-sm font-bold text-slate-300">No customer leads in inbox</div>
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-12 text-center text-slate-500 space-y-2">
+                  <MessageSquare className="w-10 h-10 mx-auto text-slate-400 dark:text-slate-700" />
+                  <div className="text-sm font-bold text-slate-700 dark:text-slate-300">No customer leads in inbox</div>
                   <p className="text-xs text-slate-500">When visitors send queries about your products, they will appear here instantly.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {inquiries.map((inq) => (
-                    <div key={inq.id} className="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-lg space-y-3">
+                    <div key={inq.id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-lg space-y-3">
                       <div className="flex items-start justify-between">
                         <div>
-                          <span className="text-[10px] font-bold text-emerald-400 uppercase bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                          <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                             PRODUCT QUERY
                           </span>
-                          <h4 className="font-extrabold text-white text-sm mt-1">{inq.item_name}</h4>
+                          <h4 className="font-extrabold text-slate-950 dark:text-white text-sm mt-1">{inq.item_name}</h4>
                         </div>
                         <span className="text-[10px] text-slate-500">
                           {new Date(inq.created_at).toLocaleDateString('en-IN', {
@@ -769,14 +769,14 @@ export default function SellerPage() {
                         </span>
                       </div>
 
-                      <div className="bg-slate-950 p-3 rounded-2xl border border-slate-800/80 space-y-1 text-xs">
-                        <div className="text-slate-300 font-bold">{inq.customer_name}</div>
-                        <div className="text-slate-400 text-[11px] flex items-center gap-1">
-                          <Phone className="w-3 h-3 text-slate-500" />
+                      <div className="bg-slate-50 dark:bg-slate-950 p-3 rounded-2xl border border-slate-200 dark:border-slate-800/80 space-y-1 text-xs">
+                        <div className="text-slate-900 dark:text-slate-300 font-bold">{inq.customer_name}</div>
+                        <div className="text-slate-600 dark:text-slate-400 text-[11px] flex items-center gap-1">
+                          <Phone className="w-3 h-3 text-slate-400 dark:text-slate-500" />
                           <span>{inq.customer_phone}</span>
                         </div>
                         {inq.message && (
-                          <p className="text-slate-300 text-xs italic pt-1 border-t border-slate-800/60 mt-1">
+                          <p className="text-slate-700 dark:text-slate-300 text-xs italic pt-1 border-t border-slate-200 dark:border-slate-800/60 mt-1">
                             &ldquo;{inq.message}&rdquo;
                           </p>
                         )}
@@ -806,10 +806,10 @@ export default function SellerPage() {
           {/* ============================================================== */}
           {activeTab === 'TRACKER' && (
             <div className="space-y-6 animate-in fade-in duration-300">
-              <div className="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl max-w-2xl mx-auto space-y-4">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-xl max-w-2xl mx-auto space-y-4">
                 <div className="text-center space-y-1">
-                  <h3 className="font-extrabold text-white text-lg">Instant Repair Ticket Progress Lookup</h3>
-                  <p className="text-xs text-slate-400">Enter a customer ticket code to inspect repair stage and payout readiness.</p>
+                  <h3 className="font-extrabold text-slate-950 dark:text-white text-lg">Instant Repair Ticket Progress Lookup</h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">Enter a customer ticket code to inspect repair stage and payout readiness.</p>
                 </div>
 
                 <form onSubmit={handleTrackTicket} className="flex gap-2">
@@ -819,7 +819,7 @@ export default function SellerPage() {
                     value={ticketInput}
                     onChange={(e) => setTicketInput(e.target.value)}
                     placeholder="Enter Ticket ID (e.g. REP-1001)"
-                    className="flex-1 px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-mono text-sm uppercase focus:outline-none focus:border-emerald-500"
+                    className="flex-1 px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white font-mono text-sm uppercase focus:outline-none focus:border-emerald-500"
                   />
                   <button
                     type="submit"
@@ -831,30 +831,30 @@ export default function SellerPage() {
                 </form>
 
                 {trackingError && (
-                  <div className="p-3 bg-rose-950/60 border border-rose-800 text-rose-300 text-xs rounded-xl flex items-center gap-2">
+                  <div className="p-3 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs rounded-xl flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{trackingError}</span>
                   </div>
                 )}
 
                 {trackedJob && (
-                  <div className="p-5 bg-slate-950 border border-slate-800 rounded-2xl space-y-3 text-xs animate-in fade-in">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                      <span className="font-mono font-black text-amber-400 text-base">{trackedJob.ticket_id}</span>
-                      <span className="px-2.5 py-0.5 rounded-full font-bold uppercase text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  <div className="p-5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-3 text-xs animate-in fade-in">
+                    <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+                      <span className="font-mono font-black text-amber-600 dark:text-amber-400 text-base">{trackedJob.ticket_id}</span>
+                      <span className="px-2.5 py-0.5 rounded-full font-bold uppercase text-[10px] bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
                         {trackedJob.status}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-slate-300">
-                      <div>Customer: <strong className="text-white">{trackedJob.customer_name}</strong></div>
-                      <div>Device: <strong className="text-white">{trackedJob.device_brand} {trackedJob.device_model}</strong></div>
-                      <div>Issue: <span className="text-slate-400">{trackedJob.problem_description}</span></div>
-                      <div>Final Bill: <strong className="text-white">₹{trackedJob.final_amount || 0}</strong></div>
+                    <div className="grid grid-cols-2 gap-2 text-slate-700 dark:text-slate-300">
+                      <div>Customer: <strong className="text-slate-950 dark:text-white">{trackedJob.customer_name}</strong></div>
+                      <div>Device: <strong className="text-slate-950 dark:text-white">{trackedJob.device_brand} {trackedJob.device_model}</strong></div>
+                      <div>Issue: <span className="text-slate-600 dark:text-slate-400">{trackedJob.problem_description}</span></div>
+                      <div>Final Bill: <strong className="text-slate-950 dark:text-white">₹{trackedJob.final_amount || 0}</strong></div>
                     </div>
 
                     {trackedJob.seller_commission_amount > 0 && (
-                      <div className="p-2.5 bg-emerald-950/40 border border-emerald-800/60 rounded-xl text-emerald-300 flex items-center justify-between">
+                      <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-xl text-emerald-700 dark:text-emerald-300 flex items-center justify-between">
                         <span>Your 2% Commission:</span>
                         <strong className="text-sm font-black">₹{trackedJob.seller_commission_amount}</strong>
                       </div>
@@ -862,9 +862,9 @@ export default function SellerPage() {
 
                     {/* Attached Intake Photos */}
                     {getRepairJobImages(trackedJob).length > 0 && (
-                      <div className="pt-2 border-t border-slate-800">
-                        <div className="text-[10px] uppercase font-bold text-slate-400 mb-2 flex items-center gap-1.5">
-                          <Smartphone className="w-3.5 h-3.5 text-emerald-400" />
+                      <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
+                        <div className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-400 mb-2 flex items-center gap-1.5">
+                          <Smartphone className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                           <span>Intake Condition Photos ({getRepairJobImages(trackedJob).length}):</span>
                         </div>
                         <div className="flex items-center gap-2 overflow-x-auto">
@@ -876,7 +876,7 @@ export default function SellerPage() {
                                 setLightboxImages(getRepairJobImages(trackedJob));
                                 setLightboxTitle(`${trackedJob.ticket_id} • ${trackedJob.device_brand} ${trackedJob.device_model} Photos`);
                               }}
-                              className="w-14 h-14 rounded-xl overflow-hidden border border-slate-700 hover:border-emerald-400 shrink-0 transition"
+                              className="w-14 h-14 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:border-emerald-400 shrink-0 transition"
                             >
                               <img src={img} alt="intake" className="w-full h-full object-cover" />
                             </button>
@@ -898,15 +898,15 @@ export default function SellerPage() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                 {/* Left Card: Store Details */}
-                <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                    <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
-                      <Store className="w-4 h-4 text-emerald-400" />
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-4 shadow-sm">
+                  <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                    <h3 className="text-sm font-black text-slate-950 dark:text-white uppercase tracking-wider flex items-center gap-2">
+                      <Store className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       <span>Store Profile</span>
                     </h3>
                     <Link
                       href="/seller/profile"
-                      className="text-[11px] font-bold text-emerald-400 hover:underline flex items-center gap-1"
+                      className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
                     >
                       <span>Full Profile Page</span>
                       <ArrowRight className="w-3 h-3" />
@@ -916,54 +916,54 @@ export default function SellerPage() {
                   <div className="space-y-3 text-xs">
                     <div>
                       <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Store / Partner Name</div>
-                      <div className="font-bold text-white text-sm mt-0.5">{user?.shopName || user?.name || 'Partner Store'}</div>
+                      <div className="font-bold text-slate-950 dark:text-white text-sm mt-0.5">{user?.shopName || user?.name || 'Partner Store'}</div>
                     </div>
 
                     <div>
                       <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Login Email</div>
-                      <div className="font-mono text-slate-300 mt-0.5 truncate">{user?.email}</div>
+                      <div className="font-mono text-slate-700 dark:text-slate-300 mt-0.5 truncate">{user?.email}</div>
                     </div>
 
                     {user?.phone && (
                       <div>
                         <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Registered Phone</div>
-                        <div className="font-mono text-slate-300 mt-0.5">{user?.phone}</div>
+                        <div className="font-mono text-slate-700 dark:text-slate-300 mt-0.5">{user?.phone}</div>
                       </div>
                     )}
 
                     <div>
                       <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Assigned Repair Hub</div>
-                      <div className="text-amber-400 font-bold mt-0.5">{user?.shopName || 'Registered Workshop Admin'}</div>
+                      <div className="text-amber-600 dark:text-amber-400 font-bold mt-0.5">{user?.shopName || 'Registered Workshop Admin'}</div>
                     </div>
 
                     <div>
                       <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Commission Terms</div>
-                      <div className="text-emerald-400 font-bold mt-0.5">Strictly 2% referral fee on completed jobs</div>
+                      <div className="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">Strictly 2% referral fee on completed jobs</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Right Card: Security & Password Management */}
-                <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-7 space-y-5">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-7 space-y-5 shadow-sm">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
                     <div>
-                      <h3 className="text-base font-black text-white flex items-center gap-2">
-                        <KeyRound className="w-5 h-5 text-amber-400" />
+                      <h3 className="text-base font-black text-slate-950 dark:text-white flex items-center gap-2">
+                        <KeyRound className="w-5 h-5 text-amber-500 dark:text-amber-400" />
                         <span>Security &amp; Password Management</span>
                       </h3>
-                      <p className="text-xs text-slate-400 mt-0.5">
+                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                         Reset your default password so the login popup warning is permanently cleared.
                       </p>
                     </div>
 
                     {(isDefaultPassword || supabaseService.getSellerPasswordInfo(user?.email)?.isDefault) ? (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/40 self-start sm:self-auto animate-pulse">
-                        <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-amber-500/15 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-400/50 self-start sm:self-auto animate-pulse">
+                        <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                         Default Password Active
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 self-start sm:self-auto">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 self-start sm:self-auto">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                         Custom Password Active
                       </span>
                     )}
@@ -971,23 +971,23 @@ export default function SellerPage() {
 
                   {/* Warning banner */}
                   {(isDefaultPassword || supabaseService.getSellerPasswordInfo(user?.email)?.isDefault) && (
-                    <div className="p-3 bg-amber-500/10 border border-amber-500/30 text-amber-300 rounded-2xl text-xs flex items-center gap-2">
-                      <AlertTriangle className="w-4 h-4 shrink-0 text-amber-400" />
-                      <span>Your account is using default password <strong className="text-white font-mono">Seller@123</strong>. Please update it below.</span>
+                    <div className="p-3 bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/30 text-amber-800 dark:text-amber-300 rounded-2xl text-xs flex items-center gap-2">
+                      <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                      <span>Your account is using default password <strong className="text-slate-950 dark:text-white font-mono">Seller@123</strong>. Please update it below.</span>
                     </div>
                   )}
 
                   {/* Error & Success alerts */}
                   {profileError && (
-                    <div className="p-3 bg-rose-950/80 border border-rose-800 text-rose-300 rounded-2xl text-xs flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+                    <div className="p-3 bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 rounded-2xl text-xs flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4 shrink-0 text-rose-500 dark:text-rose-400" />
                       <span>{profileError}</span>
                     </div>
                   )}
 
                   {profileSuccess && (
-                    <div className="p-3 bg-emerald-950/80 border border-emerald-800 text-emerald-300 rounded-2xl text-xs flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+                    <div className="p-3 bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 rounded-2xl text-xs flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                       <span>{profileSuccess}</span>
                     </div>
                   )}
@@ -995,24 +995,24 @@ export default function SellerPage() {
                   {/* Form */}
                   <form onSubmit={handleInTabPasswordUpdate} className="space-y-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1 flex items-center justify-between">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 flex items-center justify-between">
                         <span>Current Password</span>
-                        <span className="text-[10px] text-amber-400 font-mono">Default: Seller@123</span>
+                        <span className="text-[10px] text-amber-600 dark:text-amber-400 font-mono">Default: Seller@123</span>
                       </label>
                       <div className="relative">
-                        <Lock className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
+                        <Lock className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
                         <input
                           type={profileShowCurrent ? 'text' : 'password'}
                           required
                           value={profileCurrentPwd}
                           onChange={(e) => setProfileCurrentPwd(e.target.value)}
                           placeholder="Current password (default: Seller@123)"
-                          className="w-full pl-10 pr-10 py-2.5 bg-slate-950/90 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-amber-500 font-mono"
+                          className="w-full pl-10 pr-10 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-amber-500 font-mono"
                         />
                         <button
                           type="button"
                           onClick={() => setProfileShowCurrent(!profileShowCurrent)}
-                          className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300"
+                          className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-300"
                         >
                           {profileShowCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -1021,23 +1021,23 @@ export default function SellerPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-bold text-slate-300 mb-1">
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                           New Secure Password
                         </label>
                         <div className="relative">
-                          <KeyRound className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
+                          <KeyRound className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
                           <input
                             type={profileShowNew ? 'text' : 'password'}
                             required
                             value={profileNewPwd}
                             onChange={(e) => setProfileNewPwd(e.target.value)}
                             placeholder="Min 6 characters"
-                            className="w-full pl-10 pr-10 py-2.5 bg-slate-950/90 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                            className="w-full pl-10 pr-10 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                           />
                           <button
                             type="button"
                             onClick={() => setProfileShowNew(!profileShowNew)}
-                            className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300"
+                            className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-300"
                           >
                             {profileShowNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                           </button>
@@ -1045,23 +1045,23 @@ export default function SellerPage() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-300 mb-1">
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                           Confirm New Password
                         </label>
                         <div className="relative">
-                          <ShieldCheck className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
+                          <ShieldCheck className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
                           <input
                             type={profileShowConfirm ? 'text' : 'password'}
                             required
                             value={profileConfirmPwd}
                             onChange={(e) => setProfileConfirmPwd(e.target.value)}
                             placeholder="Repeat new password"
-                            className="w-full pl-10 pr-10 py-2.5 bg-slate-950/90 border border-slate-700/80 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                            className="w-full pl-10 pr-10 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                           />
                           <button
                             type="button"
                             onClick={() => setProfileShowConfirm(!profileShowConfirm)}
-                            className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300"
+                            className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-300"
                           >
                             {profileShowConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                           </button>

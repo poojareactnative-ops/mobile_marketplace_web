@@ -36,7 +36,7 @@ export const COMING_SOON_FEATURES = {
   },
 };
 
-export default function ComingSoonModal({ feature, onClose }) {
+export function FeatureReminderBox({ feature }) {
   const { user } = useAuth();
   const [reminderEmail, setReminderEmail] = useState('');
   const [reminderSet, setReminderSet] = useState(false);
@@ -64,8 +64,6 @@ export default function ComingSoonModal({ feature, onClose }) {
   }, [feature, user]);
 
   if (!feature) return null;
-
-  const isFault = feature.type === 'FAULT';
 
   const handleSetReminder = async (e) => {
     e.preventDefault();
@@ -125,6 +123,60 @@ export default function ComingSoonModal({ feature, onClose }) {
       setSubmitting(false);
     }
   };
+
+  return (
+    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-3 text-left">
+      <div className="flex items-center gap-2">
+        <Bell className="w-4 h-4 text-amber-500" />
+        <span className="text-xs font-bold text-slate-900 dark:text-white">
+          Get Notified When It Launches
+        </span>
+      </div>
+
+      {reminderSet ? (
+        <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs flex items-center gap-2 font-medium">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
+          <span>
+            Reminder set! We will notify <strong>{reminderEmail || 'you'}</strong> as soon as this feature goes live.
+          </span>
+        </div>
+      ) : (
+        <form onSubmit={handleSetReminder} className="space-y-2">
+          {submitError && (
+            <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+              {submitError}
+            </p>
+          )}
+          <div className="flex flex-col xs:flex-row sm:flex-row gap-2">
+            <input
+              type="email"
+              required
+              value={reminderEmail}
+              onChange={(e) => setReminderEmail(e.target.value)}
+              placeholder="Enter your email address"
+              className="flex-1 px-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 text-slate-900 dark:text-white placeholder-slate-400"
+            />
+            <button
+              type="submit"
+              disabled={submitting}
+              className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-xl text-xs shadow-md transition whitespace-nowrap disabled:opacity-60"
+            >
+              {submitting ? 'Saving...' : 'Remind Me'}
+            </button>
+          </div>
+          <p className="text-[10px] text-slate-500 dark:text-slate-400">
+            No spam. We&apos;ll only send a single ping when the module opens for public release.
+          </p>
+        </form>
+      )}
+    </div>
+  );
+}
+
+export default function ComingSoonModal({ feature, onClose }) {
+  if (!feature) return null;
+
+  const isFault = feature.type === 'FAULT';
 
   return (
     <div
@@ -187,51 +239,7 @@ export default function ComingSoonModal({ feature, onClose }) {
         </p>
 
         {/* Remind Me Section */}
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-3">
-          <div className="flex items-center gap-2">
-            <Bell className="w-4 h-4 text-amber-500" />
-            <span className="text-xs font-bold text-slate-900 dark:text-white">
-              Get Notified When It Launches
-            </span>
-          </div>
-
-          {reminderSet ? (
-            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs flex items-center gap-2 font-medium">
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
-              <span>
-                Reminder set! We will notify <strong>{reminderEmail || 'you'}</strong> as soon as this feature goes live.
-              </span>
-            </div>
-          ) : (
-            <form onSubmit={handleSetReminder} className="space-y-2">
-              {submitError && (
-                <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
-                  {submitError}
-                </p>
-              )}
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  required
-                  value={reminderEmail}
-                  onChange={(e) => setReminderEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  className="flex-1 px-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 text-slate-900 dark:text-white placeholder-slate-400"
-                />
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-xl text-xs shadow-md transition whitespace-nowrap disabled:opacity-60"
-                >
-                  {submitting ? 'Saving...' : 'Remind Me'}
-                </button>
-              </div>
-              <p className="text-[10px] text-slate-400">
-                No spam. We&apos;ll only send a single ping when the module opens for public release.
-              </p>
-            </form>
-          )}
-        </div>
+        <FeatureReminderBox feature={feature} />
 
         {/* Actions Footer */}
         <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">

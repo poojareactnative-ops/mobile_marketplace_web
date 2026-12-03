@@ -15,6 +15,8 @@ import {
   Tag,
   Star
 } from 'lucide-react';
+import ComingSoonPageShell from '../../components/ComingSoonPageShell';
+import { COMING_SOON_FEATURES } from '../../components/ComingSoonModal';
 
 const INITIAL_STORIES = [
   {
@@ -136,7 +138,8 @@ export default function ExperienceSharePage() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white transition-colors duration-200">
+    <ComingSoonPageShell feature={COMING_SOON_FEATURES.EXPERIENCE}>
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white transition-colors duration-200">
       {/* Header Banner */}
       <section className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-b from-purple-500/10 via-transparent to-transparent py-14 sm:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
@@ -425,6 +428,7 @@ export default function ExperienceSharePage() {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </ComingSoonPageShell>
   );
 }

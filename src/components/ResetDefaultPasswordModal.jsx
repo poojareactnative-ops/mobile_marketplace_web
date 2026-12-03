@@ -63,9 +63,9 @@ export default function ResetDefaultPasswordModal({ isOpen, onClose, onSuccess }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 dark:bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-lg bg-slate-900 border border-amber-500/40 rounded-3xl p-4 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-500/40 rounded-3xl p-4 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Glow Accents */}
@@ -76,7 +76,7 @@ export default function ResetDefaultPasswordModal({ isOpen, onClose, onSuccess }
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 text-slate-400 hover:text-white rounded-xl bg-slate-800/80 hover:bg-slate-700 transition"
+          className="absolute top-5 right-5 p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 transition"
           title="Remind me later"
         >
           <X className="w-4 h-4" />
@@ -84,34 +84,34 @@ export default function ResetDefaultPasswordModal({ isOpen, onClose, onSuccess }
 
         {/* Header Badge */}
         <div className="flex items-center gap-2 mb-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40">
-            <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-500/15 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40">
+            <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
             Security Notice &bull; Action Required
           </span>
         </div>
 
         {/* Title */}
-        <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2.5">
-          <KeyRound className="w-6 h-6 text-amber-400" />
+        <h2 className="text-xl sm:text-2xl font-black text-slate-950 dark:text-white tracking-tight flex items-center gap-2.5">
+          <KeyRound className="w-6 h-6 text-amber-500 dark:text-amber-400" />
           <span>Reset Default Password</span>
         </h2>
 
         {/* Explanation */}
-        <p className="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
-          Welcome <strong className="text-white">{user?.name || 'Partner'}</strong>! Your store account is currently protected by the system temporary default password (<code className="text-amber-300 bg-amber-950/60 px-1.5 py-0.5 rounded font-mono text-xs">Seller@123</code>). Please set your own private password to secure your store referrals and commissions.
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+          Welcome <strong className="text-slate-950 dark:text-white">{user?.name || 'Partner'}</strong>! Your store account is currently protected by the system temporary default password (<code className="text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-1.5 py-0.5 rounded font-mono text-xs">Seller@123</code>). Please set your own private password to secure your store referrals and commissions.
         </p>
 
         {/* Status Messages */}
         {error && (
-          <div className="mt-4 p-3 bg-rose-950/80 border border-rose-800 text-rose-300 rounded-2xl text-xs flex items-center gap-2 animate-in fade-in">
-            <ShieldAlert className="w-4 h-4 shrink-0 text-rose-400" />
+          <div className="mt-4 p-3 bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 rounded-2xl text-xs flex items-center gap-2 animate-in fade-in">
+            <ShieldAlert className="w-4 h-4 shrink-0 text-rose-500 dark:text-rose-400" />
             <span>{error}</span>
           </div>
         )}
 
         {success && (
-          <div className="mt-4 p-3 bg-emerald-950/80 border border-emerald-800 text-emerald-300 rounded-2xl text-xs flex items-center gap-2 animate-in fade-in">
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+          <div className="mt-4 p-3 bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 rounded-2xl text-xs flex items-center gap-2 animate-in fade-in">
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
             <span>{success}</span>
           </div>
         )}
@@ -120,24 +120,24 @@ export default function ResetDefaultPasswordModal({ isOpen, onClose, onSuccess }
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {/* Current Default Password */}
           <div>
-            <label className="block text-xs font-bold text-slate-300 mb-1.5 flex items-center justify-between">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center justify-between">
               <span>Current Default Password</span>
-              <span className="text-[10px] text-amber-400 font-mono">Default: Seller@123</span>
+              <span className="text-[10px] text-amber-600 dark:text-amber-400 font-mono">Default: Seller@123</span>
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
+              <Lock className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
               <input
                 type={showCurrent ? 'text' : 'password'}
                 required
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Seller@123"
-                className="w-full pl-10 pr-10 py-2.5 bg-slate-950/90 border border-slate-700/80 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 font-mono"
+                className="w-full pl-10 pr-10 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 font-mono"
               />
               <button
                 type="button"
                 onClick={() => setShowCurrent(!showCurrent)}
-                className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300"
+                className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-300"
               >
                 {showCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -146,24 +146,24 @@ export default function ResetDefaultPasswordModal({ isOpen, onClose, onSuccess }
 
           {/* New Password */}
           <div>
-            <label className="block text-xs font-bold text-slate-300 mb-1.5 flex items-center justify-between">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center justify-between">
               <span>New Secure Password</span>
               <span className="text-[10px] text-slate-500">Min 6 characters</span>
             </label>
             <div className="relative">
-              <KeyRound className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
+              <KeyRound className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
               <input
                 type={showNew ? 'text' : 'password'}
                 required
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Enter new private password"
-                className="w-full pl-10 pr-10 py-2.5 bg-slate-950/90 border border-slate-700/80 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                className="w-full pl-10 pr-10 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
               />
               <button
                 type="button"
                 onClick={() => setShowNew(!showNew)}
-                className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300"
+                className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-300"
               >
                 {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -172,23 +172,23 @@ export default function ResetDefaultPasswordModal({ isOpen, onClose, onSuccess }
 
           {/* Confirm Password */}
           <div>
-            <label className="block text-xs font-bold text-slate-300 mb-1.5">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               Confirm New Password
             </label>
             <div className="relative">
-              <ShieldCheck className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
+              <ShieldCheck className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
               <input
                 type={showConfirm ? 'text' : 'password'}
                 required
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-enter new private password"
-                className="w-full pl-10 pr-10 py-2.5 bg-slate-950/90 border border-slate-700/80 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                className="w-full pl-10 pr-10 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
               />
               <button
                 type="button"
                 onClick={() => setShowConfirm(!showConfirm)}
-                className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300"
+                className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-300"
               >
                 {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -196,8 +196,8 @@ export default function ResetDefaultPasswordModal({ isOpen, onClose, onSuccess }
           </div>
 
           {/* Password Guidance */}
-          <div className="bg-slate-950/60 border border-slate-800 p-3 rounded-2xl text-[11px] text-slate-400 space-y-1">
-            <div className="text-slate-300 font-bold">Why reset your password?</div>
+          <div className="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-3 rounded-2xl text-[11px] text-slate-600 dark:text-slate-400 space-y-1">
+            <div className="text-slate-800 dark:text-slate-300 font-bold">Why reset your password?</div>
             <div>&bull; Protects referral commission payouts credited to your account.</div>
             <div>&bull; Prevents unauthorized edits to your mobile accessory store catalog.</div>
             <div>&bull; Once updated, this alert will never appear again on login.</div>
@@ -217,7 +217,7 @@ export default function ResetDefaultPasswordModal({ isOpen, onClose, onSuccess }
             <button
               type="button"
               onClick={onClose}
-              className="py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold rounded-xl text-xs transition text-center"
+              className="py-3 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white font-bold rounded-xl text-xs transition text-center"
             >
               Remind Me Later
             </button>

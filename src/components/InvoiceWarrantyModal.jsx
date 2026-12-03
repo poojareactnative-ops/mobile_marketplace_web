@@ -48,15 +48,15 @@ Track & Verify: ${window.location.origin}/track?ticket=${job.ticket_id}`;
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 dark:bg-black/80 backdrop-blur-md overflow-y-auto">
       
       {/* Modal Container */}
       <div className="relative w-full max-w-2xl bg-white text-slate-900 rounded-3xl shadow-2xl overflow-hidden my-6 border border-slate-200">
         
         {/* Top Control Bar (Screen Only - Hidden in Print) */}
-        <div className="print:hidden p-4 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+        <div className="print:hidden p-4 bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <Award className="w-5 h-5 text-amber-400" />
+            <Award className="w-5 h-5 text-amber-500 dark:text-amber-400" />
             <span className="text-xs sm:text-sm font-black tracking-wide">
               Official Tax Invoice &amp; 60-Day Warranty Certificate
             </span>
@@ -84,7 +84,7 @@ Track & Verify: ${window.location.origin}/track?ticket=${job.ticket_id}`;
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-white rounded-lg transition"
+              className="p-1.5 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white rounded-lg transition"
             >
               <X className="w-5 h-5" />
             </button>

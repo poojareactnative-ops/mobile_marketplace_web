@@ -12,6 +12,7 @@ import ImageLightboxModal from '../../components/ImageLightboxModal';
 import NotificationBell from '../../components/NotificationBell';
 import RoleGuard from '../../components/RoleGuard';
 import AdminProfileEditor from '../../components/AdminProfileEditor';
+import ThemeToggle from '../../components/ThemeToggle';
 import { supabaseService } from '../../services/supabaseService';
 import { useAuth } from '../../context/AuthContext';
 import { getWhatsAppRepairTrackingUrl, getRepairJobImages } from '../../utils/productImages';
@@ -234,47 +235,47 @@ export default function AdminPage() {
       label: 'Repair Jobs Queue',
       icon: Wrench,
       count: activeRepairsCount > 0 ? `${activeRepairsCount} active` : `${jobs.length}`,
-      countClass: activeRepairsCount > 0 ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-400',
+      countClass: activeRepairsCount > 0 ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400',
     },
     {
       id: 'COMMISSIONS',
       label: '2% Commission Ledger',
       icon: IndianRupee,
       count: pendingCommissionAmount > 0 ? `₹${pendingCommissionAmount} pend` : 'Settled',
-      countClass: pendingCommissionAmount > 0 ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/20 text-emerald-400',
+      countClass: pendingCommissionAmount > 0 ? 'bg-rose-500/20 text-rose-700 dark:text-rose-400' : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-400',
     },
     {
       id: 'SELLERS',
       label: 'Partner Stores',
       icon: Store,
       count: sellers.length,
-      countClass: 'bg-emerald-500/20 text-emerald-300',
+      countClass: 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300',
     },
     {
       id: 'INQUIRIES',
       label: 'Customer Leads',
       icon: MessageSquare,
       count: inquiries.length,
-      countClass: inquiries.length > 0 ? 'bg-blue-500/20 text-blue-300' : 'bg-slate-800 text-slate-400',
+      countClass: inquiries.length > 0 ? 'bg-blue-500/20 text-blue-700 dark:text-blue-300' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400',
     },
     {
       id: 'PROFILE',
       label: 'Profile & Promotion',
       icon: Megaphone,
       count: 'Promote',
-      countClass: 'bg-amber-500/20 text-amber-300',
+      countClass: 'bg-amber-500/20 text-amber-700 dark:text-amber-300',
     },
   ];
 
   return (
     <RoleGuard allowedRoles={['ADMIN', 'SUPER_ADMIN']}>
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex font-sans selection:bg-amber-500 selection:text-slate-950">
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex font-sans selection:bg-amber-500 selection:text-slate-950 transition-colors duration-200">
 
         {/* MOBILE SIDEBAR BACKDROP */}
         {isSidebarOpen && (
           <div
             onClick={() => setIsSidebarOpen(false)}
-            className="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm lg:hidden transition-opacity"
+            className="fixed inset-0 z-40 bg-slate-950/60 dark:bg-black/75 backdrop-blur-sm lg:hidden transition-opacity"
           />
         )}
 
@@ -282,20 +283,20 @@ export default function AdminPage() {
         {/* SIDEBAR NAVIGATION (FIXED ON DESKTOP, DRAWER ON MOBILE)        */}
         {/* ============================================================== */}
         <aside
-          className={`fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 border-r border-slate-800/90 flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 ${isSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
+          className={`fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800/90 flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 ${isSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
             }`}
         >
           <div className="flex flex-col flex-1 overflow-y-auto">
 
             {/* Sidebar Brand Header */}
-            <div className="p-5 border-b border-slate-800/80 flex items-center justify-between">
+            <div className="p-5 border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between">
               <Link href="/" className="flex items-center space-x-3 group">
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
                   <Wrench className="w-5 h-5 text-slate-950 font-black" />
                 </div>
                 <div>
-                  <span className="font-black text-white text-base tracking-tight block">SmartFix Hub</span>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block -mt-0.5">
+                  <span className="font-black text-slate-950 dark:text-white text-base tracking-tight block">SmartFix Hub</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 block -mt-0.5">
                     Admin Master Console
                   </span>
                 </div>
@@ -304,23 +305,23 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={() => setIsSidebarOpen(false)}
-                className="lg:hidden p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition"
+                className="lg:hidden p-1.5 text-slate-500 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Admin Profile Pill */}
-            <div className="p-4 mx-3 my-3 bg-slate-950/80 border border-slate-800 rounded-2xl space-y-1.5">
+            <div className="p-4 mx-3 my-3 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-black text-white truncate max-w-[170px]">
+                <span className="text-xs font-black text-slate-950 dark:text-white truncate max-w-[170px]">
                   {user?.shopName || user?.name || 'Central Repair Lab'}
                 </span>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="Supabase Live Connected" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" title="Supabase Live Connected" />
               </div>
-              <div className="text-[11px] text-slate-400 truncate">{user?.email}</div>
+              <div className="text-[11px] text-slate-600 dark:text-slate-400 truncate">{user?.email}</div>
               <div className="pt-1 flex items-center gap-1.5">
-                <span className="px-2 py-0.5 bg-amber-500/20 text-amber-300 text-[10px] font-extrabold rounded-full border border-amber-500/30">
+                <span className="px-2 py-0.5 bg-amber-500/15 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[10px] font-extrabold rounded-full border border-amber-500/30">
                   Certified Admin
                 </span>
                 {user?.phone && (
@@ -348,15 +349,15 @@ export default function AdminPage() {
                     }}
                     className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${isActive
                       ? 'bg-amber-500 text-slate-950 shadow-md font-black'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60'
                       }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Icon className={`w-4 h-4 ${isActive ? 'text-slate-950' : 'text-slate-400'}`} />
+                      <Icon className={`w-4 h-4 ${isActive ? 'text-slate-950' : 'text-slate-500 dark:text-slate-400'}`} />
                       <span>{item.label}</span>
                     </div>
 
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${item.countClass} ${isActive ? '!bg-slate-950/30 !text-slate-950' : ''}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${item.countClass} ${isActive ? '!bg-slate-950/20 !text-slate-950' : ''}`}>
                       {item.count}
                     </span>
                   </button>
@@ -365,7 +366,7 @@ export default function AdminPage() {
             </div>
 
             {/* Quick Actions Drawer inside Sidebar */}
-            <div className="px-3 pt-4 mt-2 border-t border-slate-800/80 space-y-2">
+            <div className="px-3 pt-4 mt-2 border-t border-slate-200 dark:border-slate-800/80 space-y-2">
               <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 Quick Commands
               </div>
@@ -375,7 +376,7 @@ export default function AdminPage() {
                   setIsOnboardOpen(true);
                   setIsSidebarOpen(false);
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 transition"
+                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 transition"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>+ Onboard Partner Seller</span>
@@ -385,22 +386,22 @@ export default function AdminPage() {
           </div>
 
           {/* Sidebar Bottom Footer Links */}
-          <div className="p-4 border-t border-slate-800/80 space-y-2 bg-slate-950/60">
+          <div className="p-4 border-t border-slate-200 dark:border-slate-800/80 space-y-2 bg-slate-50 dark:bg-slate-950/60">
             <Link
               href="/"
-              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800/50 transition"
+              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/50 transition"
             >
               <div className="flex items-center gap-2">
-                <ArrowLeft className="w-3.5 h-3.5 text-amber-400" />
+                <ArrowLeft className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 <span>Public Website</span>
               </div>
-              <ExternalLink className="w-3 h-3 text-slate-500" />
+              <ExternalLink className="w-3 h-3 text-slate-400 dark:text-slate-500" />
             </Link>
 
             <button
               type="button"
               onClick={handleSignOut}
-              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-950/30 transition text-left"
+              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition text-left"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out of Console</span>
@@ -415,27 +416,27 @@ export default function AdminPage() {
         <div className="flex-1 flex flex-col min-w-0 lg:pl-72 transition-all">
 
           {/* Top Workbench App Bar */}
-          <header className="sticky top-0 z-30 bg-slate-950/90 border-b border-slate-800 backdrop-blur-md px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <header className="sticky top-0 z-30 bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800 backdrop-blur-md px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setIsSidebarOpen(true)}
-                className="lg:hidden p-2 text-slate-400 hover:text-white rounded-xl bg-slate-900 border border-slate-800 transition"
+                className="lg:hidden p-2 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 transition"
               >
                 <Menu className="w-5 h-5" />
               </button>
 
               <div className="flex items-center space-x-2 text-xs font-bold">
                 <span className="text-slate-500">Admin Console</span>
-                <span className="text-slate-600">/</span>
-                <span className="text-white">
+                <span className="text-slate-400 dark:text-slate-600">/</span>
+                <span className="text-slate-950 dark:text-white">
                   {navItems.find(i => i.id === activeTab)?.label}
                 </span>
               </div>
             </div>
 
             {/* Quick Top Bar Actions */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setIsDirectTicketOpen(true)}
@@ -454,13 +455,15 @@ export default function AdminPage() {
                 <span>+ Onboard Seller</span>
               </button>
 
+              <ThemeToggle />
+
               <NotificationBell />
 
               <button
                 type="button"
                 onClick={loadData}
                 disabled={loading}
-                className="p-2 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white rounded-xl border border-slate-800 transition"
+                className="p-2 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white rounded-xl border border-slate-200 dark:border-slate-800 transition"
                 title="Sync Database"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -473,39 +476,39 @@ export default function AdminPage() {
 
             {/* KPI Stat Cards Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
-              <div className="bg-slate-900/80 border border-slate-800 p-4 rounded-3xl backdrop-blur-md shadow-lg">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Gross Volume</div>
-                <div className="text-xl font-black text-white mt-1">₹{totalRevenue.toLocaleString('en-IN')}</div>
+              <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-4 rounded-3xl backdrop-blur-md shadow-sm dark:shadow-lg">
+                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Gross Volume</div>
+                <div className="text-xl font-black text-slate-950 dark:text-white mt-1">₹{totalRevenue.toLocaleString('en-IN')}</div>
               </div>
 
-              <div className="bg-gradient-to-br from-purple-950/40 to-slate-900/80 border border-purple-500/30 p-4 rounded-3xl backdrop-blur-md shadow-lg">
-                <div className="text-[10px] font-bold text-purple-300 uppercase tracking-wider">Super Admin (1%)</div>
-                <div className="text-xl font-black text-purple-300 mt-1">₹{superAdminFee.toLocaleString('en-IN')}</div>
+              <div className="bg-gradient-to-br from-purple-50 to-white dark:from-purple-950/40 dark:to-slate-900/80 border border-purple-200 dark:border-purple-500/30 p-4 rounded-3xl backdrop-blur-md shadow-sm dark:shadow-lg">
+                <div className="text-[10px] font-bold text-purple-700 dark:text-purple-300 uppercase tracking-wider">Super Admin (1%)</div>
+                <div className="text-xl font-black text-purple-700 dark:text-purple-300 mt-1">₹{superAdminFee.toLocaleString('en-IN')}</div>
               </div>
 
-              <div className="bg-gradient-to-br from-emerald-950/40 to-slate-900/80 border border-emerald-500/30 p-4 rounded-3xl backdrop-blur-md shadow-lg">
-                <div className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">Net Workshop Income</div>
-                <div className="text-xl font-black text-emerald-400 mt-1">₹{adminNetTakeHome.toLocaleString('en-IN')}</div>
+              <div className="bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/40 dark:to-slate-900/80 border border-emerald-200 dark:border-emerald-500/30 p-4 rounded-3xl backdrop-blur-md shadow-sm dark:shadow-lg">
+                <div className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Net Workshop Income</div>
+                <div className="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-1">₹{adminNetTakeHome.toLocaleString('en-IN')}</div>
               </div>
 
-              <div className="bg-slate-900/80 border border-slate-800 p-4 rounded-3xl backdrop-blur-md shadow-lg">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Active Jobs</div>
-                <div className="text-xl font-black text-amber-400 mt-1">{activeRepairsCount}</div>
+              <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-4 rounded-3xl backdrop-blur-md shadow-sm dark:shadow-lg">
+                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Active Jobs</div>
+                <div className="text-xl font-black text-amber-600 dark:text-amber-400 mt-1">{activeRepairsCount}</div>
               </div>
 
-              <div className="bg-slate-900/80 border border-slate-800 p-4 rounded-3xl backdrop-blur-md shadow-lg">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Completed</div>
-                <div className="text-xl font-black text-white mt-1">{completedRepairsCount}</div>
+              <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-4 rounded-3xl backdrop-blur-md shadow-sm dark:shadow-lg">
+                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Completed</div>
+                <div className="text-xl font-black text-slate-950 dark:text-white mt-1">{completedRepairsCount}</div>
               </div>
 
-              <div className="bg-slate-900/80 border border-slate-800 p-4 rounded-3xl backdrop-blur-md shadow-lg">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Pending 2% Payout</div>
-                <div className="text-xl font-black text-rose-400 mt-1">₹{pendingCommissionAmount.toLocaleString('en-IN')}</div>
+              <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-4 rounded-3xl backdrop-blur-md shadow-sm dark:shadow-lg">
+                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Pending 2% Payout</div>
+                <div className="text-xl font-black text-rose-600 dark:text-rose-400 mt-1">₹{pendingCommissionAmount.toLocaleString('en-IN')}</div>
               </div>
 
-              <div className="bg-slate-900/80 border border-slate-800 p-4 rounded-3xl backdrop-blur-md shadow-lg">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Partner Stores</div>
-                <div className="text-xl font-black text-teal-400 mt-1">{sellers.length}</div>
+              <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-4 rounded-3xl backdrop-blur-md shadow-sm dark:shadow-lg">
+                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Partner Stores</div>
+                <div className="text-xl font-black text-teal-600 dark:text-teal-400 mt-1">{sellers.length}</div>
               </div>
             </div>
 
@@ -514,15 +517,15 @@ export default function AdminPage() {
               <div className="space-y-4 animate-in fade-in duration-300">
 
                 {/* Search & Status Filters */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900 p-4 rounded-3xl border border-slate-800">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
                   <div className="relative w-full sm:w-80">
-                    <Search className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
+                    <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400 dark:text-slate-500" />
                     <input
                       type="text"
                       value={jobSearch}
                       onChange={(e) => setJobSearch(e.target.value)}
                       placeholder="Search ticket, customer, phone, device..."
-                      className="w-full pl-9 pr-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-amber-500 font-medium"
+                      className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-amber-500 font-medium"
                     />
                   </div>
 
@@ -533,8 +536,8 @@ export default function AdminPage() {
                         type="button"
                         onClick={() => setStatusFilter(st)}
                         className={`px-3 py-1.5 rounded-xl font-bold transition ${statusFilter === st
-                          ? 'bg-white text-slate-950 shadow'
-                          : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
+                          ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 shadow'
+                          : 'bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white border border-slate-200 dark:border-slate-800'
                           }`}
                       >
                         {st.replace('_', ' ')}
@@ -544,24 +547,24 @@ export default function AdminPage() {
                 </div>
 
                 {/* Table Container */}
-                <div className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
-                  <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-                    <h3 className="font-extrabold text-white text-sm">Active Repair Tickets Queue</h3>
-                    <span className="text-xs text-slate-400">Showing {filteredJobs.length} of {jobs.length} jobs</span>
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xl">
+                  <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                    <h3 className="font-extrabold text-slate-950 dark:text-white text-sm">Active Repair Tickets Queue</h3>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">Showing {filteredJobs.length} of {jobs.length} jobs</span>
                   </div>
 
                   {loading ? (
-                    <div className="p-12 text-center text-slate-400 text-xs">Loading repair tickets from Supabase...</div>
+                    <div className="p-12 text-center text-slate-500 dark:text-slate-400 text-xs">Loading repair tickets from Supabase...</div>
                   ) : filteredJobs.length === 0 ? (
                     <div className="p-12 text-center text-slate-500 space-y-2">
-                      <Wrench className="w-10 h-10 mx-auto text-slate-700" />
-                      <div className="text-sm font-bold text-slate-300">No repair tickets found</div>
+                      <Wrench className="w-10 h-10 mx-auto text-slate-400 dark:text-slate-700" />
+                      <div className="text-sm font-bold text-slate-700 dark:text-slate-300">No repair tickets found</div>
                       <p className="text-xs text-slate-500">Try adjusting your search query or status filter.</p>
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-slate-950/80 text-slate-400 uppercase font-bold border-b border-slate-800">
+                        <thead className="bg-slate-50 dark:bg-slate-950/80 text-slate-600 dark:text-slate-400 uppercase font-bold border-b border-slate-200 dark:border-slate-800">
                           <tr>
                             <th className="py-3.5 px-4">Ticket</th>
                             <th className="py-3.5 px-4">Customer</th>
@@ -572,15 +575,15 @@ export default function AdminPage() {
                             <th className="py-3.5 px-4 text-right">Actions</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/80 font-medium">
+                        <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800/80 font-medium">
                           {filteredJobs.map((job) => {
                             const isCompleted = job.status === 'COMPLETED';
                             const isReferred = !!job.seller_id;
                             const jobImages = getRepairJobImages(job);
                             return (
-                              <tr key={job.id} className="hover:bg-slate-800/30 transition">
+                              <tr key={job.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition">
                                 <td className="py-3 px-4">
-                                  <div className="font-mono font-black text-amber-400 text-sm">{job.ticket_id}</div>
+                                  <div className="font-mono font-black text-amber-600 dark:text-amber-400 text-sm">{job.ticket_id}</div>
                                   <div className="text-[10px] text-slate-500">
                                     {new Date(job.created_at).toLocaleDateString('en-IN', {
                                       day: 'numeric',
@@ -590,9 +593,9 @@ export default function AdminPage() {
                                 </td>
 
                                 <td className="py-3 px-4">
-                                  <div className="font-bold text-white text-xs">{job.customer_name}</div>
-                                  <div className="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5">
-                                    <Phone className="w-3 h-3 text-slate-500" />
+                                  <div className="font-bold text-slate-950 dark:text-white text-xs">{job.customer_name}</div>
+                                  <div className="text-[11px] text-slate-600 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
+                                    <Phone className="w-3 h-3 text-slate-400 dark:text-slate-500" />
                                     <span>{job.customer_phone}</span>
                                   </div>
                                 </td>
@@ -606,7 +609,7 @@ export default function AdminPage() {
                                           setLightboxImages(jobImages);
                                           setLightboxTitle(`${job.ticket_id} • ${job.device_brand} ${job.device_model} Condition Photos`);
                                         }}
-                                        className="relative group shrink-0 rounded-xl overflow-hidden border border-slate-700 w-11 h-11 bg-slate-950 hover:border-amber-400 transition shadow"
+                                        className="relative group shrink-0 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 w-11 h-11 bg-slate-100 dark:bg-slate-950 hover:border-amber-400 transition shadow"
                                         title="Click to view device intake photos"
                                       >
                                         <img src={jobImages[0]} alt="device" className="w-full h-full object-cover group-hover:scale-110 transition duration-200" />
@@ -616,10 +619,10 @@ export default function AdminPage() {
                                       </button>
                                     )}
                                     <div className="min-w-0">
-                                      <div className="font-bold text-slate-200">
+                                      <div className="font-bold text-slate-900 dark:text-slate-200">
                                         {job.device_brand} &bull; {job.device_model}
                                       </div>
-                                      <div className="text-[11px] text-slate-400 truncate mt-0.5" title={job.problem_description}>
+                                      <div className="text-[11px] text-slate-600 dark:text-slate-400 truncate mt-0.5" title={job.problem_description}>
                                         {job.problem_description}
                                       </div>
                                     </div>
@@ -629,13 +632,13 @@ export default function AdminPage() {
                                 <td className="py-3 px-4">
                                   {isReferred ? (
                                     <div>
-                                      <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-400 rounded-full text-[10px] font-bold border border-emerald-500/30">
+                                      <span className="px-2 py-0.5 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 rounded-full text-[10px] font-bold border border-emerald-500/30">
                                         🏪 {job.seller_name || 'Partner Seller'}
                                       </span>
                                       <div className="text-[10px] text-slate-500 mt-1">2% referral fee</div>
                                     </div>
                                   ) : (
-                                    <span className="px-2 py-0.5 bg-slate-800 text-slate-300 rounded-full text-[10px] font-bold">
+                                    <span className="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-[10px] font-bold">
                                       Direct Walk-in
                                     </span>
                                   )}
@@ -644,16 +647,16 @@ export default function AdminPage() {
                                 <td className="py-3 px-4">
                                   {isCompleted ? (
                                     <div>
-                                      <div className="font-black text-white text-sm">₹{Number(job.final_amount).toLocaleString('en-IN')}</div>
+                                      <div className="font-black text-slate-950 dark:text-white text-sm">₹{Number(job.final_amount).toLocaleString('en-IN')}</div>
                                       {isReferred && (
-                                        <div className="text-[10px] text-amber-400">
+                                        <div className="text-[10px] text-amber-600 dark:text-amber-400">
                                           ₹{Number(job.seller_commission_amount || 0)} (2% Cut)
                                         </div>
                                       )}
                                     </div>
                                   ) : (
                                     <div>
-                                      <div className="text-slate-400">Est: ₹{job.estimated_cost || 0}</div>
+                                      <div className="text-slate-600 dark:text-slate-400">Est: ₹{job.estimated_cost || 0}</div>
                                       <div className="text-[10px] text-slate-500 italic">Bill on completion</div>
                                     </div>
                                   )}
@@ -661,14 +664,14 @@ export default function AdminPage() {
 
                                 <td className="py-3 px-4">
                                   <span className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${job.status === 'COMPLETED'
-                                    ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                                    ? 'bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border-emerald-500/40'
                                     : job.status === 'IN_PROGRESS'
-                                      ? 'bg-blue-500/20 text-blue-400 border-blue-500/40'
+                                      ? 'bg-blue-500/15 dark:bg-blue-500/20 text-blue-700 dark:text-blue-400 border-blue-500/40'
                                       : job.status === 'ACCEPTED'
-                                        ? 'bg-purple-500/20 text-purple-400 border-purple-500/40'
+                                        ? 'bg-purple-500/15 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 border-purple-500/40'
                                         : job.status === 'CANCELLED'
-                                          ? 'bg-rose-500/20 text-rose-400 border-rose-500/40'
-                                          : 'bg-amber-500/20 text-amber-400 border-amber-500/40'
+                                          ? 'bg-rose-500/15 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 border-rose-500/40'
+                                          : 'bg-amber-500/15 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 border-amber-500/40'
                                     }`}>
                                     {job.status.replace('_', ' ')}
                                   </span>
@@ -680,10 +683,10 @@ export default function AdminPage() {
                                       <button
                                         type="button"
                                         onClick={() => setInvoiceJob(job)}
-                                        className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow"
+                                        className="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30 rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
                                         title="Print Official GST Invoice & 60-Day Warranty Certificate"
                                       >
-                                        <Award className="w-3.5 h-3.5 text-amber-400" />
+                                        <Award className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                                         <span>Invoice / Warranty</span>
                                       </button>
                                     )}
@@ -733,7 +736,7 @@ export default function AdminPage() {
                                         })}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="p-1.5 text-emerald-400 hover:text-emerald-300 bg-emerald-950/50 border border-emerald-800/60 rounded-lg transition"
+                                        className="p-1.5 text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 rounded-lg transition"
                                         title="WhatsApp Tracking ID & Live Link to Customer"
                                       >
                                         <MessageSquare className="w-3.5 h-3.5" />
@@ -775,25 +778,25 @@ export default function AdminPage() {
 
               return (
               <div className="space-y-4 animate-in fade-in duration-300">
-                <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                   <div>
-                    <h3 className="font-extrabold text-white text-base">2% Partner Referral Commission Ledger</h3>
-                    <p className="text-xs text-slate-400 mt-1 max-w-xl">
+                    <h3 className="font-extrabold text-slate-950 dark:text-white text-base">2% Partner Referral Commission Ledger</h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
                       By platform agreement, registered accessory stores earn strictly 2% on completed repair billing they refer. Settle accrued commission balances via UPI.
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-4 bg-slate-950 border border-slate-800 p-4 rounded-2xl shrink-0">
+                  <div className="flex items-center gap-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shrink-0">
                     <div>
-                      <div className="text-[10px] text-slate-400 uppercase font-bold">Pending Payouts</div>
-                      <div className="text-2xl font-black text-rose-400">
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">Pending Payouts</div>
+                      <div className="text-2xl font-black text-rose-600 dark:text-rose-400">
                         ₹{commissions.summary?.pendingCommission || 0}
                       </div>
                     </div>
-                    <div className="h-8 w-px bg-slate-800" />
+                    <div className="h-8 w-px bg-slate-200 dark:bg-slate-800" />
                     <div>
-                      <div className="text-[10px] text-slate-400 uppercase font-bold">Total Paid to Date</div>
-                      <div className="text-2xl font-black text-emerald-400">
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">Total Paid to Date</div>
+                      <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
                         ₹{commissions.summary?.paidCommission || 0}
                       </div>
                     </div>
@@ -802,18 +805,18 @@ export default function AdminPage() {
 
                 {/* 1-Click Batch Settlement Cards */}
                 {pendingSellerGroups.length > 0 && (
-                  <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
-                        <span className="p-2 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 text-emerald-400 border border-emerald-500/30">
+                        <span className="p-2 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
                           <Zap className="w-5 h-5" />
                         </span>
                         <div>
-                          <h4 className="font-extrabold text-white text-sm sm:text-base">1-Click Batch Settle Partner Balances</h4>
-                          <p className="text-xs text-slate-400">Settle all accumulated referral tickets for a partner store in a single UPI transaction.</p>
+                          <h4 className="font-extrabold text-slate-950 dark:text-white text-sm sm:text-base">1-Click Batch Settle Partner Balances</h4>
+                          <p className="text-xs text-slate-600 dark:text-slate-400">Settle all accumulated referral tickets for a partner store in a single UPI transaction.</p>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full self-start sm:self-auto">
+                      <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full self-start sm:self-auto">
                         {pendingSellerGroups.length} Partner{pendingSellerGroups.length > 1 ? 's' : ''} Ready for Payout
                       </span>
                     </div>
@@ -822,21 +825,21 @@ export default function AdminPage() {
                       {pendingSellerGroups.map((group) => (
                         <div
                           key={group.seller.id || group.seller.name}
-                          className="bg-slate-950 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 flex flex-col justify-between space-y-3.5 transition"
+                          className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl p-4 flex flex-col justify-between space-y-3.5 transition"
                         >
                           <div className="space-y-1">
                             <div className="flex items-center justify-between gap-2">
-                              <h5 className="font-extrabold text-white text-sm truncate">
+                              <h5 className="font-extrabold text-slate-950 dark:text-white text-sm truncate">
                                 {group.seller.shop_name || group.seller.name}
                               </h5>
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 shrink-0">
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 shrink-0">
                                 {group.items.length} Ticket{group.items.length > 1 ? 's' : ''}
                               </span>
                             </div>
-                            <p className="text-xs text-slate-400 truncate">Owner: {group.seller.name}</p>
+                            <p className="text-xs text-slate-600 dark:text-slate-400 truncate">Owner: {group.seller.name}</p>
                             <div className="pt-2">
                               <div className="text-[10px] font-bold text-slate-500 uppercase">Accumulated Balance</div>
-                              <div className="text-2xl font-black text-emerald-400">
+                              <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
                                 ₹{group.totalPending.toLocaleString('en-IN')}
                               </div>
                             </div>
@@ -845,7 +848,7 @@ export default function AdminPage() {
                           <button
                             type="button"
                             onClick={() => setBatchSettlingSeller(group)}
-                            className="w-full py-2.5 px-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold rounded-xl text-xs shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-1.5 transition"
+                            className="w-full py-2.5 px-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold rounded-xl text-xs shadow-lg shadow-emerald-950/20 dark:shadow-emerald-950/40 flex items-center justify-center gap-1.5 transition"
                           >
                             <Zap className="w-4 h-4" />
                             <span>Batch Settle ₹{group.totalPending.toLocaleString('en-IN')} (1 Click)</span>
@@ -856,22 +859,22 @@ export default function AdminPage() {
                   </div>
                 )}
 
-                <div className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
-                  <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-                    <h4 className="font-bold text-white text-sm">Commission Transactions Log</h4>
-                    <span className="text-xs text-slate-400">{commissions.data?.length || 0} transactions</span>
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xl">
+                  <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                    <h4 className="font-bold text-slate-950 dark:text-white text-sm">Commission Transactions Log</h4>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">{commissions.data?.length || 0} transactions</span>
                   </div>
 
                   {commissions.data?.length === 0 ? (
                     <div className="p-12 text-center text-slate-500 space-y-2">
-                      <IndianRupee className="w-10 h-10 mx-auto text-slate-700" />
-                      <div className="text-sm font-bold text-slate-300">No referral commission entries yet</div>
+                      <IndianRupee className="w-10 h-10 mx-auto text-slate-400 dark:text-slate-700" />
+                      <div className="text-sm font-bold text-slate-700 dark:text-slate-300">No referral commission entries yet</div>
                       <p className="text-xs text-slate-500">When partner sellers refer repairs and you complete the jobs, 2% entries will log here automatically.</p>
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-slate-950/80 text-slate-400 uppercase font-bold border-b border-slate-800">
+                        <thead className="bg-slate-50 dark:bg-slate-950/80 text-slate-600 dark:text-slate-400 uppercase font-bold border-b border-slate-200 dark:border-slate-800">
                           <tr>
                             <th className="py-3.5 px-4">Ticket</th>
                             <th className="py-3.5 px-4">Beneficiary Seller</th>
@@ -882,35 +885,35 @@ export default function AdminPage() {
                             <th className="py-3.5 px-4 text-right">Action</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/80 font-medium">
+                        <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800/80 font-medium">
                           {commissions.data.map((comm) => {
                             const isPaid = comm.status === 'PAID';
                             return (
-                              <tr key={comm.id} className="hover:bg-slate-800/30 transition">
-                                <td className="py-3 px-4 font-mono font-bold text-amber-400">
+                              <tr key={comm.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition">
+                                <td className="py-3 px-4 font-mono font-bold text-amber-600 dark:text-amber-400">
                                   {comm.ticket_id}
                                 </td>
                                 <td className="py-3 px-4">
-                                  <div className="font-bold text-white">{comm.seller_name || 'Accessory Partner'}</div>
+                                  <div className="font-bold text-slate-950 dark:text-white">{comm.seller_name || 'Accessory Partner'}</div>
                                 </td>
-                                <td className="py-3 px-4 font-bold text-slate-200">
+                                <td className="py-3 px-4 font-bold text-slate-800 dark:text-slate-200">
                                   ₹{Number(comm.final_repair_amount).toLocaleString('en-IN')}
                                 </td>
-                                <td className="py-3 px-4 font-black text-amber-400 text-sm">
+                                <td className="py-3 px-4 font-black text-amber-600 dark:text-amber-400 text-sm">
                                   ₹{Number(comm.commission_amount).toLocaleString('en-IN')}
                                 </td>
                                 <td className="py-3 px-4">
                                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isPaid
-                                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                                    : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                                    ? 'bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
+                                    : 'bg-rose-500/15 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 border border-rose-500/30'
                                     }`}>
                                     {comm.status}
                                   </span>
                                 </td>
-                                <td className="py-3 px-4 text-slate-400 text-[11px]">
+                                <td className="py-3 px-4 text-slate-600 dark:text-slate-400 text-[11px]">
                                   {isPaid ? (
                                     <div>
-                                      <div className="font-mono text-emerald-400">{comm.payment_reference}</div>
+                                      <div className="font-mono text-emerald-600 dark:text-emerald-400">{comm.payment_reference}</div>
                                       <div className="text-[10px] text-slate-500">
                                         {comm.paid_at ? new Date(comm.paid_at).toLocaleDateString('en-IN') : 'Paid'}
                                       </div>
@@ -946,10 +949,10 @@ export default function AdminPage() {
             {/* TAB CONTENT 3: PARTNER STORES NETWORK */}
             {activeTab === 'SELLERS' && (
               <div className="space-y-4 animate-in fade-in duration-300">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-xl">
                   <div>
-                    <h3 className="font-extrabold text-white text-base">Affiliated Accessory Stores (2% Referral Partners)</h3>
-                    <p className="text-xs text-slate-400 mt-1 max-w-xl leading-relaxed">
+                    <h3 className="font-extrabold text-slate-950 dark:text-white text-base">Affiliated Accessory Stores (2% Referral Partners)</h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-xl leading-relaxed">
                       Sellers onboarded by you can log in, create digital referral tickets for walk-in customers with damaged phones, and earn 2% commission.
                     </p>
                   </div>
@@ -965,9 +968,9 @@ export default function AdminPage() {
                 </div>
 
                 {sellers.length === 0 ? (
-                  <div className="bg-slate-900 border border-slate-800 rounded-3xl p-12 text-center text-slate-500 space-y-3">
-                    <Store className="w-10 h-10 mx-auto text-slate-700" />
-                    <div className="text-sm font-bold text-slate-300">No partner stores registered yet</div>
+                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-12 text-center text-slate-500 space-y-3">
+                    <Store className="w-10 h-10 mx-auto text-slate-400 dark:text-slate-700" />
+                    <div className="text-sm font-bold text-slate-700 dark:text-slate-300">No partner stores registered yet</div>
                     <p className="text-xs text-slate-500 max-w-md mx-auto">
                       Click &quot;+ Onboard New Partner Store&quot; to register neighborhood accessory shops.
                     </p>
@@ -983,69 +986,69 @@ export default function AdminPage() {
                       const sellerPendingAmount = sellerPendingCommissions.reduce((sum, c) => sum + Number(c.commission_amount || 0), 0);
 
                       return (
-                        <div key={s.id} className="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-3xl p-5 shadow-lg space-y-4 transition">
+                        <div key={s.id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-3xl p-5 shadow-lg space-y-4 transition">
                           <div className="flex items-start justify-between">
                             <div className="space-y-1">
                               <div className="flex items-center gap-1.5 flex-wrap">
-                                <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                                <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                                   Active Partner
                                 </span>
                                 {s.verification_status === 'VERIFIED_GENUINE' ? (
-                                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
-                                    <ShieldCheck className="w-3 h-3 text-emerald-400" />
+                                  <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
+                                    <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                                     <span>Genuine Partner</span>
                                   </span>
                                 ) : (
-                                  <span className="text-[10px] text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded-full">
+                                  <span className="text-[10px] text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 rounded-full">
                                     Verified Store
                                   </span>
                                 )}
                               </div>
-                              <h4 className="font-extrabold text-white text-base pt-0.5">{s.shop_name || s.name}</h4>
-                              <p className="text-xs text-slate-400">Owner: {s.name}</p>
+                              <h4 className="font-extrabold text-slate-950 dark:text-white text-base pt-0.5">{s.shop_name || s.name}</h4>
+                              <p className="text-xs text-slate-600 dark:text-slate-400">Owner: {s.name}</p>
                             </div>
 
-                            <div className="w-9 h-9 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-emerald-400">
+                            <div className="w-9 h-9 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                               <Store className="w-4 h-4" />
                             </div>
                           </div>
 
-                          <div className="text-[11px] text-slate-400 space-y-1.5 bg-slate-950 p-3 rounded-2xl border border-slate-800/80">
+                          <div className="text-[11px] text-slate-600 dark:text-slate-400 space-y-1.5 bg-slate-50 dark:bg-slate-950 p-3 rounded-2xl border border-slate-200 dark:border-slate-800/80">
                             <div className="flex items-center gap-2 truncate">
-                              <Mail className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                              <Mail className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
                               <span className="truncate">{s.email}</span>
                             </div>
                             {s.phone && (
                               <div className="flex items-center gap-2">
-                                <Phone className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                                <Phone className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
                                 <span>{s.phone}</span>
                               </div>
                             )}
                           </div>
 
-                          <div className="grid grid-cols-3 gap-2 text-center pt-1 border-t border-slate-800/80 text-xs">
+                          <div className="grid grid-cols-3 gap-2 text-center pt-1 border-t border-slate-200 dark:border-slate-800/80 text-xs">
                             <div>
-                              <div className="font-black text-white">{sellerJobs.length}</div>
+                              <div className="font-black text-slate-950 dark:text-white">{sellerJobs.length}</div>
                               <div className="text-[10px] text-slate-500">Referrals</div>
                             </div>
                             <div>
-                              <div className="font-black text-emerald-400">{sellerCompleted.length}</div>
+                              <div className="font-black text-emerald-600 dark:text-emerald-400">{sellerCompleted.length}</div>
                               <div className="text-[10px] text-slate-500">Repaired</div>
                             </div>
                             <div>
-                              <div className="font-black text-amber-400">₹{sellerCommission}</div>
+                              <div className="font-black text-amber-600 dark:text-amber-400">₹{sellerCommission}</div>
                               <div className="text-[10px] text-slate-500">2% Cut</div>
                             </div>
                           </div>
 
-                          <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                            <span className="inline-flex items-center gap-1.5 text-emerald-400 font-bold text-[11px]">
-                              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                          <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-xs">
+                            <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold text-[11px]">
+                              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
                               <span>Active Partner</span>
                             </span>
                             <span className="text-[10px] text-slate-500 font-mono">
                               {sellerPendingAmount > 0 ? (
-                                <span className="text-rose-400 font-bold">₹{sellerPendingAmount} Pending</span>
+                                <span className="text-rose-600 dark:text-rose-400 font-bold">₹{sellerPendingAmount} Pending</span>
                               ) : (
                                 'Settled'
                               )}
@@ -1077,29 +1080,29 @@ export default function AdminPage() {
             {/* TAB CONTENT 4: CUSTOMER LEADS & INCOMING INQUIRIES */}
             {activeTab === 'INQUIRIES' && (
               <div className="space-y-4 animate-in fade-in duration-300">
-                <div className="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl">
-                  <h3 className="font-extrabold text-white text-base">Incoming Customer Leads &amp; Queries</h3>
-                  <p className="text-xs text-slate-400 mt-1">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl shadow-xl">
+                  <h3 className="font-extrabold text-slate-950 dark:text-white text-base">Incoming Customer Leads &amp; Queries</h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                     Queries submitted directly through your shop&apos;s product listings or repair quote estimator.
                   </p>
                 </div>
 
                 {inquiries.length === 0 ? (
-                  <div className="bg-slate-900 border border-slate-800 rounded-3xl p-12 text-center text-slate-500 space-y-2">
-                    <MessageSquare className="w-10 h-10 mx-auto text-slate-700" />
-                    <div className="text-sm font-bold text-slate-300">No customer leads in inbox</div>
+                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-12 text-center text-slate-500 space-y-2">
+                    <MessageSquare className="w-10 h-10 mx-auto text-slate-400 dark:text-slate-700" />
+                    <div className="text-sm font-bold text-slate-700 dark:text-slate-300">No customer leads in inbox</div>
                     <p className="text-xs text-slate-500">When visitors submit questions or repair quote inquiries, they will appear here instantly.</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {inquiries.map((inq) => (
-                      <div key={inq.id} className="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-lg space-y-3">
+                      <div key={inq.id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-lg space-y-3">
                         <div className="flex items-start justify-between">
                           <div>
-                            <span className="text-[10px] font-bold text-amber-400 uppercase bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+                            <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
                               {inq.item_type || 'INQUIRY'}
                             </span>
-                            <h4 className="font-extrabold text-white text-sm mt-1">{inq.item_name || 'Repair Service'}</h4>
+                            <h4 className="font-extrabold text-slate-950 dark:text-white text-sm mt-1">{inq.item_name || 'Repair Service'}</h4>
                           </div>
                           <span className="text-[10px] text-slate-500">
                             {new Date(inq.created_at).toLocaleDateString('en-IN', {
@@ -1109,14 +1112,14 @@ export default function AdminPage() {
                           </span>
                         </div>
 
-                        <div className="bg-slate-950 p-3 rounded-2xl border border-slate-800/80 space-y-1 text-xs">
-                          <div className="text-slate-300 font-bold">{inq.customer_name}</div>
-                          <div className="text-slate-400 text-[11px] flex items-center gap-1">
-                            <Phone className="w-3 h-3 text-slate-500" />
+                        <div className="bg-slate-50 dark:bg-slate-950 p-3 rounded-2xl border border-slate-200 dark:border-slate-800/80 space-y-1 text-xs">
+                          <div className="text-slate-900 dark:text-slate-300 font-bold">{inq.customer_name}</div>
+                          <div className="text-slate-600 dark:text-slate-400 text-[11px] flex items-center gap-1">
+                            <Phone className="w-3 h-3 text-slate-400 dark:text-slate-500" />
                             <span>{inq.customer_phone}</span>
                           </div>
                           {inq.message && (
-                            <p className="text-slate-300 text-xs italic pt-1 border-t border-slate-800/60 mt-1">
+                            <p className="text-slate-700 dark:text-slate-300 text-xs italic pt-1 border-t border-slate-200 dark:border-slate-800/60 mt-1">
                               &ldquo;{inq.message}&rdquo;
                             </p>
                           )}
@@ -1184,51 +1187,51 @@ export default function AdminPage() {
         />
 
         {isDirectTicketOpen && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto animate-in fade-in">
-            <div className="bg-slate-900 border border-slate-700 rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[92vh] sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200">
-              <div className="w-12 h-1.5 bg-slate-700/80 rounded-full mx-auto sm:hidden mt-2.5 mb-1" />
+          <div className="fixed inset-0 z-50 bg-slate-950/60 dark:bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto animate-in fade-in">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[92vh] sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200">
+              <div className="w-12 h-1.5 bg-slate-300 dark:bg-slate-700/80 rounded-full mx-auto sm:hidden mt-2.5 mb-1" />
               
-              <div className="flex justify-between items-center border-b border-slate-800 px-5 py-4 shrink-0">
+              <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 px-5 py-4 shrink-0">
                 <div>
-                  <h3 className="text-base font-extrabold text-white">Log Walk-In Customer Repair</h3>
-                  <p className="text-xs text-slate-400 mt-0.5">Creates a direct repair order for customer at your front desk</p>
+                  <h3 className="text-base font-extrabold text-slate-950 dark:text-white">Log Walk-In Customer Repair</h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Creates a direct repair order for customer at your front desk</p>
                 </div>
-                <button onClick={() => setIsDirectTicketOpen(false)} className="text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+                <button onClick={() => setIsDirectTicketOpen(false)} className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-xl font-bold">&times;</button>
               </div>
 
               <form onSubmit={handleCreateDirectTicket} className="flex-1 overflow-y-auto p-5 space-y-3.5 text-xs">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-bold text-slate-300 mb-1">Customer Full Name</label>
+                    <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Customer Full Name</label>
                     <input
                       type="text"
                       required
                       value={directTicketForm.customerName}
                       onChange={(e) => setDirectTicketForm({ ...directTicketForm, customerName: e.target.value })}
                       placeholder="e.g. Rahul Sharma"
-                      className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-amber-500"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-300 mb-1">Phone Number</label>
+                    <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Phone Number</label>
                     <input
                       type="tel"
                       required
                       value={directTicketForm.customerPhone}
                       onChange={(e) => setDirectTicketForm({ ...directTicketForm, customerPhone: e.target.value })}
                       placeholder="+91 98450 12345"
-                      className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-amber-500"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-bold text-slate-300 mb-1">Device Brand</label>
+                    <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Device Brand</label>
                     <select
                       value={directTicketForm.deviceBrand}
                       onChange={(e) => setDirectTicketForm({ ...directTicketForm, deviceBrand: e.target.value })}
-                      className="w-full px-3 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
                     >
                       <option value="Apple iPhone">Apple iPhone</option>
                       <option value="Samsung Galaxy">Samsung Galaxy</option>
@@ -1239,46 +1242,46 @@ export default function AdminPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block font-bold text-slate-300 mb-1">Device Model</label>
+                    <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Device Model</label>
                     <input
                       type="text"
                       required
                       value={directTicketForm.deviceModel}
                       onChange={(e) => setDirectTicketForm({ ...directTicketForm, deviceModel: e.target.value })}
                       placeholder="e.g. iPhone 14 Pro Max"
-                      className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-amber-500"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-300 mb-1">Fault Description</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Fault Description</label>
                   <textarea
                     rows="2"
                     required
                     value={directTicketForm.problemDescription}
                     onChange={(e) => setDirectTicketForm({ ...directTicketForm, problemDescription: e.target.value })}
                     placeholder="e.g. Cracked front display glass, touch unresponsive"
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-300 mb-1">Estimated Cost (₹)</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Estimated Cost (₹)</label>
                   <input
                     type="number"
                     value={directTicketForm.estimatedCost}
                     onChange={(e) => setDirectTicketForm({ ...directTicketForm, estimatedCost: e.target.value })}
                     placeholder="e.g. 2500"
-                    className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-bold focus:outline-none focus:border-amber-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white font-bold focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 {/* Direct Walk-In Device Photos */}
-                <div className="bg-slate-950/80 p-3 rounded-2xl border border-slate-800 space-y-2">
+                <div className="bg-slate-50 dark:bg-slate-950/80 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-bold text-slate-300 flex items-center gap-1.5">
-                      <Camera className="w-3.5 h-3.5 text-amber-400" />
+                    <span className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                      <Camera className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                       <span>Device Intake Photos</span>
                     </span>
                     <span className="text-slate-500 font-mono text-[10px]">
@@ -1289,7 +1292,7 @@ export default function AdminPage() {
                   {directTicketPhotos.length > 0 && (
                     <div className="grid grid-cols-4 gap-2">
                       {directTicketPhotos.map((url, idx) => (
-                        <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border border-slate-700 bg-slate-900 group">
+                        <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 group">
                           <img src={url} alt="Walkin Intake" className="w-full h-full object-cover" />
                           <button
                             type="button"
@@ -1317,11 +1320,11 @@ export default function AdminPage() {
                         type="button"
                         disabled={directTicketUploading}
                         onClick={() => directFileInputRef.current?.click()}
-                        className="w-full py-2 px-3 border border-dashed border-slate-700 hover:border-amber-500/60 rounded-xl bg-slate-900/50 hover:bg-slate-900 text-slate-400 hover:text-amber-400 flex items-center justify-center gap-2 transition text-xs font-semibold"
+                        className="w-full py-2 px-3 border border-dashed border-slate-300 dark:border-slate-700 hover:border-amber-500/60 rounded-xl bg-white dark:bg-slate-900/50 hover:bg-slate-50 dark:hover:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 flex items-center justify-center gap-2 transition text-xs font-semibold"
                       >
                         {directTicketUploading ? (
                           <>
-                            <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-400" />
+                            <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-600 dark:text-amber-400" />
                             <span>Uploading photo...</span>
                           </>
                         ) : (
@@ -1342,7 +1345,7 @@ export default function AdminPage() {
                       setIsDirectTicketOpen(false);
                       setDirectTicketPhotos([]);
                     }}
-                    className="px-4 py-2 rounded-xl text-slate-400 hover:bg-slate-800 font-bold"
+                    className="px-4 py-2 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold"
                   >
                     Cancel
                   </button>
