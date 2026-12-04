@@ -1,15 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useId } from 'react';
 import Link from 'next/link';
 import {
-  Wrench,
-  MessageSquareQuote,
-  Clock,
-  Bell,
   ArrowRight,
-  CheckCircle2,
-  Sparkles,
+  ArrowUpRight,
+  Bell,
+  Clock,
 } from 'lucide-react';
 import ComingSoonModal, { COMING_SOON_FEATURES } from './ComingSoonModal';
 
@@ -18,173 +15,293 @@ const UPCOMING_MODULES = [
   COMING_SOON_FEATURES.EXPERIENCE,
 ];
 
+function FigureEightArt({ type }) {
+  const uid = useId().replace(/:/g, '');
+  const clipId = `fig8-${type}-${uid}`;
+  const isFault = type === 'FAULT';
+
+  return (
+    <div className="relative w-full h-56 sm:h-64 flex items-center justify-center shrink-0">
+      <svg
+        viewBox="0 0 220 240"
+        className="w-full h-full max-w-[210px] drop-shadow-[0_14px_28px_rgba(15,23,42,0.14)]"
+        aria-label={isFault ? 'Diagnostic Lab Illustration' : 'Community Sharing Illustration'}
+      >
+        <defs>
+          {/* Signature overlapping rounded figure-8 cutout matching reference */}
+          <clipPath id={clipId}>
+            <rect x="20" y="10" width="180" height="110" rx="44" />
+            <rect x="20" y="120" width="180" height="110" rx="44" />
+            <rect x="44" y="96" width="132" height="48" rx="18" />
+          </clipPath>
+
+          <linearGradient id={`bg-${clipId}`} x1="0" y1="0" x2="1" y2="1">
+            {isFault ? (
+              <>
+                <stop offset="0%" stopColor="#1e293b" />
+                <stop offset="50%" stopColor="#0f172a" />
+                <stop offset="100%" stopColor="#312e81" />
+              </>
+            ) : (
+              <>
+                <stop offset="0%" stopColor="#312e81" />
+                <stop offset="50%" stopColor="#4c1d95" />
+                <stop offset="100%" stopColor="#0f172a" />
+              </>
+            )}
+          </linearGradient>
+        </defs>
+
+        <g clipPath={`url(#${clipId})`}>
+          {/* Base Canvas */}
+          <rect x="0" y="0" width="220" height="240" fill={`url(#bg-${clipId})`} />
+
+          {/* Soft Studio Glows */}
+          <circle
+            cx="65"
+            cy="60"
+            r="58"
+            fill={isFault ? '#f59e0b' : '#a855f7'}
+            opacity="0.22"
+          />
+          <circle
+            cx="165"
+            cy="185"
+            r="64"
+            fill={isFault ? '#10b981' : '#38bdf8'}
+            opacity="0.24"
+          />
+
+          {/* Subtle Tech Grid */}
+          <g stroke="rgba(255,255,255,0.08)" strokeWidth="1">
+            <line x1="0" y1="60" x2="220" y2="60" />
+            <line x1="0" y1="120" x2="220" y2="120" />
+            <line x1="0" y1="180" x2="220" y2="180" />
+            <line x1="55" y1="0" x2="55" y2="240" />
+            <line x1="110" y1="0" x2="110" y2="240" />
+            <line x1="165" y1="0" x2="165" y2="240" />
+          </g>
+
+          {isFault ? (
+            /* Common Fault Solutions: PCB Logic Board & Thermal Diagnostic Visual */
+            <g>
+              {/* Top Stage: Smartphone Motherboard Trace */}
+              <rect x="42" y="28" width="136" height="74" rx="14" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.18)" />
+              <rect x="56" y="42" width="38" height="38" rx="8" fill="#f59e0b" opacity="0.9" />
+              <rect x="64" y="50" width="22" height="22" rx="4" fill="#0f172a" />
+              <circle cx="75" cy="61" r="4" fill="#fbbf24" />
+              {/* Signal Lines */}
+              <path d="M94 52 H152 M94 62 H162 M94 72 H142" stroke="#34d399" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="152" cy="52" r="3" fill="#34d399" />
+              <circle cx="162" cy="62" r="3" fill="#fbbf24" />
+
+              {/* Bottom Stage: Cost & Symptom Benchmark Cards */}
+              <rect x="38" y="138" width="144" height="32" rx="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.15)" />
+              <circle cx="55" cy="154" r="6" fill="#10b981" />
+              <rect x="68" y="148" width="68" height="5" rx="2.5" fill="#ffffff" opacity="0.85" />
+              <rect x="68" y="157" width="44" height="4" rx="2" fill="#94a3b8" />
+              <rect x="148" y="147" width="24" height="14" rx="5" fill="#f59e0b" opacity="0.9" />
+
+              <rect x="38" y="178" width="144" height="32" rx="10" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.12)" />
+              <circle cx="55" cy="194" r="6" fill="#fbbf24" />
+              <rect x="68" y="188" width="76" height="5" rx="2.5" fill="#ffffff" opacity="0.85" />
+              <rect x="68" y="197" width="52" height="4" rx="2" fill="#94a3b8" />
+              <rect x="148" y="187" width="24" height="14" rx="5" fill="#34d399" opacity="0.9" />
+            </g>
+          ) : (
+            /* Experience Sharing: Verified Repair Logs & Technician Story Cards */
+            <g>
+              {/* Top Stage: Community Story Card */}
+              <rect x="40" y="28" width="140" height="74" rx="14" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.18)" />
+              <circle cx="64" cy="54" r="14" fill="#c084fc" />
+              <circle cx="64" cy="51" r="5" fill="#faf5ff" />
+              <path d="M55 64 C56 58, 72 58, 73 64" fill="#faf5ff" />
+              <rect x="86" y="45" width="76" height="6" rx="3" fill="#ffffff" opacity="0.9" />
+              <rect x="86" y="57" width="54" height="5" rx="2.5" fill="#cbd5e1" opacity="0.7" />
+              {/* Star ratings */}
+              <g fill="#fbbf24" transform="translate(52, 78)">
+                <circle cx="6" cy="6" r="4" />
+                <circle cx="20" cy="6" r="4" />
+                <circle cx="34" cy="6" r="4" />
+                <circle cx="48" cy="6" r="4" />
+                <circle cx="62" cy="6" r="4" />
+              </g>
+
+              {/* Bottom Stage: Before/After Verified Chips */}
+              <rect x="38" y="138" width="68" height="70" rx="12" fill="rgba(244,63,94,0.22)" stroke="rgba(244,63,94,0.45)" />
+              <rect x="52" y="150" width="40" height="28" rx="5" fill="#0f172a" />
+              <path d="M62 156 L76 172 M78 158 L66 170" stroke="#fb7185" strokeWidth="2.5" strokeLinecap="round" />
+              <rect x="48" y="188" width="48" height="6" rx="3" fill="#fda4af" opacity="0.8" />
+
+              <rect x="114" y="138" width="68" height="70" rx="12" fill="rgba(16,185,129,0.22)" stroke="rgba(16,185,129,0.45)" />
+              <rect x="128" y="150" width="40" height="28" rx="5" fill="#0f172a" />
+              <path d="M140 164 L146 170 L158 158" fill="none" stroke="#34d399" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              <rect x="124" y="188" width="48" height="6" rx="3" fill="#6ee7b7" opacity="0.9" />
+            </g>
+          )}
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 export default function ComingSoonSection() {
   const [activeFeature, setActiveFeature] = useState(null);
+  const [expandedIndex, setExpandedIndex] = useState(0);
 
   return (
     <section
       id="coming-soon"
-      className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-900 relative overflow-hidden transition-colors duration-200"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-900 transition-colors duration-200"
     >
-      {/* Subtle Ambient Section Background */}
-      <div className="absolute inset-0 bg-studio-grid opacity-30 pointer-events-none" />
+      <div className="max-w-6xl mx-auto space-y-8 sm:space-y-10">
+        {/* Two-Tone Editorial Header matching Reference */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
+              <Clock className="w-3 h-3 text-amber-500" />
+              <span>Upcoming Platform Modules</span>
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-black tracking-tight uppercase text-slate-950 dark:text-white leading-tight">
+              Coming Soon{' '}
+              <span className="text-amber-600 dark:text-amber-400">
+                on SmartFix Hub
+              </span>
+            </h2>
+          </div>
 
-      <div className="max-w-5xl mx-auto space-y-10 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-2.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Upcoming Modules</span>
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-950 dark:text-white tracking-tight">
-            Coming Soon on SmartFix Hub
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Explore early previews of our next diagnostic &amp; community tools or reserve a launch alert.
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
+            Hover or tap a module card to expand its preview, explore the blurred early build, or join the launch alert list.
           </p>
         </div>
 
-        {/* Premium Coming Soon Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {UPCOMING_MODULES.map((mod) => {
+        {/* Asymmetric Dual Card Container (Expanded Showcase Card + Pastel Compact Card) */}
+        <div className="flex flex-col lg:flex-row items-stretch gap-5">
+          {UPCOMING_MODULES.map((mod, idx) => {
+            const isExpanded = expandedIndex === idx;
             const isFault = mod.type === 'FAULT';
-            const Icon = isFault ? Wrench : MessageSquareQuote;
 
             return (
               <div
                 key={mod.type}
-                onClick={() => setActiveFeature(mod)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setActiveFeature(mod);
-                  }
-                }}
-                className={`group relative cursor-pointer rounded-3xl bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between ${
-                  isFault
-                    ? 'hover:border-amber-500/45 dark:hover:border-amber-500/40'
-                    : 'hover:border-purple-500/45 dark:hover:border-purple-500/40'
+                onMouseEnter={() => setExpandedIndex(idx)}
+                onClick={() => setExpandedIndex(idx)}
+                className={`group relative rounded-[30px] overflow-hidden border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer flex flex-col justify-between ${
+                  isExpanded
+                    ? 'lg:w-[62%] bg-slate-100/95 dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 shadow-[0_18px_45px_-20px_rgba(15,23,42,0.16)] dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.75)]'
+                    : isFault
+                    ? 'lg:w-[38%] bg-gradient-to-br from-amber-100/80 via-orange-50/90 to-amber-200/70 dark:from-amber-950/50 dark:via-slate-900 dark:to-orange-950/40 border-amber-200/80 dark:border-amber-500/25 shadow-sm hover:shadow-md'
+                    : 'lg:w-[38%] bg-gradient-to-br from-lime-100/85 via-emerald-50/90 to-teal-100/80 dark:from-purple-950/55 dark:via-slate-900 dark:to-indigo-950/45 border-emerald-200/80 dark:border-purple-500/25 shadow-sm hover:shadow-md'
                 }`}
               >
-                {/* Top Full-Width Gradient Accent Strip */}
-                <div
-                  className={`h-1 w-full bg-gradient-to-r ${
-                    isFault
-                      ? 'from-amber-500 via-orange-500 to-amber-400'
-                      : 'from-purple-600 via-indigo-500 to-purple-500'
-                  }`}
-                />
+                {/* Decorative Pastel Bokeh Circles on Collapsed Card (Matching Reference Right Card) */}
+                {!isExpanded && (
+                  <>
+                    <div className="pointer-events-none absolute -bottom-10 left-4 w-36 h-36 rounded-full bg-white/45 dark:bg-white/[0.04]" />
+                    <div className="pointer-events-none absolute bottom-10 left-20 w-16 h-16 rounded-full bg-white/35 dark:bg-white/[0.03]" />
+                  </>
+                )}
 
-                {/* Soft Corner Aura Glow */}
-                <div
-                  className={`absolute -top-16 -right-16 w-44 h-44 rounded-full blur-3xl pointer-events-none transition-opacity duration-300 opacity-55 group-hover:opacity-100 ${
-                    isFault ? 'bg-amber-500/15' : 'bg-purple-500/15'
-                  }`}
-                />
-
-                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6 relative z-10">
-                  <div className="space-y-4">
-                    {/* Top Row: Gradient Icon + Live Coming Soon Pill */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <div
-                          className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-lg transition-transform duration-300 group-hover:scale-105 ${
-                            isFault
-                              ? 'bg-gradient-to-tr from-amber-500 to-orange-500 text-slate-950 shadow-amber-500/25'
-                              : 'bg-gradient-to-tr from-purple-600 to-indigo-600 text-white shadow-purple-500/25'
-                          }`}
-                        >
-                          <Icon className="w-5 h-5" />
+                {isExpanded ? (
+                  /* ================= EXPANDED SHOWCASE LAYOUT ================= */
+                  <div className="p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 h-full relative z-10">
+                    {/* Left Copy & Circular Arrow CTA */}
+                    <div className="flex-1 flex flex-col justify-between h-full space-y-5 self-stretch min-w-0">
+                      <div className="space-y-3">
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-700 text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 w-fit">
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full animate-pulse ${
+                              isFault ? 'bg-amber-500' : 'bg-emerald-500'
+                            }`}
+                          />
+                          <span>Coming Soon &bull; {mod.badge}</span>
                         </div>
-                        <div className="min-w-0">
-                          {mod.badge && (
+
+                        <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-snug">
+                          {mod.title}
+                        </h3>
+
+                        <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-4">
+                          {mod.description}
+                        </p>
+                      </div>
+
+                      {/* Bottom Read More + Notify Me Row */}
+                      <div className="flex flex-wrap items-center gap-4 pt-2">
+                        {mod.previewUrl && (
+                          <Link
+                            href={mod.previewUrl}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-3 group/link"
+                          >
+                            <span className="text-xs font-extrabold text-slate-900 dark:text-white group-hover/link:underline">
+                              Explore More
+                            </span>
                             <span
-                              className={`block text-[10px] font-black uppercase tracking-wider ${
-                                isFault ? 'text-amber-600 dark:text-amber-400' : 'text-purple-600 dark:text-purple-400'
+                              className={`w-9 h-9 rounded-full flex items-center justify-center shadow-sm transition-transform duration-200 group-hover/link:scale-105 ${
+                                isFault
+                                  ? 'bg-amber-500 text-slate-950'
+                                  : 'bg-emerald-600 text-white'
                               }`}
                             >
-                              {mod.badge}
+                              <ArrowRight className="w-4 h-4" />
                             </span>
-                          )}
-                          <h3 className="text-lg sm:text-xl font-black text-slate-950 dark:text-white tracking-tight truncate">
-                            {mod.title}
-                          </h3>
-                        </div>
-                      </div>
+                          </Link>
+                        )}
 
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider shrink-0 border ${
-                          isFault
-                            ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25'
-                            : 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/25'
-                        }`}
-                      >
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full animate-pulse ${
-                            isFault ? 'bg-amber-500' : 'bg-purple-500'
-                          }`}
-                        />
-                        <span>Coming Soon</span>
-                      </span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveFeature(mod);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 transition shadow-sm"
+                        >
+                          <Bell className="w-3 h-3 text-amber-500" />
+                          <span>Notify Me</span>
+                        </button>
+                      </div>
                     </div>
 
-                    {/* Description */}
-                    <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                      {mod.description}
-                    </p>
-
-                    {/* Highlight Feature Pills */}
-                    {Array.isArray(mod.highlights) && mod.highlights.length > 0 && (
-                      <div className="space-y-1.5 pt-1">
-                        {mod.highlights.map((point, idx) => (
-                          <div
-                            key={idx}
-                            className="flex items-center gap-2 text-[11px] font-medium text-slate-700 dark:text-slate-300"
-                          >
-                            <CheckCircle2
-                              className={`w-3.5 h-3.5 shrink-0 ${
-                                isFault ? 'text-amber-500' : 'text-purple-500'
-                              }`}
-                            />
-                            <span>{point}</span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                    {/* Right Figure-8 Clipped Vector Showcase */}
+                    <div className="w-full sm:w-[44%] max-w-[215px] shrink-0">
+                      <FigureEightArt type={mod.type} />
+                    </div>
                   </div>
+                ) : (
+                  /* ================= COMPACT PASTEL CARD ================= */
+                  <div className="p-6 sm:p-8 flex flex-col justify-between min-h-[260px] sm:min-h-[290px] h-full relative z-10">
+                    <div className="space-y-3">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/60 dark:bg-slate-950/60 border border-black/5 dark:border-white/10 text-[10px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span>Coming Soon</span>
+                      </span>
 
-                  {/* Card Action Bar */}
-                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveFeature(mod);
-                      }}
-                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black shadow-md transition active:scale-95 ${
-                        isFault
-                          ? 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-amber-500/20'
-                          : 'bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-purple-500/20'
-                      }`}
-                    >
-                      <Bell className="w-3.5 h-3.5" />
-                      <span>Notify Me</span>
-                    </button>
+                      <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-snug max-w-[14ch]">
+                        {mod.title}
+                      </h3>
+                    </div>
 
-                    {mod.previewUrl && (
+                    <div className="pt-8 flex items-center justify-between gap-3">
                       <Link
-                        href={mod.previewUrl}
+                        href={mod.previewUrl || '/'}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white bg-slate-100/80 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-800 transition"
+                        className="text-xs font-extrabold text-slate-800 dark:text-slate-200 hover:underline"
                       >
-                        <span>Explore Preview</span>
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                        Explore More
                       </Link>
-                    )}
+
+                      <Link
+                        href={mod.previewUrl || '/'}
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`Explore ${mod.title}`}
+                        className="w-10 h-10 rounded-full bg-white/90 hover:bg-white dark:bg-slate-950/80 dark:hover:bg-slate-900 border border-black/5 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105"
+                      >
+                        <ArrowUpRight className="w-4 h-4" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             );
           })}

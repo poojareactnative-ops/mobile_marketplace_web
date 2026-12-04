@@ -2,124 +2,114 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { 
-  Compass, MessageSquare, Wrench, ShieldCheck, 
-  ArrowRight, Smartphone, Store, Clock, CheckCircle2 
+import {
+  Clock,
+  MessageCircleQuestion,
+  Zap,
+  ShieldCheck,
+  ArrowRight,
 } from 'lucide-react';
 
 const STEPS = [
   {
-    step: '01',
-    title: 'Browse Verified Stores',
-    description: 'Discover certified repair labs and verified mobile accessory shops across our trusted partner network.',
-    icon: Compass,
-    accent: 'amber',
+    id: '01',
+    title: '45-minute express diagnostics',
+    subtitle: 'Walk-in lab inspection with transparent pricing.',
+    icon: Clock,
+    circleClass:
+      'bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
   },
   {
-    step: '02',
-    title: 'Direct WhatsApp Chat',
-    description: 'Skip lengthy registration forms. Connect straight with verified store managers and technicians on WhatsApp with pre-filled model details.',
-    icon: MessageSquare,
-    accent: 'emerald',
+    id: '02',
+    title: 'Direct technician support',
+    subtitle: 'Message verified repair shops on WhatsApp.',
+    icon: MessageCircleQuestion,
+    circleClass:
+      'bg-rose-500/10 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400',
   },
   {
-    step: '03',
-    title: 'Walk-In or Fast Pickup',
-    description: 'Visit your verified repair lab for express 45-minute diagnostics, live status milestones, and warranty-backed device pickup.',
-    icon: Wrench,
-    accent: 'cyan',
+    id: '03',
+    title: 'Genuine OEM repair parts',
+    subtitle: 'Authentic displays, batteries & IC components.',
+    icon: Zap,
+    circleClass:
+      'bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-400',
+  },
+  {
+    id: '04',
+    title: '60-day warranty protection',
+    subtitle: 'Live ticket tracking & verified digital invoice.',
+    icon: ShieldCheck,
+    circleClass:
+      'bg-amber-500/10 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400',
   },
 ];
 
 export default function HowItWorksSection() {
   return (
-    <section className="py-12 sm:py-20 px-3 sm:px-6 lg:px-8 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-900 relative overflow-hidden transition-colors duration-200">
-      
-      {/* Ambient background glow */}
-      <div className="absolute top-1/2 right-1/4 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto space-y-14 relative z-10">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center space-x-2 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-1 rounded-full text-xs font-semibold text-amber-600 dark:text-amber-400 shadow-sm dark:shadow-md">
-            <span>✨ Seamless Customer Experience</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
-            How SmartFix Hub Works
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
-            No middleman fees, no delivery delays. Direct hyper-local coordination between customers and verified local smartphone specialists.
-          </p>
-        </div>
-
-        {/* 3 Step Bento Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {STEPS.map((s, idx) => {
-            const Icon = s.icon;
-            return (
-              <div
-                key={s.step}
-                className="bento-card rounded-3xl p-7 flex flex-col justify-between group relative overflow-hidden space-y-6 hover:border-slate-300 dark:hover:border-slate-700"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-amber-500 dark:text-amber-400 group-hover:scale-110 group-hover:border-amber-500/40 transition duration-300">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <span className="text-3xl font-black text-slate-300 dark:text-slate-700/80 group-hover:text-slate-400 dark:group-hover:text-slate-500 transition">
-                    {s.step}
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-lg font-black text-slate-900 dark:text-white group-hover:text-amber-500 transition">
-                    {s.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {s.description}
-                  </p>
-                </div>
-
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Verified &amp; Guaranteed</span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Feature Highlight Banner: Repair Job Tracker */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md dark:shadow-2xl text-slate-900 dark:text-white">
-          <div className="space-y-2 text-center md:text-left">
-            <div className="flex items-center justify-center md:justify-start gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 uppercase tracking-wider">
-                Live Tracking
-              </span>
-              <span className="text-xs text-slate-600 dark:text-slate-400">Already have a repair in progress?</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-              Track Your Smartphone Repair in Real-Time
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-xl">
-              Enter your job tracking code to inspect technician notes, diagnostic milestones, and warranty certificate status anytime.
+    <section
+      id="how-it-works"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-900 transition-colors duration-200"
+    >
+      <div className="max-w-6xl mx-auto space-y-10 sm:space-y-12">
+        {/* Left-Aligned Minimal Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-3 max-w-xl">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
+              Taking Care of Every Device
+            </p>
+            <h2 className="text-3xl sm:text-5xl font-black text-slate-950 dark:text-white tracking-tight leading-[1.08]">
+              How SmartFix Works
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+              We are all about your device&apos;s reliability and speed. That&apos;s why we connect you straight to verified local repair labs with zero middleman markup.
             </p>
           </div>
 
           <Link
             href="/track"
-            className="w-full sm:w-auto justify-center px-6 py-3.5 bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-extrabold rounded-2xl text-xs transition flex items-center space-x-2 border border-slate-900 dark:border-slate-700 shadow-lg shrink-0 transform active:scale-95"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 font-bold text-xs shadow-sm transition self-start md:self-auto shrink-0 active:scale-95"
           >
-            <span>Open Job Tracker</span>
-            <ArrowRight className="w-4 h-4 text-amber-400" />
+            <span>Track Live Repair</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-      </div>
+        {/* 4-Card Minimalist Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {STEPS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.id}
+                className="group rounded-[26px] bg-white dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800/90 p-6 sm:p-7 min-h-[205px] sm:min-h-[225px] flex flex-col justify-between shadow-[0_6px_24px_-12px_rgba(15,23,42,0.07)] hover:shadow-[0_16px_36px_-14px_rgba(15,23,42,0.14)] dark:hover:border-slate-700 hover:border-slate-300 transition-all duration-300 hover:-translate-y-1"
+              >
+                {/* Soft Pastel Circular Icon Badge */}
+                <div className="flex items-start justify-between">
+                  <div
+                    className={`w-12 h-12 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${item.circleClass}`}
+                  >
+                    <Icon className="w-5 h-5" strokeWidth={1.9} />
+                  </div>
+                  <span className="text-[10px] font-mono font-semibold text-slate-300 dark:text-slate-700 group-hover:text-slate-400 dark:group-hover:text-slate-500 transition">
+                    {item.id}
+                  </span>
+                </div>
 
+                {/* Crisp Bottom-Aligned Feature Headline */}
+                <div className="space-y-1.5 pt-8">
+                  <h3 className="text-base sm:text-[17px] font-extrabold text-slate-950 dark:text-white tracking-tight leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                    {item.subtitle}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 }
