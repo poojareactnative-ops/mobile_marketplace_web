@@ -9,6 +9,7 @@ import {
   Clock,
 } from 'lucide-react';
 import ComingSoonModal, { COMING_SOON_FEATURES } from './ComingSoonModal';
+import { ScrollReveal } from './ScrollReveal';
 
 const UPCOMING_MODULES = [
   COMING_SOON_FEATURES.FAULT,
@@ -152,31 +153,34 @@ export default function ComingSoonSection() {
   return (
     <section
       id="coming-soon"
-      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-900 transition-colors duration-200"
+      className="scroll-mt-20 py-14 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-900 transition-colors duration-200"
     >
-      <div className="max-w-6xl mx-auto space-y-8 sm:space-y-10">
+      <div className="max-w-7xl mx-auto space-y-8 sm:space-y-10">
         {/* Two-Tone Editorial Header matching Reference */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
-              <Clock className="w-3 h-3 text-amber-500" />
-              <span>Upcoming Platform Modules</span>
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight uppercase text-slate-950 dark:text-white leading-tight">
-              Coming Soon{' '}
-              <span className="text-amber-600 dark:text-amber-400">
-                on SmartFix Hub
+        <ScrollReveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
+                <Clock className="w-3 h-3 text-amber-500" />
+                <span>Upcoming Platform Modules</span>
               </span>
-            </h2>
-          </div>
+              <h2 className="text-2xl sm:text-4xl font-black tracking-tight uppercase text-slate-950 dark:text-white leading-tight">
+                Coming Soon{' '}
+                <span className="text-amber-600 dark:text-amber-400">
+                  on SmartFix Hub
+                </span>
+              </h2>
+            </div>
 
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
-            Hover or tap a module card to expand its preview, explore the blurred early build, or join the launch alert list.
-          </p>
-        </div>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
+              Hover or tap a module card to expand its preview, explore the blurred early build, or join the launch alert list.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Asymmetric Dual Card Container (Expanded Showcase Card + Pastel Compact Card) */}
-        <div className="flex flex-col lg:flex-row items-stretch gap-5">
+        <ScrollReveal direction="scale" delay={100}>
+          <div className="flex flex-col lg:flex-row items-stretch gap-5">
           {UPCOMING_MODULES.map((mod, idx) => {
             const isExpanded = expandedIndex === idx;
             const isFault = mod.type === 'FAULT';
@@ -305,7 +309,8 @@ export default function ComingSoonSection() {
               </div>
             );
           })}
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
 
       {/* Coming Soon & Remind Me Modal */}

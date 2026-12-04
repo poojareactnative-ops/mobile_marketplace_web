@@ -6,6 +6,10 @@
   color-scheme: light dark;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -564,9 +568,58 @@ body {
   animation: holoShimmer 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Kinetic Font Animations */
+@keyframes fontRiseBlur {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+.animate-font-reveal {
+  animation: fontRiseBlur 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-font-reveal-delay-1 {
+  animation: fontRiseBlur 0.75s cubic-bezier(0.22, 1, 0.36, 1) 130ms both;
+}
+
+.animate-font-reveal-delay-2 {
+  animation: fontRiseBlur 0.75s cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 340;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-underline {
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  animation: drawLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
+}
+
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-in,
+  .animate-font-reveal,
+  .animate-font-reveal-delay-1,
+  .animate-font-reveal-delay-2,
+  .animate-draw-underline,
   .animate-wave-slow,
   .animate-wave-medium,
   .animate-gradient-x,
@@ -588,5 +641,9 @@ body {
   .animate-particle-up-4,
   .animate-hologram-shimmer {
     animation: none !important;
+  }
+
+  .animate-draw-underline {
+    stroke-dashoffset: 0 !important;
   }
 }

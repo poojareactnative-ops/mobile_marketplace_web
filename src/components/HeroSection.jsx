@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -21,8 +21,13 @@ import {
   Gauge,
   Flame,
   Activity,
-  Layers
+  Layers,
+  ArrowRight,
+  ChevronLeft,
+  Wifi,
+  Battery
 } from 'lucide-react';
+import { ScrollReveal } from './ScrollReveal';
 
 // Graphic items dataset: Mobile Accessories & Repairing Tools
 const GRAPHIC_ITEMS = [
@@ -327,15 +332,48 @@ const GRAPHIC_ITEMS = [
 
 export default function HeroSection() {
   const router = useRouter();
+  const sectionRef = useRef(null);
   const [ticketQuery, setTicketQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('tools'); // 'all' | 'tools' | 'accessories'
   const [activeItemIndex, setActiveItemIndex] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   const filteredItems = selectedCategory === 'all'
     ? GRAPHIC_ITEMS
     : GRAPHIC_ITEMS.filter(item => item.category === selectedCategory);
 
   const activeItem = filteredItems[activeItemIndex % filteredItems.length] || filteredItems[0];
+
+  // Smooth scroll-linked parallax progress (0 at top -> 1 as hero scrolls away)
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    let rafId = null;
+    const updateScroll = () => {
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const raw = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height * 0.65)));
+      setScrollProgress(raw);
+    };
+
+    const onScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateScroll);
+    };
+
+    updateScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
 
   const handleTrackSubmit = (e) => {
     e.preventDefault();
@@ -348,349 +386,81 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#f1f3f6] dark:bg-slate-950 text-slate-900 dark:text-slate-100 py-6 sm:py-10 px-3 sm:px-6 lg:px-8 transition-colors duration-200">
+    <section
+      ref={sectionRef}
+      className="relative w-full min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-x-clip bg-white dark:bg-[#06070b] text-slate-900 dark:text-slate-100 pt-20 sm:pt-24 lg:pt-32 pb-20 sm:pb-28 lg:pb-32 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 dark:border-slate-900 transition-colors duration-200"
+    >
+      {/* Subtle Studio Dot Grid */}
+      <div className="absolute inset-0 bg-studio-grid opacity-35 dark:opacity-25 pointer-events-none" />
 
-      {/* AMBIENT PULSING BACKGROUND GLOW */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
-        w-[300px] sm:w-[600px] lg:w-[750px] h-[300px] sm:h-[450px] lg:h-[520px]
-        bg-gradient-to-tr from-amber-500/10 via-indigo-500/10 to-emerald-500/10
-        dark:from-amber-500/15 dark:via-indigo-500/15 dark:to-emerald-500/15
-        rounded-full blur-[90px] sm:blur-[140px] pointer-events-none"
-      />
-
-      {/* ANIMATED ORBITAL RINGS & RADAR PULSES (Responsive clamped) */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-
-        {/* Sonar Radar Wave 1 */}
-        <div className="absolute top-[55%] sm:top-[58%] left-1/2 -translate-x-1/2 -translate-y-1/2
-          w-[240px] sm:w-[360px] h-[240px] sm:h-[360px]
-          rounded-full border border-amber-500/25 dark:border-amber-400/20
-          animate-sonar-1"
-        />
-
-        {/* Sonar Radar Wave 2 */}
-        <div className="absolute top-[55%] sm:top-[58%] left-1/2 -translate-x-1/2 -translate-y-1/2
-          w-[240px] sm:w-[360px] h-[240px] sm:h-[360px]
-          rounded-full border border-indigo-500/25 dark:border-indigo-400/20
-          animate-sonar-2"
-        />
-
-        {/* Inner Ring (240px mobile / 360px desktop) */}
-        <div className="
-          absolute top-[55%] sm:top-[58%] left-1/2
-          w-[240px] sm:w-[360px]
-          h-[240px] sm:h-[360px]
-          rounded-full
-          border border-dashed border-slate-300/80 dark:border-slate-700/80
-          animate-orbit-slow
-        ">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981] animate-ping" />
-            <span className="absolute w-2 h-2 rounded-full bg-emerald-400" />
-            <span className="absolute -top-5 px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[8px] font-mono font-bold text-emerald-600 dark:text-emerald-400 backdrop-blur-md whitespace-nowrap">
-              OEM 100%
-            </span>
-          </div>
-        </div>
-
-        {/* Middle Ring (340px mobile / 560px desktop) */}
-        <div className="
-          absolute top-[55%] sm:top-[58%] left-1/2
-          w-[340px] sm:w-[560px]
-          h-[340px] sm:h-[560px]
-          rounded-full
-          border border-slate-200/70 dark:border-slate-800/80
-          animate-orbit-reverse
-        ">
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 flex items-center justify-center">
-            <span className="w-3 h-3 rounded-full bg-amber-500 shadow-[0_0_12px_#f59e0b] animate-beacon" />
-            <span className="absolute -bottom-5 px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[8px] font-mono font-bold text-amber-600 dark:text-amber-400 backdrop-blur-md whitespace-nowrap">
-              45m Bay
-            </span>
-          </div>
-        </div>
-
-        {/* Outer Ring - visible on sm+ screens */}
-        <div className="
-          hidden sm:block absolute top-[58%] left-1/2
-          w-[520px] sm:w-[800px]
-          h-[520px] sm:h-[800px]
-          rounded-full
-          border border-dashed border-slate-200/50 dark:border-slate-800/50
-          animate-orbit-slower
-        ">
-          <div className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
-            <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee] animate-beacon" />
-            <span className="absolute -top-5 px-1.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-[8px] font-mono font-bold text-cyan-600 dark:text-cyan-400 backdrop-blur-md whitespace-nowrap">
-              0.8 km
-            </span>
-          </div>
-        </div>
-
-      </div>
-
-      {/* MAIN TITLE (Fluid responsive typography) */}
-      <div className="text-center relative z-20 space-y-3 pt-1 sm:pt-4 max-w-4xl mx-auto">
-        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold
-          text-slate-900 dark:text-white tracking-tight leading-[1.12]">
-          Welcome To{' '}
-          <span className="bg-gradient-to-r from-slate-950 via-amber-600 to-slate-950 dark:from-white dark:via-amber-400 dark:to-white bg-clip-text text-transparent animate-text-shimmer inline-block">
-            SmartFix
-          </span>
-        </h1>
-
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1.5
-          rounded-full bg-slate-100 dark:bg-slate-800/90
-          border border-slate-200 dark:border-slate-700
-          text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-sm max-w-full">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-          <span className="truncate">
-            Hyperlocal Repair &amp; Verified Accessories Network
-          </span>
-        </div>
-      </div>
-
-      {/* THREE COLUMN HERO (Responsive stacking on mobile, 12 cols on desktop) */}
-      <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center pt-6 sm:pt-10 max-w-7xl mx-auto">
-
-        {/* LEFT COLUMN: Intro Copy & Quick Tracking Form */}
-        <div className="lg:col-span-3 space-y-5 sm:space-y-6 text-center lg:text-left order-1">
-
-          {/* Express Bay Card */}
-          <div className="inline-flex items-center gap-3 p-3 sm:p-4 rounded-2xl sm:rounded-3xl
-            bg-white dark:bg-slate-800/90
-            border border-slate-200/80 dark:border-slate-700/80
-            shadow-sm dark:shadow-md
-            transition-all duration-300 hover:scale-105">
-
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl
-              bg-amber-50 dark:bg-amber-950/60
-              border border-amber-200 dark:border-amber-800
-              flex items-center justify-center
-              text-amber-600 dark:text-amber-400 relative shrink-0">
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping" />
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-emerald-400 rounded-full" />
-              <Zap className="w-5 h-5 fill-current" />
+      <div className="relative z-10 max-w-7xl w-full mx-auto flex-1 flex flex-col justify-between">
+        {/* ================= TOP CENTERED EDITORIAL HEADER ================= */}
+        <div
+          style={{
+            transform: `translate3d(0, ${scrollProgress * -18}px, 0)`,
+            opacity: Math.max(0.18, 1 - scrollProgress * 0.8),
+          }}
+          className="text-center max-w-4xl mx-auto px-2 space-y-6 sm:space-y-8 transition-transform duration-75 ease-out will-change-transform"
+        >
+          {/* Social Proof Pill Bar matching reference top pill */}
+          <div className="inline-flex items-center gap-2.5 p-1 pr-1.5 rounded-full bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-sm max-w-full animate-font-reveal">
+            <div className="flex -space-x-1.5 pl-1 shrink-0">
+              <span className="w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-slate-900">
+                A
+              </span>
+              <span className="w-6 h-6 rounded-full bg-emerald-500 text-white text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-slate-900">
+                R
+              </span>
+              <span className="w-6 h-6 rounded-full bg-sky-500 text-white text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-slate-900">
+                V
+              </span>
             </div>
-
-            <div className="text-left">
-              <div className="text-xs font-bold text-slate-900 dark:text-slate-100">
-                45-Min Express Bay
-              </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400">
-                Live diagnosis while you wait
-              </div>
-            </div>
-          </div>
-
-          {/* Left Headline */}
-          <div className="space-y-2">
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold
-              text-slate-900 dark:text-white tracking-tight leading-snug">
-              The ultimate repair &amp; care gear is here.
-            </h2>
-
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400
-              leading-relaxed max-w-sm mx-auto lg:mx-0">
-              Direct connection to certified repair labs with zero markup, genuine OEM parts, and live milestone alerts.
-            </p>
-          </div>
-
-          {/* Quick Repair Tracking Form */}
-          <div className="max-w-sm mx-auto lg:mx-0">
-            <form
-              onSubmit={handleTrackSubmit}
-              className="relative flex items-center
-                bg-white dark:bg-slate-800/90
-                border border-slate-200 dark:border-slate-700
-                focus-within:border-amber-500 dark:focus-within:border-amber-400
-                rounded-2xl p-1 shadow-sm transition"
+            <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 truncate">
+              Join 1,400+ Repairs
+            </span>
+            <Link
+              href="/register"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-500 hover:bg-sky-600 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-[10px] font-bold transition shrink-0"
             >
-              <Search className="w-4 h-4 text-slate-400 ml-2.5 shrink-0" />
-              <input
-                type="text"
-                value={ticketQuery}
-                onChange={(e) => setTicketQuery(e.target.value)}
-                placeholder="Track Ticket: REP-7477..."
-                className="w-full px-2 py-2 bg-transparent border-0
-                  text-xs font-mono uppercase text-slate-900
-                  dark:text-white placeholder:text-slate-400
-                  focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800
-                  dark:bg-amber-500 dark:hover:bg-amber-400
-                  text-white dark:text-slate-950 font-bold
-                  text-xs rounded-xl transition shrink-0 transform active:scale-95"
-              >
-                Track
-              </button>
-            </form>
+              <span>Get Access</span>
+              <ArrowRight className="w-2.5 h-2.5" />
+            </Link>
           </div>
 
-        </div>
+          {/* Monumental Centered Headline with Simple Clean Text Decoration */}
+          <h1 className="text-[2rem] sm:text-5xl lg:text-[3.5rem] font-extrabold text-slate-950 dark:text-white tracking-tight leading-[1.16] break-words">
+            <span className="block animate-font-reveal">
+              The Future of Mobile
+            </span>
+            <span className="block animate-font-reveal-delay-1 mt-2 sm:mt-3">
+              <span className="bg-gradient-to-r from-slate-950 via-sky-600 to-slate-950 dark:from-white dark:via-amber-400 dark:to-white bg-clip-text text-transparent animate-text-shimmer">
+                Intelligence &amp;{' '}
+              </span>
+              <span className="text-slate-950 dark:text-white underline decoration-sky-500 dark:decoration-amber-400 decoration-[3px] underline-offset-[8px]">
+                Repair Care
+              </span>
+            </span>
+          </h1>
 
-        {/* CENTER COLUMN: INTERACTIVE HARDWARE GRAPHICS SHOWCASE (No big photo image, 100% Vector & Responsive) */}
-        <div className="lg:col-span-6 flex flex-col items-center justify-center order-2 w-full max-w-lg mx-auto">
+          {/* Concise Centered Subtitle with Clean Underline Decoration */}
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto leading-relaxed pt-2 animate-font-reveal-delay-2">
+            Don&apos;t just drop off your phone&mdash;
+            <span className="font-semibold text-slate-800 dark:text-slate-200 underline decoration-sky-500/60 dark:decoration-amber-400/60 decoration-2 underline-offset-4">
+              track every milestone
+            </span>
+            . SmartFix synchronizes local diagnostic labs with real-time transparency and a{' '}
+            <span className="font-semibold text-slate-800 dark:text-slate-200 underline decoration-emerald-500/60 dark:decoration-emerald-400/60 decoration-2 underline-offset-4">
+              60-day warranty
+            </span>
+            .
+          </p>
 
-          {/* Interactive Graphic Showcase Card */}
-          <div className="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-xl overflow-hidden w-full">
-            {/* Glowing Corner Accents */}
-            <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-24 h-24 bg-indigo-500/10 rounded-full blur-xl pointer-events-none" />
-
-            {/* Top Interactive Tabs: Switch between Gear Types */}
-            <div className="flex items-center justify-between gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl mb-4 sm:mb-5">
-
-              <button
-                type="button"
-                onClick={() => { setSelectedCategory('tools'); setActiveItemIndex(0); }}
-                className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 ${selectedCategory === 'tools'
-                  ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                  }`}
-              >
-                <Wrench className="w-3.5 h-3.5 text-amber-500" />
-                <span>Repair Tools</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => { setSelectedCategory('accessories'); setActiveItemIndex(0); }}
-                className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 ${selectedCategory === 'accessories'
-                  ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                  }`}
-              >
-                <Headphones className="w-3.5 h-3.5 text-indigo-500" />
-                <span>Accessories</span>
-              </button>
-            </div>
-
-            {/* Central Graphic Visual Stage */}
-            <div className="relative flex flex-col items-center justify-center py-2 sm:py-4">
-
-              {/* Status Badge */}
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-mono font-bold text-slate-700 dark:text-slate-300 mb-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>{activeItem.tag}</span>
-              </div>
-
-              {/* High-Definition SVG Graphic Container */}
-              <div className="w-40 h-40 sm:w-48 sm:h-48 my-1 flex items-center justify-center transition-transform duration-300 hover:scale-105">
-                {activeItem.renderGraphic()}
-              </div>
-
-              {/* Graphic Info */}
-              <div className="text-center space-y-1 mt-1">
-                <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">
-                  {activeItem.name}
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  {activeItem.subtitle}
-                </p>
-
-                {/* Specs pill */}
-                <div className="flex flex-wrap items-center justify-center gap-2 pt-1.5">
-                  <span className="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold border border-amber-500/20">
-                    ⚡ {activeItem.stats}
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/20">
-                    ✓ {activeItem.warranty}
-                  </span>
-                </div>
-              </div>
-
-            </div>
-
-            {/* Quick-Switch Thumbnails Carousel / Selector (Touch-friendly on mobile) */}
-            <div className="grid grid-cols-4 gap-1.5 sm:gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
-              {filteredItems.map((item, idx) => {
-                const isSelected = activeItem.id === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setActiveItemIndex(idx)}
-                    className={`p-1.5 sm:p-2 rounded-xl text-center transition-all duration-200 flex flex-col items-center justify-center gap-1 ${isSelected
-                      ? 'bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 font-bold scale-[1.02] shadow-sm'
-                      : 'bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-                      }`}
-                  >
-                    <div className="w-6 h-6 sm:w-7 sm:h-7 shrink-0">
-                      {item.renderGraphic()}
-                    </div>
-                    <span className="text-[9px] sm:text-[10px] font-bold truncate max-w-full">
-                      {item.name.split(' ')[0]}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* RIGHT COLUMN: Verified Lab Tech & Direct Call-to-Actions */}
-        <div className="lg:col-span-3 space-y-5 sm:space-y-6 text-center lg:text-left order-3">
-
-          {/* Verified Technician Badge */}
-          <div className="inline-flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl sm:rounded-3xl
-            bg-white dark:bg-slate-800/90
-            border border-slate-200/80 dark:border-slate-700/80
-            shadow-sm dark:shadow-md
-            text-left transition-all duration-300 hover:scale-105 mx-auto lg:mx-0">
-
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl
-              bg-gradient-to-tr from-amber-400 to-orange-500
-              p-0.5 shrink-0 shadow-sm">
-              <div className="w-full h-full rounded-[10px] sm:rounded-[14px]
-                bg-slate-900 flex items-center justify-center
-                text-white font-bold text-xs sm:text-sm">
-                ⚡
-              </div>
-            </div>
-
-            <div className="space-y-0.5">
-              <div className="flex items-center gap-1 text-amber-500 text-xs">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} className="w-3.5 h-3.5 fill-current" />
-                ))}
-              </div>
-              <div className="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">
-                Verified Lab Tech #04
-              </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400">
-                1,420+ 5-Star Phone Fixes
-              </div>
-            </div>
-          </div>
-
-          {/* Value Proposition */}
-          <div className="space-y-2">
-            <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200
-              leading-relaxed max-w-sm mx-auto lg:mx-0">
-              Bye bye repair stress. See you later overpriced quotes. Adios fake duplicate parts.
-            </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm mx-auto lg:mx-0">
-              60-day replacement warranty and 100% genuine OEM components certified by local master technicians.
-            </p>
-          </div>
-
-          {/* CTA Buttons (Touch-friendly & full-width friendly on mobile) */}
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 max-w-sm mx-auto lg:mx-0">
+          {/* Dual Centered Pill Buttons */}
+          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2 animate-font-reveal-delay-2">
             <Link
               href="/track"
-              className="w-full sm:w-auto px-5 py-3 rounded-2xl
-                bg-slate-950 hover:bg-slate-800
-                dark:bg-white dark:hover:bg-slate-100
-                text-white dark:text-slate-950
-                text-xs font-extrabold transition shadow-md
-                flex items-center justify-center gap-2 transform active:scale-95"
+              className="px-6 py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 text-xs font-bold shadow-md transition inline-flex items-center gap-2 active:scale-95"
             >
-              <Search className="w-4 h-4" />
               <span>Track Repair Live</span>
             </Link>
 
@@ -698,94 +468,356 @@ export default function HeroSection() {
               href="https://wa.me/917224009337"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-5 py-3 rounded-2xl
-                bg-emerald-600 hover:bg-emerald-500
-                text-white text-xs font-extrabold transition
-                shadow-md flex items-center justify-center gap-2
-                transform active:scale-95"
+              className="px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold shadow-sm transition inline-flex items-center gap-2 active:scale-95"
             >
-              <MessageSquare className="w-4 h-4 fill-current" />
+              <MessageSquare className="w-3.5 h-3.5 text-emerald-500 fill-current" />
               <span>Book on WhatsApp</span>
             </a>
           </div>
-
         </div>
 
-      </div>
+        {/* ================= TRIPLE IPHONE SCROLL-PARALLAX STAGE ================= */}
+        <div className="relative mt-24 sm:mt-32 lg:mt-40 pt-14 sm:pt-20 lg:pt-24 pb-14 sm:pb-20 lg:pb-24 flex items-end justify-center min-h-[460px] sm:min-h-[540px]">
+          {/* Signature Soft Radial Dome Glow Behind Phones */}
+          <div
+            aria-hidden="true"
+            style={{
+              transform: `translate(-50%, ${scrollProgress * -10}px) scale(${1 + scrollProgress * 0.08})`,
+            }}
+            className="pointer-events-none absolute top-0 left-1/2 w-[340px] sm:w-[700px] lg:w-[860px] h-[340px] sm:h-[580px] rounded-full bg-gradient-to-b from-sky-100/95 via-sky-50/55 to-transparent dark:from-amber-500/20 dark:via-orange-500/10 dark:to-transparent transition-transform duration-75 ease-out"
+          />
 
-      {/* BENEFIT TILES (Fully Mobile Responsive Grid) */}
-      <div className="max-w-7xl mx-auto pt-8 sm:pt-12 px-1 sm:px-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4">
+          {/* Three-Phone Stage Wrapper */}
+          <div className="relative z-10 w-full max-w-6xl mx-auto flex items-end justify-center gap-6 md:gap-10 lg:gap-14">
+            {/* LEFT IPHONE (Repair Timeline Preview, Parallax Fan Left on Scroll) */}
+            <div
+              style={{
+                transform: `translate3d(${-scrollProgress * 26}px, ${scrollProgress * -16}px, 0) rotate(${-4 - scrollProgress * 3}deg)`,
+              }}
+              className="hidden md:block w-[205px] lg:w-[245px] shrink-0 mb-4 transition-transform duration-75 ease-out will-change-transform origin-bottom-right"
+            >
+              <div className="rounded-t-[36px] rounded-b-[24px] bg-slate-900 p-2 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.25)] ring-1 ring-slate-700/70">
+                <div className="rounded-t-[28px] rounded-b-[18px] bg-gradient-to-b from-sky-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 border border-slate-200/70 dark:border-slate-800 overflow-hidden h-[310px] lg:h-[340px] flex flex-col">
+                  {/* Status Bar + Dynamic Island */}
+                  <div className="px-4 pt-2.5 pb-1.5 flex items-center justify-between text-[9px] font-bold text-slate-700 dark:text-slate-300">
+                    <span>9:54</span>
+                    <div className="w-16 h-3.5 rounded-full bg-slate-950" />
+                    <div className="flex items-center gap-1">
+                      <Wifi className="w-2.5 h-2.5" />
+                      <Battery className="w-3 h-3" />
+                    </div>
+                  </div>
 
-          {/* Benefit 1 */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-900
-            border border-slate-200/80 dark:border-slate-800
-            flex items-center gap-3.5 shadow-sm
-            group hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
-            <div className="w-10 h-10 rounded-xl
-              bg-amber-500/10 border border-amber-500/20
-              text-amber-600 dark:text-amber-400
-              flex items-center justify-center shrink-0
-              group-hover:scale-110 transition-transform duration-300">
-              <Clock className="w-5 h-5" />
+                  {/* Screen Header */}
+                  <div className="px-3.5 py-2 flex items-center justify-between">
+                    <span className="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                      <ChevronLeft className="w-3 h-3" />
+                    </span>
+                    <span className="text-[11px] font-extrabold text-slate-900 dark:text-white">
+                      Repair Journey
+                    </span>
+                    <span className="w-6" />
+                  </div>
+
+                  {/* Mode Pills */}
+                  <div className="px-3 grid grid-cols-2 gap-1.5 pb-3">
+                    <div className="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-center shadow-sm">
+                      <Clock className="w-3.5 h-3.5 text-amber-500 mx-auto mb-1" />
+                      <div className="text-[9px] font-extrabold text-slate-800 dark:text-white">Timeline</div>
+                    </div>
+                    <div className="p-2 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
+                      <Wrench className="w-3.5 h-3.5 text-sky-500 mx-auto mb-1" />
+                      <div className="text-[9px] font-bold text-slate-600 dark:text-slate-300">Lab Notes</div>
+                    </div>
+                  </div>
+
+                  {/* Milestone List */}
+                  <div className="px-3 space-y-2 flex-1">
+                    <div className="p-2.5 rounded-2xl bg-gradient-to-br from-sky-100/80 to-emerald-50 dark:from-sky-950/60 dark:to-emerald-950/40 border border-sky-200/60 dark:border-sky-800/40 space-y-2">
+                      <div className="flex items-center justify-between text-[9px] font-bold text-emerald-700 dark:text-emerald-400">
+                        <span>● 45m Express Bay</span>
+                        <span>Ready</span>
+                      </div>
+                      <div className="space-y-1.5 text-[9px] text-slate-700 dark:text-slate-300 font-semibold">
+                        <div className="flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0" />
+                          <span>Board &amp; IC Verified</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0" />
+                          <span>OEM Display Calibrated</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3 h-3 text-amber-500 shrink-0" />
+                          <span>60-Day Warranty Issued</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div>
-              <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">
-                45-Min Express Diagnostics
-              </h4>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Rapid screen, battery &amp; charging IC restoration.
-              </p>
+
+            {/* CENTER MAIN IPHONE (Elevated Showcase + Live Ticket Search + Hardware Tools, Rises on Scroll) */}
+            <div
+              style={{
+                transform: `translate3d(0, ${scrollProgress * -26}px, 0) scale(${1 + scrollProgress * 0.025})`,
+              }}
+              className="relative z-20 w-full max-w-[300px] sm:max-w-[325px] shrink-0 transition-transform duration-75 ease-out will-change-transform"
+            >
+              <div className="rounded-t-[42px] rounded-b-[28px] bg-slate-950 p-2.5 shadow-[0_30px_80px_-15px_rgba(15,23,42,0.32)] dark:shadow-[0_30px_85px_-15px_rgba(0,0,0,0.9)] ring-1 ring-slate-700/80">
+                <div className="rounded-t-[34px] rounded-b-[20px] bg-gradient-to-b from-amber-50/90 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col">
+                  {/* Status Bar + Dynamic Island */}
+                  <div className="px-5 pt-3 pb-2 flex items-center justify-between text-[10px] font-bold text-slate-800 dark:text-slate-200">
+                    <span>9:54</span>
+                    <div className="w-20 h-4 rounded-full bg-slate-950 flex items-center justify-end px-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80" />
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Wifi className="w-3 h-3" />
+                      <Battery className="w-3.5 h-3.5" />
+                    </div>
+                  </div>
+
+                  {/* Screen Welcome Headline (Matching Center Phone in Reference) */}
+                  <div className="px-4 pt-2 pb-3 text-center space-y-2.5">
+                    <div>
+                      <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        Ready to Track
+                      </div>
+                      <h2 className="text-lg sm:text-xl font-black text-slate-950 dark:text-white tracking-tight leading-tight">
+                        SmartFix Hub!
+                      </h2>
+                    </div>
+
+                    {/* Interactive Ticket Search Bar inside Phone Screen */}
+                    <form
+                      onSubmit={handleTrackSubmit}
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700/80 shadow-sm focus-within:border-amber-500 transition"
+                    >
+                      <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <input
+                        type="text"
+                        value={ticketQuery}
+                        onChange={(e) => setTicketQuery(e.target.value)}
+                        placeholder="Ticket ID: REP-7477..."
+                        aria-label="Track repair ticket ID"
+                        className="w-full bg-transparent border-0 text-[11px] font-mono uppercase text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none py-0.5"
+                      />
+                      <button
+                        type="submit"
+                        aria-label="Track ticket"
+                        className="w-6 h-6 rounded-full bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 flex items-center justify-center shrink-0 hover:opacity-90 transition"
+                      >
+                        <ArrowRight className="w-3 h-3" />
+                      </button>
+                    </form>
+                  </div>
+
+                  {/* Interactive Hardware Insights Today Stage */}
+                  <div className="px-3.5 pb-4 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-black text-slate-800 dark:text-slate-200">
+                        Lab Gear Today
+                      </span>
+                      <div className="flex items-center gap-1 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-full">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedCategory('tools');
+                            setActiveItemIndex(0);
+                          }}
+                          className={`px-2 py-0.5 rounded-full text-[9px] font-bold transition ${selectedCategory === 'tools'
+                            ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm'
+                            : 'text-slate-500'
+                            }`}
+                        >
+                          Tools
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedCategory('accessories');
+                            setActiveItemIndex(0);
+                          }}
+                          className={`px-2 py-0.5 rounded-full text-[9px] font-bold transition ${selectedCategory === 'accessories'
+                            ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm'
+                            : 'text-slate-500'
+                            }`}
+                        >
+                          Gear
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Featured Vector Graphic Card */}
+                    <div className="rounded-2xl bg-slate-50/90 dark:bg-slate-950/75 border border-slate-200/80 dark:border-slate-800 p-2.5 text-center space-y-1">
+                      <div className="w-24 h-24 mx-auto flex items-center justify-center transition-transform duration-300 hover:scale-105">
+                        {activeItem.renderGraphic()}
+                      </div>
+                      <div className="text-xs font-black text-slate-900 dark:text-white truncate">
+                        {activeItem.name}
+                      </div>
+                      <div className="text-[9px] text-slate-500 dark:text-slate-400 truncate">
+                        {activeItem.stats} &bull; {activeItem.warranty}
+                      </div>
+                    </div>
+
+                    {/* 4-Tile Quick Switcher Row */}
+                    <div className="grid grid-cols-4 gap-1.5">
+                      {filteredItems.map((item, idx) => {
+                        const isSelected = activeItem.id === item.id;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => setActiveItemIndex(idx)}
+                            className={`p-1.5 rounded-xl text-center transition flex flex-col items-center justify-center gap-0.5 ${isSelected
+                              ? 'bg-amber-500/15 border border-amber-500/40 text-amber-700 dark:text-amber-300 font-bold shadow-sm'
+                              : 'bg-white dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                              }`}
+                          >
+                            <div className="w-5 h-5 shrink-0">{item.renderGraphic()}</div>
+                            <span className="text-[8px] font-bold truncate max-w-full">
+                              {item.name.split(' ')[0]}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT IPHONE (Partner Network Preview, Parallax Fan Right on Scroll) */}
+            <div
+              style={{
+                transform: `translate3d(${scrollProgress * 26}px, ${scrollProgress * -16}px, 0) rotate(${4 + scrollProgress * 3}deg)`,
+              }}
+              className="hidden md:block w-[205px] lg:w-[245px] shrink-0 mb-4 transition-transform duration-75 ease-out will-change-transform origin-bottom-left"
+            >
+              <div className="rounded-t-[36px] rounded-b-[24px] bg-slate-900 p-2 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.25)] ring-1 ring-slate-700/70">
+                <div className="rounded-t-[28px] rounded-b-[18px] bg-gradient-to-b from-sky-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 border border-slate-200/70 dark:border-slate-800 overflow-hidden h-[310px] lg:h-[340px] flex flex-col">
+                  {/* Status Bar + Dynamic Island */}
+                  <div className="px-4 pt-2.5 pb-1.5 flex items-center justify-between text-[9px] font-bold text-slate-700 dark:text-slate-300">
+                    <span>9:54</span>
+                    <div className="w-16 h-3.5 rounded-full bg-slate-950" />
+                    <div className="flex items-center gap-1">
+                      <Wifi className="w-2.5 h-2.5" />
+                      <Battery className="w-3 h-3" />
+                    </div>
+                  </div>
+
+                  {/* Mini Search & Filter Chips */}
+                  <div className="px-3 pt-2 space-y-2">
+                    <div className="px-2.5 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 text-[9px] text-slate-400">
+                      <Search className="w-3 h-3" />
+                      <span className="truncate">Find repair labs...</span>
+                    </div>
+
+                    <div className="flex items-center gap-1 overflow-hidden">
+                      <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[8px] font-black shrink-0">
+                        Verified
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[8px] font-bold shrink-0">
+                        OEM Parts
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[8px] font-bold shrink-0">
+                        60D Plan
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Nearby Lab Preview Card */}
+                  <div className="p-3 flex-1 flex flex-col justify-between">
+                    <div className="rounded-2xl bg-gradient-to-br from-sky-100/90 via-indigo-50 to-amber-50 dark:from-slate-800 dark:via-slate-850 dark:to-slate-900 border border-sky-200/70 dark:border-slate-700 p-3 flex-1 flex flex-col justify-between">
+                      <div className="flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-950 text-[8px] font-bold text-slate-700 dark:text-slate-300 shadow-sm">
+                          <MapPin className="w-2.5 h-2.5 text-amber-500" />
+                          <span>0.8 km</span>
+                        </span>
+                        <span className="inline-flex items-center gap-0.5 text-[9px] font-black text-amber-600 dark:text-amber-400">
+                          <Star className="w-2.5 h-2.5 fill-current" />
+                          <span>5.0</span>
+                        </span>
+                      </div>
+
+                      <div className="space-y-1">
+                        <div className="text-[11px] font-black text-slate-900 dark:text-white">
+                          Apex Micro Lab
+                        </div>
+                        <div className="text-[9px] text-slate-600 dark:text-slate-400 leading-snug">
+                          OLED &amp; Board IC Specialists &bull; Direct WhatsApp Booking
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Benefit 2 */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-900
-            border border-slate-200/80 dark:border-slate-800
-            flex items-center gap-3.5 shadow-sm
-            group hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
-            <div className="w-10 h-10 rounded-xl
-              bg-emerald-500/10 border border-emerald-500/20
-              text-emerald-600 dark:text-emerald-400
-              flex items-center justify-center shrink-0
-              group-hover:scale-110 transition-transform duration-300">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">
-                60-Day Warranty Protection
-              </h4>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                100% Genuine OEM components verified by invoice.
-              </p>
-            </div>
-          </div>
-
-          {/* Benefit 3 */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-900
-            border border-slate-200/80 dark:border-slate-800
-            flex items-center gap-3.5 shadow-sm sm:col-span-2 md:col-span-1
-            group hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
-            <div className="w-10 h-10 rounded-xl
-              bg-blue-500/10 border border-blue-500/20
-              text-blue-600 dark:text-blue-400
-              flex items-center justify-center shrink-0
-              group-hover:scale-110 transition-transform duration-300">
-              <Wrench className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">
-                Direct Lab Connection
-              </h4>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Direct technician support with no middleman markup.
-              </p>
-            </div>
-          </div>
-
+          {/* Soft Bottom Atmospheric Vignette Fade (Blending Lower Phone Edges into Features) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-white via-white/85 to-transparent dark:from-[#06070b] dark:via-[#06070b]/85 dark:to-transparent z-30"
+          />
         </div>
-      </div>
 
+        {/* Bottom Bridge Label + Feature Trio leading into How SmartFix Works */}
+        <ScrollReveal delay={100}>
+          <div className="relative z-30 mt-20 sm:mt-28 lg:mt-32 text-center space-y-6 sm:space-y-8">
+            <p className="text-xs font-bold text-slate-500 dark:text-slate-400 tracking-wide">
+              Our Top Notch Features
+            </p>
+
+            <div className="rounded-3xl bg-slate-50/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 text-left shadow-sm">
+              <div className="p-4 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                  <Clock className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">
+                    45-Min Express Diagnostics
+                  </h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Rapid screen &amp; battery care.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">
+                    60-Day Warranty Protection
+                  </h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    100% Genuine OEM parts.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                  <Wrench className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">
+                    Direct Lab Connection
+                  </h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Zero middleman markup.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
     </section>
   );
 }

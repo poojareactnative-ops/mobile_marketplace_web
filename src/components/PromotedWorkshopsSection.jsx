@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { supabaseService } from '../services/supabaseService';
 import { formatWhatsAppPhone } from '../utils/productImages';
+import { ScrollReveal } from './ScrollReveal';
 
 const SHOWCASE_PARTNERS = [
   {
@@ -340,36 +341,38 @@ export default function PromotedWorkshopsSection() {
   return (
     <section
       id="featured-workshops"
-      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50/70 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-900 relative overflow-x-clip transition-colors duration-200"
+      className="scroll-mt-20 py-14 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-slate-50/70 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-900 relative overflow-x-clip transition-colors duration-200"
     >
       {/* Soft Studio Horizon Lighting */}
       <div className="absolute inset-0 bg-studio-grid opacity-30 pointer-events-none" />
       <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[640px] h-72 bg-amber-500/5 dark:bg-amber-500/10 rounded-full blur-[130px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto space-y-10 relative z-10">
+      <div className="max-w-7xl mx-auto space-y-8 sm:space-y-10 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-2.5 max-w-2xl">
-            <div className="inline-flex items-center space-x-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-1 rounded-full text-xs font-semibold text-amber-600 dark:text-amber-400 shadow-sm">
-              <Megaphone className="w-3.5 h-3.5" />
-              <span>Featured Repair Workshops</span>
+        <ScrollReveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="inline-flex items-center space-x-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-1 rounded-full text-xs font-semibold text-amber-600 dark:text-amber-400 shadow-sm">
+                <Megaphone className="w-3.5 h-3.5" />
+                <span>Featured Repair Workshops</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-950 dark:text-white tracking-tight">
+                Certified Partner Labs &amp; Specialists
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Verified partner technicians suspended on our certified bench roster. Click any pass to flip and inspect specialties, contact details, or message on WhatsApp.
+              </p>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-950 dark:text-white tracking-tight">
-              Certified Partner Labs &amp; Specialists
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Verified partner technicians suspended on our certified bench roster. Click any pass to flip and inspect specialties, contact details, or message on WhatsApp.
-            </p>
-          </div>
 
-          <Link
-            href="/register"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-xs shadow-sm transition self-start md:self-auto shrink-0"
-          >
-            <span>Promote Your Workshop</span>
-            <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
-          </Link>
-        </div>
+            <Link
+              href="/register"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-xs shadow-sm transition self-start md:self-auto shrink-0"
+            >
+              <span>Promote Your Workshop</span>
+              <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
+            </Link>
+          </div>
+        </ScrollReveal>
 
         {/* Loading Skeleton */}
         {loading ? (
@@ -448,8 +451,10 @@ export default function PromotedWorkshopsSection() {
                 ].filter((item) => Boolean(item.url));
 
                 return (
-                  <div
+                  <ScrollReveal
                     key={w.id}
+                    delay={idx * 90}
+                    direction="scale"
                     className={`flex flex-col items-center ${preset.offset}`}
                   >
                     {/* Lanyard Clip & Drop Cord */}
@@ -663,7 +668,7 @@ export default function PromotedWorkshopsSection() {
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </ScrollReveal>
                 );
               })}
             </div>
