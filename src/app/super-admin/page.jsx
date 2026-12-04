@@ -681,7 +681,7 @@ export default function SuperAdminPage() {
 
                 {loading ? (
                   <div className="p-16 text-center text-slate-500 dark:text-slate-400 text-xs flex flex-col items-center gap-3">
-                    <div className="w-8 h-8 border-3 border-purple-500 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-[3px] border-purple-500 border-t-transparent rounded-full animate-spin" />
                     <span>Loading audit ledger from Supabase...</span>
                   </div>
                 ) : filteredCommissions.length === 0 ? (
@@ -785,7 +785,7 @@ export default function SuperAdminPage() {
 
                 {loading ? (
                   <div className="p-16 text-center text-slate-500 dark:text-slate-400 text-xs flex flex-col items-center gap-3">
-                    <div className="w-8 h-8 border-3 border-purple-500 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-[3px] border-purple-500 border-t-transparent rounded-full animate-spin" />
                     <span>Loading registered admins...</span>
                   </div>
                 ) : filteredAdmins.length === 0 ? (
@@ -948,7 +948,7 @@ export default function SuperAdminPage() {
 
                 {loading ? (
                   <div className="p-16 text-center text-slate-500 dark:text-slate-400 text-xs flex flex-col items-center gap-3">
-                    <div className="w-8 h-8 border-3 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-[3px] border-blue-500 border-t-transparent rounded-full animate-spin" />
                     <span>Loading repair shops from Supabase...</span>
                   </div>
                 ) : filteredShops.length === 0 ? (
@@ -1020,7 +1020,7 @@ export default function SuperAdminPage() {
 
                 {loading ? (
                   <div className="p-16 text-center text-slate-500 dark:text-slate-400 text-xs flex flex-col items-center gap-3">
-                    <div className="w-8 h-8 border-3 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-[3px] border-emerald-500 border-t-transparent rounded-full animate-spin" />
                     <span>Loading sellers from Supabase...</span>
                   </div>
                 ) : filteredSellers.length === 0 ? (
@@ -1109,7 +1109,7 @@ export default function SuperAdminPage() {
 
                 {loading ? (
                   <div className="p-16 text-center text-slate-500 dark:text-slate-400 text-xs flex flex-col items-center gap-3">
-                    <div className="w-8 h-8 border-3 border-amber-500 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-[3px] border-amber-500 border-t-transparent rounded-full animate-spin" />
                     <span>Loading repair tickets from Supabase...</span>
                   </div>
                 ) : filteredJobs.length === 0 ? (

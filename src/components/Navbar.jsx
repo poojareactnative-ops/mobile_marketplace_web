@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import {
@@ -18,12 +18,23 @@ export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
   const { user, role, logout, isAuthenticated } = useAuth();
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme } = useTheme();
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Coming Soon & Remind Me Feature State
   const [comingSoonFeature, setComingSoonFeature] = useState(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setShowUserMenu(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const handleSignOut = () => {
     setShowUserMenu(false);
@@ -55,7 +66,7 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 text-slate-900 dark:text-white shadow-xs dark:shadow-2xl transition-colors duration-200">
+    <header className="sticky top-0 z-40 bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 text-slate-900 dark:text-white shadow-sm dark:shadow-2xl transition-colors duration-200">
 
       {/* Main Nav Header */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -118,7 +129,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setShowUserMenu(!showUserMenu)}
-                  className="bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 px-2 sm:px-3 py-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center space-x-2 transition shadow-xs text-slate-800 dark:text-white"
+                  className="bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 px-2 sm:px-3 py-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center space-x-2 transition shadow-sm text-slate-800 dark:text-white"
                 >
                   <div className="w-7 h-7 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-slate-950 text-xs font-black shadow-inner shrink-0">
                     {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
@@ -131,7 +142,12 @@ export default function Navbar() {
                 </button>
 
                 {showUserMenu && (
-                  <div className="absolute right-0 mt-2 w-60 bg-white dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700/80 rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 text-slate-800 dark:text-white">
+                  <>
+                    <div
+                      onClick={() => setShowUserMenu(false)}
+                      className="fixed inset-0 z-40"
+                    />
+                    <div className="absolute right-0 mt-2 w-60 bg-white dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700/80 rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 text-slate-800 dark:text-white">
                     <div className="px-3 py-2.5 border-b border-slate-100 dark:border-slate-800">
                       <div className="text-xs font-extrabold">{user.name}</div>
                       <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{user.email}</div>
@@ -219,6 +235,7 @@ export default function Navbar() {
 
                     <div className="pt-1 border-t border-slate-100 dark:border-slate-800">
                       <button
+                        type="button"
                         onClick={handleSignOut}
                         className="w-full text-left px-3 py-2 rounded-xl text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition flex items-center space-x-2 font-medium"
                       >
@@ -227,6 +244,7 @@ export default function Navbar() {
                       </button>
                     </div>
                   </div>
+                  </>
                 )}
               </div>
             ) : (
@@ -372,7 +390,7 @@ export default function Navbar() {
           <div className="pt-2 pb-1 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between px-1">
             <div>
               <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                {theme === 'dark' || (theme === 'system' && typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'Dark Mode' : 'Light Mode'}
+                {resolvedTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}
               </div>
               <div className="text-[10px] text-slate-500">
                 Toggle dark and light theme

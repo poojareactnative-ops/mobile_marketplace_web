@@ -125,7 +125,7 @@ export default function PromotedWorkshopsSection() {
               return (
                 <div
                   key={w.id}
-                  className="bento-card rounded-3xl p-6 border border-slate-200/90 dark:border-slate-800 hover:border-amber-500/40 shadow-xs dark:shadow-xl transition flex flex-col justify-between space-y-5 relative overflow-hidden"
+                  className="bento-card rounded-3xl p-6 border border-slate-200/90 dark:border-slate-800 hover:border-amber-500/40 shadow-sm dark:shadow-xl transition flex flex-col justify-between space-y-5 relative overflow-hidden"
                 >
                   <div className="absolute top-0 right-0 w-28 h-28 bg-amber-500/10 rounded-bl-full pointer-events-none" />
 

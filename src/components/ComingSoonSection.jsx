@@ -57,7 +57,7 @@ export default function ComingSoonSection() {
                     setActiveFeature(mod);
                   }
                 }}
-                className="cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-5 group"
+                className="cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-5 group"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-3">

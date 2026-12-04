@@ -145,7 +145,7 @@ export default function AboutMePage() {
                 <div className="pt-2">
                   <a
                     href="mailto:contact@smartfixhub.com"
-                    className="w-full py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-bold rounded-xl text-xs transition flex items-center justify-center space-x-2 shadow-xs"
+                    className="w-full py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white font-bold rounded-xl text-xs transition flex items-center justify-center space-x-2 shadow-sm"
                   >
                     <Mail className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
                     <span>Get in Touch Directly</span>
@@ -369,13 +369,13 @@ export default function AboutMePage() {
             </Link>
             <Link
               href="/track"
-              className="px-6 py-3.5 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-emerald-600 dark:text-emerald-400 font-bold rounded-xl text-xs transition shadow-xs transform hover:-translate-y-0.5"
+              className="px-6 py-3.5 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-emerald-600 dark:text-emerald-400 font-bold rounded-xl text-xs transition shadow-sm transform hover:-translate-y-0.5"
             >
               Track Repair Live
             </Link>
             <Link
               href="/login"
-              className="px-6 py-3.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-950 dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white font-bold rounded-xl text-xs transition shadow-xs transform hover:-translate-y-0.5"
+              className="px-6 py-3.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-950 dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white font-bold rounded-xl text-xs transition shadow-sm transform hover:-translate-y-0.5"
             >
               Staff &amp; Partner Portal
             </Link>

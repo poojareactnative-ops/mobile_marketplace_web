@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import InvoiceWarrantyModal from '../../components/InvoiceWarrantyModal';
 import ImageLightboxModal from '../../components/ImageLightboxModal';
+import AnimatedFooter from '../../components/AnimatedFooter';
 import { getWhatsAppRepairTrackingUrl, getRepairJobImages } from '../../utils/productImages';
 
 function TrackPageContent() {
@@ -242,7 +243,7 @@ function TrackPageContent() {
                       setLightboxImages(getRepairJobImages(job));
                       setLightboxTitle(`${job.ticket_id} • Intake Photo ${idx + 1}`);
                     }}
-                    className="relative group aspect-square rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:border-amber-400 bg-slate-100 dark:bg-slate-900 shadow-xs transition"
+                    className="relative group aspect-square rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:border-amber-400 bg-slate-100 dark:bg-slate-900 shadow-sm transition"
                   >
                     <img
                       src={photoUrl}
@@ -290,7 +291,7 @@ function TrackPageContent() {
 
           {/* Warranty & Guarantee Callout Banner */}
           {job.status === 'COMPLETED' && (
-            <div className="p-4 rounded-2xl bg-emerald-500/10 dark:bg-gradient-to-r dark:from-emerald-950/30 dark:to-purple-950/30 border border-emerald-500/30 flex items-center justify-between gap-3 text-xs">
+            <div className="p-4 rounded-2xl bg-emerald-500/10 dark:bg-gradient-to-r dark:from-emerald-950/30 dark:to-purple-950/30 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5" />
@@ -342,6 +343,7 @@ export default function TrackPage() {
       }>
         <TrackPageContent />
       </Suspense>
+      <AnimatedFooter />
     </div>
   );
 }

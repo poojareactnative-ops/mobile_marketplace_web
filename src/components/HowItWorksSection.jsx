@@ -43,7 +43,7 @@ export default function HowItWorksSection() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center space-x-2 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-1 rounded-full text-xs font-semibold text-amber-600 dark:text-amber-400 shadow-xs dark:shadow-md">
+          <div className="inline-flex items-center space-x-2 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-1 rounded-full text-xs font-semibold text-amber-600 dark:text-amber-400 shadow-sm dark:shadow-md">
             <span>✨ Seamless Customer Experience</span>
           </div>
 
@@ -93,25 +93,25 @@ export default function HowItWorksSection() {
         </div>
 
         {/* Feature Highlight Banner: Repair Job Tracker */}
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl text-white">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md dark:shadow-2xl text-slate-900 dark:text-white">
           <div className="space-y-2 text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 uppercase tracking-wider">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 uppercase tracking-wider">
                 Live Tracking
               </span>
-              <span className="text-xs text-slate-400">Already have a repair in progress?</span>
+              <span className="text-xs text-slate-600 dark:text-slate-400">Already have a repair in progress?</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-black text-white">
+            <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
               Track Your Smartphone Repair in Real-Time
             </h3>
-            <p className="text-xs text-slate-400 max-w-xl">
+            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-xl">
               Enter your job tracking code to inspect technician notes, diagnostic milestones, and warranty certificate status anytime.
             </p>
           </div>
 
           <Link
             href="/track"
-            className="w-full sm:w-auto justify-center px-6 py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-extrabold rounded-2xl text-xs transition flex items-center space-x-2 border border-slate-700 shadow-lg shrink-0 transform active:scale-95"
+            className="w-full sm:w-auto justify-center px-6 py-3.5 bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-extrabold rounded-2xl text-xs transition flex items-center space-x-2 border border-slate-900 dark:border-slate-700 shadow-lg shrink-0 transform active:scale-95"
           >
             <span>Open Job Tracker</span>
             <ArrowRight className="w-4 h-4 text-amber-400" />

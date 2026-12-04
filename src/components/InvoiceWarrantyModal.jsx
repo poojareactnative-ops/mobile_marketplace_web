@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { 
   X, Printer, ShieldCheck, CheckCircle2, QrCode, Smartphone, 
   Calendar, User, Store, Award, Download, Share2
@@ -8,6 +8,15 @@ import {
 
 export default function InvoiceWarrantyModal({ isOpen, onClose, job }) {
   const printRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen || !job) return null;
 
@@ -48,10 +57,16 @@ Track & Verify: ${window.location.origin}/track?ticket=${job.ticket_id}`;
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 dark:bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 dark:bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-150"
+    >
       
       {/* Modal Container */}
-      <div className="relative w-full max-w-2xl bg-white text-slate-900 rounded-3xl shadow-2xl overflow-hidden my-6 border border-slate-200">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-2xl bg-white text-slate-900 rounded-3xl shadow-2xl overflow-hidden my-6 border border-slate-200 animate-in zoom-in-95 duration-200"
+      >
         
         {/* Top Control Bar (Screen Only - Hidden in Print) */}
         <div className="print:hidden p-4 bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white flex items-center justify-between border-b border-slate-200 dark:border-slate-800">

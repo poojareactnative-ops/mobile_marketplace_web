@@ -205,7 +205,7 @@ export default function LoginPage() {
           {/* LEFT COLUMN: BRAND STORY & QUICK ACCESS */}
           <div className="lg:col-span-6 space-y-8 text-center lg:text-left">
 
-            <div className="inline-flex items-center space-x-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-xs dark:shadow-md">
+            <div className="inline-flex items-center space-x-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-sm dark:shadow-md">
               <Sparkles className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
               <span>SmartFix Hub Platform Access</span>
             </div>
@@ -224,7 +224,7 @@ export default function LoginPage() {
 
             {/* Quick Role Badges */}
             <div className="space-y-3 pt-2 text-left max-w-md mx-auto lg:mx-0">
-              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-xs">
+              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-sm">
                 <div className="w-8 h-8 rounded-xl bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                   <Wrench className="w-4 h-4" />
                 </div>
@@ -234,7 +234,7 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-xs">
+              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-sm">
                 <div className="w-8 h-8 rounded-xl bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                   <Store className="w-4 h-4" />
                 </div>
@@ -244,7 +244,7 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-xs">
+              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-sm">
                 <div className="w-8 h-8 rounded-xl bg-blue-500/15 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                   <UserCheck className="w-4 h-4" />
                 </div>

@@ -98,7 +98,7 @@ export default function CommissionCalculator({ initialAmount = 2500 }) {
                 <ShieldCheck className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                 <span>Super Admin (1%)</span>
               </div>
-              <span className="text-[10px] bg-purple-500/15 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 font-black px-1.5 py-0.2 rounded border border-purple-300 dark:border-purple-500/30">
+              <span className="text-[10px] bg-purple-500/15 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 font-black px-1.5 py-0.5 rounded border border-purple-300 dark:border-purple-500/30">
                 Platform Cut
               </span>
             </div>
@@ -118,7 +118,7 @@ export default function CommissionCalculator({ initialAmount = 2500 }) {
                 <Store className="w-3.5 h-3.5" />
                 <span>Seller Referral (2%)</span>
               </div>
-              <span className="text-[10px] bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-black px-1.5 py-0.2 rounded border border-emerald-300 dark:border-emerald-500/30">
+              <span className="text-[10px] bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-black px-1.5 py-0.5 rounded border border-emerald-300 dark:border-emerald-500/30">
                 Automatic
               </span>
             </div>
@@ -138,7 +138,7 @@ export default function CommissionCalculator({ initialAmount = 2500 }) {
                 <Wrench className="w-3.5 h-3.5" />
                 <span>Admin Workshop (97%)</span>
               </div>
-              <span className="text-[10px] bg-amber-500/15 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-black px-1.5 py-0.2 rounded border border-amber-300 dark:border-amber-500/30">
+              <span className="text-[10px] bg-amber-500/15 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-black px-1.5 py-0.5 rounded border border-amber-300 dark:border-amber-500/30">
                 Net Take-Home
               </span>
             </div>

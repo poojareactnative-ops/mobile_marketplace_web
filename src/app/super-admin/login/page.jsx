@@ -203,7 +203,7 @@ export default function SuperAdminLoginPage() {
 
           {/* LEFT COLUMN: SECURITY GOVERNANCE BRIEF */}
           <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-            <div className="inline-flex items-center space-x-2 bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-500/40 px-3.5 py-1.5 rounded-full text-xs font-semibold text-purple-700 dark:text-purple-300 shadow-xs dark:shadow-md">
+            <div className="inline-flex items-center space-x-2 bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-500/40 px-3.5 py-1.5 rounded-full text-xs font-semibold text-purple-700 dark:text-purple-300 shadow-sm dark:shadow-md">
               <ShieldCheck className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
               <span>Platform Governance Vault</span>
             </div>
@@ -222,15 +222,15 @@ export default function SuperAdminLoginPage() {
 
             {/* Security safeguards list */}
             <div className="space-y-2.5 pt-2 text-left max-w-md mx-auto lg:mx-0">
-              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3 rounded-2xl shadow-xs">
+              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3 rounded-2xl shadow-sm">
                 <CheckCircle2 className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" />
                 <span className="text-xs text-slate-700 dark:text-slate-300">Master Governance Authorization</span>
               </div>
-              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3 rounded-2xl shadow-xs">
+              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3 rounded-2xl shadow-sm">
                 <CheckCircle2 className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" />
                 <span className="text-xs text-slate-700 dark:text-slate-300">Isolated from Public User &amp; Seller Login</span>
               </div>
-              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3 rounded-2xl shadow-xs">
+              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3 rounded-2xl shadow-sm">
                 <CheckCircle2 className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" />
                 <span className="text-xs text-slate-700 dark:text-slate-300">Real-time Session Verification &amp; Role Guarding</span>
               </div>

@@ -431,7 +431,7 @@ export default function HeroSection() {
 
       {/* MAIN TITLE (Fluid responsive typography) */}
       <div className="text-center relative z-20 space-y-3 pt-1 sm:pt-4 max-w-4xl mx-auto">
-        <h1 className="text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-extrabold
+        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold
           text-slate-900 dark:text-white tracking-tight leading-[1.12]">
           Welcome To{' '}
           <span className="bg-gradient-to-r from-slate-950 via-amber-600 to-slate-950 dark:from-white dark:via-amber-400 dark:to-white bg-clip-text text-transparent animate-text-shimmer inline-block">
@@ -442,7 +442,7 @@ export default function HeroSection() {
         <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1.5
           rounded-full bg-slate-100 dark:bg-slate-800/90
           border border-slate-200 dark:border-slate-700
-          text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-xs max-w-full">
+          text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-sm max-w-full">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
           <span className="truncate">
             Hyperlocal Repair &amp; Verified Accessories Network
@@ -535,7 +535,7 @@ export default function HeroSection() {
         <div className="lg:col-span-6 flex flex-col items-center justify-center order-2 w-full max-w-lg mx-auto">
 
           {/* Interactive Graphic Showcase Card */}
-          <div className="">
+          <div className="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-xl overflow-hidden w-full">
             {/* Glowing Corner Accents */}
             <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-24 h-24 bg-indigo-500/10 rounded-full blur-xl pointer-events-none" />
@@ -544,9 +544,10 @@ export default function HeroSection() {
             <div className="flex items-center justify-between gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl mb-4 sm:mb-5">
 
               <button
+                type="button"
                 onClick={() => { setSelectedCategory('tools'); setActiveItemIndex(0); }}
                 className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 ${selectedCategory === 'tools'
-                  ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs'
+                  ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
               >
@@ -555,9 +556,10 @@ export default function HeroSection() {
               </button>
 
               <button
+                type="button"
                 onClick={() => { setSelectedCategory('accessories'); setActiveItemIndex(0); }}
                 className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 ${selectedCategory === 'accessories'
-                  ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-xs'
+                  ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
               >
@@ -609,9 +611,10 @@ export default function HeroSection() {
                 return (
                   <button
                     key={item.id}
+                    type="button"
                     onClick={() => setActiveItemIndex(idx)}
                     className={`p-1.5 sm:p-2 rounded-xl text-center transition-all duration-200 flex flex-col items-center justify-center gap-1 ${isSelected
-                      ? 'bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 font-bold scale-102 shadow-xs'
+                      ? 'bg-amber-500/15 border border-amber-500/40 text-amber-600 dark:text-amber-400 font-bold scale-[1.02] shadow-sm'
                       : 'bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                   >
@@ -717,7 +720,7 @@ export default function HeroSection() {
           {/* Benefit 1 */}
           <div className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-900
             border border-slate-200/80 dark:border-slate-800
-            flex items-center gap-3.5 shadow-xs
+            flex items-center gap-3.5 shadow-sm
             group hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
             <div className="w-10 h-10 rounded-xl
               bg-amber-500/10 border border-amber-500/20
@@ -739,7 +742,7 @@ export default function HeroSection() {
           {/* Benefit 2 */}
           <div className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-900
             border border-slate-200/80 dark:border-slate-800
-            flex items-center gap-3.5 shadow-xs
+            flex items-center gap-3.5 shadow-sm
             group hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
             <div className="w-10 h-10 rounded-xl
               bg-emerald-500/10 border border-emerald-500/20
@@ -761,7 +764,7 @@ export default function HeroSection() {
           {/* Benefit 3 */}
           <div className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-900
             border border-slate-200/80 dark:border-slate-800
-            flex items-center gap-3.5 shadow-xs sm:col-span-2 md:col-span-1
+            flex items-center gap-3.5 shadow-sm sm:col-span-2 md:col-span-1
             group hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
             <div className="w-10 h-10 rounded-xl
               bg-blue-500/10 border border-blue-500/20

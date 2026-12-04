@@ -381,7 +381,7 @@ function DashboardContent() {
 
           {/* Quick tab switcher for Seller */}
           {role === 'SELLER' && (
-            <div className="flex items-center space-x-1 bg-white dark:bg-slate-900 p-1 rounded-2xl border border-slate-200 dark:border-slate-800 self-start sm:self-auto text-xs shadow-sm">
+            <div className="flex flex-wrap items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-2xl border border-slate-200 dark:border-slate-800 self-start sm:self-auto text-xs shadow-sm max-w-full">
               <button
                 type="button"
                 onClick={() => setActiveTab('MAIN')}
@@ -391,7 +391,7 @@ function DashboardContent() {
                   }`}
               >
                 <span>Referral Queue</span>
-                <span className="px-1.5 py-0.2 bg-black/15 dark:bg-black/30 rounded-full text-[10px] font-black">{jobs.length}</span>
+                <span className="px-1.5 py-0.5 bg-black/15 dark:bg-black/30 rounded-full text-[10px] font-black">{jobs.length}</span>
               </button>
 
               <button
@@ -405,7 +405,7 @@ function DashboardContent() {
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Customer Queries</span>
                 {inquiries.filter(i => i.status === 'NEW').length > 0 && (
-                  <span className="px-1.5 py-0.2 bg-amber-400 text-slate-950 rounded-full text-[10px] font-black">
+                  <span className="px-1.5 py-0.5 bg-amber-400 text-slate-950 rounded-full text-[10px] font-black">
                     {inquiries.filter(i => i.status === 'NEW').length}
                   </span>
                 )}
@@ -427,7 +427,7 @@ function DashboardContent() {
 
           {/* Quick tab switcher for Admin */}
           {role === 'ADMIN' && (
-            <div className="flex items-center space-x-1 bg-white dark:bg-slate-900 p-1 rounded-2xl border border-slate-200 dark:border-slate-800 self-start sm:self-auto text-xs shadow-sm">
+            <div className="flex flex-wrap items-center gap-1 bg-white dark:bg-slate-900 p-1 rounded-2xl border border-slate-200 dark:border-slate-800 self-start sm:self-auto text-xs shadow-sm max-w-full">
               <button
                 type="button"
                 onClick={() => setActiveTab('MAIN')}
@@ -437,7 +437,7 @@ function DashboardContent() {
                   }`}
               >
                 <span>Repair Queue</span>
-                <span className="px-1.5 py-0.2 bg-black/15 dark:bg-black/30 rounded-full text-[10px] font-black">{jobs.length}</span>
+                <span className="px-1.5 py-0.5 bg-black/15 dark:bg-black/30 rounded-full text-[10px] font-black">{jobs.length}</span>
               </button>
 
               <button
@@ -451,7 +451,7 @@ function DashboardContent() {
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Customer Queries</span>
                 {inquiries.filter(i => i.status === 'NEW').length > 0 && (
-                  <span className="px-1.5 py-0.2 bg-rose-500 text-white rounded-full text-[10px] font-black">
+                  <span className="px-1.5 py-0.5 bg-rose-500 text-white rounded-full text-[10px] font-black">
                     {inquiries.filter(i => i.status === 'NEW').length}
                   </span>
                 )}
@@ -517,7 +517,7 @@ function DashboardContent() {
                         <div>
                           <div className="flex items-center gap-2">
                             <span className="font-extrabold text-slate-950 dark:text-white text-xs">{inq.customer_name}</span>
-                            <span className={`text-[10px] font-black uppercase px-2 py-0.2 rounded-full border ${inq.status === 'NEW' ? 'bg-amber-500/15 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-500/30' : 'bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+                            <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full border ${inq.status === 'NEW' ? 'bg-amber-500/15 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-500/30' : 'bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
                               }`}>
                               {inq.status}
                             </span>

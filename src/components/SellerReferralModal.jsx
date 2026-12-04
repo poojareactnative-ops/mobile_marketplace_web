@@ -206,7 +206,7 @@ export default function SellerReferralModal({
                 <h3 className="text-sm sm:text-base font-black text-slate-950 dark:text-white truncate">
                   {createdJob ? 'Repair Ticket Issued' : 'New Repair Referral Ticket'}
                 </h3>
-                <span className="hidden xs:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+                <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
                   <Sparkles className="w-2.5 h-2.5" />
                   <span>2% Commission</span>
                 </span>

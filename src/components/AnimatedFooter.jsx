@@ -1,191 +1,286 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
-  Link2, MessageCircle, Camera, ShoppingBag,
-  Smartphone, ShieldCheck, MapPin, Phone, Mail
+  Smartphone, ShieldCheck, MapPin, Phone, Mail,
+  ArrowRight, Search, MessageCircle, Globe, Camera,
+  Clock
 } from 'lucide-react';
 
 export default function AnimatedFooter() {
+  const router = useRouter();
+  const [ticketCode, setTicketCode] = useState('');
+
+  const handleQuickTrack = (e) => {
+    e.preventDefault();
+    const clean = ticketCode.trim().toUpperCase();
+    if (!clean) {
+      router.push('/track');
+      return;
+    }
+    router.push(`/track?ticket=${encodeURIComponent(clean)}`);
+  };
+
   return (
-    <footer className="w-full relative bg-slate-950 dark:bg-black text-slate-300 dark:text-slate-200 overflow-hidden pt-16 pb-10 border-t border-slate-800 dark:border-slate-900">
+    <footer className="w-full relative bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-t border-slate-200/90 dark:border-slate-800/80 overflow-hidden transition-colors duration-200">
+      {/* Full-width animated gradient horizon */}
+      <div className="absolute top-0 inset-x-0 h-[2px] w-full bg-gradient-to-r from-amber-500/0 via-amber-500/75 to-indigo-500/0 animate-gradient-x pointer-events-none z-20" />
 
-      {/* 1. LAYERED ANIMATED DARK WAVES (Matching Reference Design) */}
-      <div className="absolute top-0 left-0 right-0 h-44 pointer-events-none overflow-hidden z-0">
-
-        {/* Wave Layer 1 (Slow Background Undulation) */}
-        <div className="absolute -top-12 left-0 w-[200%] h-full opacity-40 animate-wave-slow">
-          <svg
-            className="w-full h-full text-slate-800/60 fill-current"
-            viewBox="0 0 1440 220"
-            preserveAspectRatio="none"
-          >
-            <path d="M0,96L48,112C96,128,192,160,288,165.3C384,171,480,149,576,128C672,107,768,85,864,96C960,107,1056,149,1152,160C1248,171,1344,149,1392,138.7L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z" />
-          </svg>
+      {/* Full-width seamless layered wave animation (Light & Dark adaptive) */}
+      <div className="absolute top-0 inset-x-0 w-full h-36 sm:h-44 pointer-events-none overflow-hidden z-0">
+        {/* Layer 1: Slow ambient wave */}
+        <div className="flex w-[200%] h-full animate-wave-slow opacity-70 dark:opacity-50">
+          {[0, 1].map((tile) => (
+            <svg
+              key={`wave-slow-${tile}`}
+              className="w-1/2 h-full shrink-0 text-slate-100 dark:text-slate-900/90 fill-current"
+              viewBox="0 0 1440 220"
+              preserveAspectRatio="none"
+            >
+              <path d="M0,96C180,144,360,176,540,154.7C720,133,900,64,1080,69.3C1260,75,1350,120,1440,96L1440,0L0,0Z" />
+            </svg>
+          ))}
         </div>
 
-        {/* Wave Layer 2 (Medium Foreground Flow with Soft Ambient Glow) */}
-        <div className="absolute -top-8 left-0 w-[200%] h-full opacity-60 animate-wave-medium">
-          <svg
-            className="w-full h-full text-zinc-900/90 fill-current"
-            viewBox="0 0 1440 240"
-            preserveAspectRatio="none"
-          >
-            <path d="M0,64L60,85.3C120,107,240,149,360,149.3C480,149,600,107,720,101.3C840,96,960,128,1080,138.7C1200,149,1320,139,1380,133.3L1440,128L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z" />
-          </svg>
+        {/* Layer 2: Medium subtle amber tint wave */}
+        <div className="absolute top-0 left-0 flex w-[200%] h-full animate-wave-medium opacity-75 dark:opacity-60">
+          {[0, 1].map((tile) => (
+            <svg
+              key={`wave-med-${tile}`}
+              className="w-1/2 h-full shrink-0 text-amber-500/[0.06] dark:text-amber-400/[0.06] fill-current"
+              viewBox="0 0 1440 220"
+              preserveAspectRatio="none"
+            >
+              <path d="M0,72C160,118,320,148,480,128C640,108,800,52,960,64C1120,76,1280,124,1440,72L1440,0L0,0Z" />
+            </svg>
+          ))}
         </div>
-
-        {/* Subtle Horizontal Gradient Horizon Light */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-slate-700/30 to-transparent" />
       </div>
 
-      {/* 2. FOOTER CONTENT CONTAINER */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      {/* Subtle studio dot grid & bottom ambient glow */}
+      <div className="absolute inset-0 bg-studio-grid opacity-30 pointer-events-none" />
+      <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[520px] h-48 bg-amber-500/5 dark:bg-amber-500/10 blur-[100px] rounded-full pointer-events-none" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pt-4 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-12 sm:pt-14 pb-8 space-y-10">
+        {/* Smart Quick-Track Strip */}
+        <div className="rounded-2xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Instant Ticket Lookup</span>
+            </div>
+            <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white tracking-tight">
+              Check your device repair status or warranty certificate anytime
+            </h3>
+          </div>
 
-          {/* Column 1: Brand Info & Mission - 4 cols */}
-          <div className="lg:col-span-4 space-y-4">
+          <form onSubmit={handleQuickTrack} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
+            <div className="relative flex-1 sm:w-56">
+              <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={ticketCode}
+                onChange={(e) => setTicketCode(e.target.value)}
+                placeholder="Ticket ID (e.g. REP-1385)"
+                aria-label="Repair ticket ID"
+                className="w-full pl-8 pr-3 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700/80 rounded-xl text-xs font-mono font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 uppercase transition"
+              />
+            </div>
+            <button
+              type="submit"
+              className="px-4 py-2 bg-slate-900 hover:bg-slate-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-black rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm transition shrink-0 active:scale-95"
+            >
+              <span>Track Live</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </form>
+        </div>
+
+        {/* Main 12-Column Footer Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+          {/* Brand & Trust (4 cols) */}
+          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-slate-950 flex items-center justify-center font-black shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
-                <Smartphone className="w-5 h-5 font-bold" />
+              <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-slate-950 flex items-center justify-center font-black shadow-md shadow-amber-500/20 group-hover:scale-105 transition">
+                <Smartphone className="w-5 h-5" />
               </div>
-              <span className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                SmartFix<span className="text-amber-400">Hub</span>
-              </span>
+              <div className="leading-none">
+                <span className="text-lg sm:text-xl font-black text-slate-950 dark:text-white tracking-tight">
+                  SmartFix<span className="text-amber-500">Hub</span>
+                </span>
+                <span className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 tracking-wide mt-0.5">
+                  Hyperlocal Mobile Care Network
+                </span>
+              </div>
             </Link>
 
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Hyperlocal certified smartphone repair network &amp; verified partner accessories marketplace. Transparent diagnostic stages, genuine replacement parts, and verified warranty certificates.
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
+              Connecting customers, certified local mobile workshops, and accessory retail partners with live diagnostic tracking, 60-day warranty certificates, and automated 2% referral settlements.
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-semibold text-emerald-400">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Certified Workshop Network &bull; 60D Warranty</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+              <ShieldCheck className="w-4 h-4 shrink-0" />
+              <span>Verified Workshops &bull; 60D Warranty</span>
             </div>
           </div>
 
-          {/* Column 2: Quick Links - 3 cols */}
-          <div className="lg:col-span-3 space-y-3.5">
-            <h4 className="text-base font-extrabold text-white">
-              Quick Links
+          {/* Explore Links (2 cols) */}
+          <div className="lg:col-span-2 space-y-3">
+            <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">
+              Explore
             </h4>
-            <ul className="space-y-2.5 text-xs text-slate-400">
+            <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
               <li>
-                <Link href="/" className="hover:text-white transition duration-150 inline-block">
-                  Home
+                <Link href="/" className="hover:text-amber-600 dark:hover:text-amber-400 transition inline-flex items-center gap-1.5">
+                  <span>Home</span>
                 </Link>
               </li>
               <li>
-                <Link href="/aboutme" className="hover:text-white transition duration-150 inline-block">
-                  About Us
+                <Link href="/track" className="hover:text-amber-600 dark:hover:text-amber-400 transition inline-flex items-center gap-1.5">
+                  <span>Track Repair</span>
                 </Link>
               </li>
               <li>
-                <Link href="/register" className="hover:text-white transition duration-150 inline-block">
-                  Register Workshop
+                <Link href="/aboutme" className="hover:text-amber-600 dark:hover:text-amber-400 transition inline-flex items-center gap-1.5">
+                  <span>About Platform</span>
                 </Link>
               </li>
               <li>
-                <Link href="/track" className="hover:text-white transition duration-150 inline-block">
-                  Track Repair Ticket
+                <Link href="/common-faults" className="hover:text-amber-600 dark:hover:text-amber-400 transition inline-flex items-center gap-1.5">
+                  <span>Common Faults</span>
                 </Link>
               </li>
               <li>
-                <Link href="/aboutme" className="hover:text-white transition duration-150 inline-block">
-                  Contact Us
+                <Link href="/experience-share" className="hover:text-amber-600 dark:hover:text-amber-400 transition inline-flex items-center gap-1.5">
+                  <span>Experience Share</span>
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Contact Us - 3 cols */}
-          <div className="lg:col-span-3 space-y-3.5">
-            <h4 className="text-base font-extrabold text-white">
-              Contact Us
+          {/* Partner Portals (3 cols) */}
+          <div className="lg:col-span-3 space-y-3">
+            <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">
+              Partner Portals
             </h4>
-            <div className="space-y-2.5 text-xs text-slate-400 leading-relaxed">
-              <p className="text-slate-300 flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span>123 Innovation Street, Tech City, TC 12345</span>
-              </p>
-              <p className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                <a href="tel:+917224009337" className="hover:text-amber-400 transition text-slate-300 font-medium">
-                  +91 7224009337
-                </a>
-              </p>
-              <p className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-blue-400 shrink-0" />
-                <a href="mailto:support@smartfixhub.com" className="hover:text-amber-400 transition text-slate-300 font-medium">
-                  support@smartfixhub.com
-                </a>
-              </p>
-              <p className="text-[11px] text-slate-500 pt-1">
-                Mon - Sat: 9:30 AM &ndash; 8:30 PM IST
-              </p>
-            </div>
+            <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <li>
+                <Link href="/login" className="hover:text-amber-600 dark:hover:text-amber-400 transition inline-flex items-center gap-1.5">
+                  <span>Staff &amp; Partner Sign In</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/register" className="hover:text-amber-600 dark:hover:text-amber-400 transition inline-flex items-center gap-1.5">
+                  <span>Register Repair Workshop</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin" className="hover:text-amber-600 dark:hover:text-amber-400 transition inline-flex items-center gap-1.5">
+                  <span>Repair Admin Workbench</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/seller" className="hover:text-amber-600 dark:hover:text-amber-400 transition inline-flex items-center gap-1.5">
+                  <span>Accessory Seller Hub</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/super-admin/login" className="hover:text-purple-600 dark:hover:text-purple-400 transition inline-flex items-center gap-1.5">
+                  <span>Governance Vault</span>
+                </Link>
+              </li>
+            </ul>
           </div>
 
-          {/* Column 4: Follow Us - 2 cols */}
-          <div className="lg:col-span-2 space-y-3.5">
-            <h4 className="text-base font-extrabold text-white">
-              Follow Us
+          {/* Support & Connect (3 cols) */}
+          <div className="sm:col-span-2 lg:col-span-3 space-y-3.5">
+            <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">
+              Support &amp; Connect
             </h4>
 
-            {/* Outline Circular Social Icons */}
-            <div className="flex items-center space-x-3 pt-1">
-              {/* Link Icon */}
+            <div className="space-y-2.5 text-xs text-slate-600 dark:text-slate-400">
+              <div className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                <span>Bengaluru Hub &bull; Pan-India Partner Network</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-emerald-500 shrink-0" />
+                <a href="tel:+917224009337" className="hover:text-slate-950 dark:hover:text-white font-semibold transition">
+                  +91 7224009337
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-blue-500 shrink-0" />
+                <a href="mailto:support@smartfixhub.com" className="hover:text-slate-950 dark:hover:text-white font-semibold transition truncate">
+                  support@smartfixhub.com
+                </a>
+              </div>
+              <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-500">
+                <Clock className="w-3.5 h-3.5 shrink-0" />
+                <span>Mon &ndash; Sat: 9:30 AM &ndash; 8:30 PM IST</span>
+              </div>
+            </div>
+
+            {/* Social Action Pills */}
+            <div className="flex items-center gap-2 pt-1">
               <a
                 href="https://smartfixhub.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Website"
-                className="w-9 h-9 rounded-full border border-zinc-800 hover:border-zinc-600 bg-zinc-950/60 hover:bg-zinc-900 text-slate-400 hover:text-white flex items-center justify-center transition hover:scale-105"
+                title="Visit Website"
+                className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white flex items-center justify-center transition hover:-translate-y-0.5"
               >
-                <Link2 className="w-4 h-4" />
+                <Globe className="w-4 h-4" />
               </a>
-
-              {/* WhatsApp Community Icon */}
               <a
                 href="https://wa.me/917224009337"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp Community"
-                className="w-9 h-9 rounded-full border border-zinc-800 hover:border-[#25D366]/40 bg-zinc-950/60 hover:bg-[#25D366]/10 text-slate-400 hover:text-[#25D366] flex items-center justify-center transition hover:scale-105"
+                aria-label="WhatsApp Support"
+                title="WhatsApp Support"
+                className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-[#25D366]/50 hover:bg-[#25D366]/10 text-slate-600 dark:text-slate-400 hover:text-[#1da851] dark:hover:text-[#25D366] flex items-center justify-center transition hover:-translate-y-0.5"
               >
                 <MessageCircle className="w-4 h-4" />
               </a>
-
-              {/* Instagram Icon */}
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-9 h-9 rounded-full border border-zinc-800 hover:border-pink-500/40 bg-zinc-950/60 hover:bg-pink-500/10 text-slate-400 hover:text-pink-400 flex items-center justify-center transition hover:scale-105"
+                title="Instagram"
+                className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-pink-500/40 hover:bg-pink-500/10 text-slate-600 dark:text-slate-400 hover:text-pink-600 dark:hover:text-pink-400 flex items-center justify-center transition hover:-translate-y-0.5"
               >
                 <Camera className="w-4 h-4" />
               </a>
             </div>
-
-            <div className="pt-2 text-[11px] text-zinc-500">
-              Hyperlocal Mobile Hub &amp; Retail Network
-            </div>
           </div>
-
         </div>
 
-        {/* 3. BOTTOM COPYRIGHT STRIP */}
-        <div className="pt-8 border-t border-zinc-900/80 text-center">
-          <p className="text-xs text-zinc-500 tracking-wide">
-            &copy; {new Date().getFullYear()} SmartFix Hub. All rights reserved.
+        {/* Bottom Legal & Status Strip */}
+        <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 dark:text-slate-500">
+          <p>
+            &copy; {new Date().getFullYear()} <strong className="text-slate-700 dark:text-slate-300 font-semibold">SmartFix Hub</strong>. All rights reserved.
           </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              Live 2% Commission Ledger
+            </span>
+            <span className="text-slate-300 dark:text-slate-700">&bull;</span>
+            <Link href="/track" className="hover:text-slate-900 dark:hover:text-slate-300 transition">
+              Warranty Verification
+            </Link>
+            <span className="text-slate-300 dark:text-slate-700">&bull;</span>
+            <Link href="/register" className="hover:text-slate-900 dark:hover:text-slate-300 transition">
+              Become a Partner
+            </Link>
+          </div>
         </div>
-
       </div>
-
     </footer>
   );
 }
