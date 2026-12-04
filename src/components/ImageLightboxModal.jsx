@@ -1,85 +1,264 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { X, ChevronLeft, ChevronRight, ZoomIn, Image as ImageIcon } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import {
+  X,
+  ChevronLeft,
+  ChevronRight,
+  ZoomIn,
+  ZoomOut,
+  RotateCw,
+  Download,
+  Maximize2,
+  Image as ImageIcon,
+} from 'lucide-react';
 
-export default function ImageLightboxModal({ isOpen, onClose, images = [], title = 'Device Photos' }) {
+export default function ImageLightboxModal({
+  isOpen,
+  onClose,
+  images = [],
+  title = 'Device Photos',
+}) {
+  const validImages = Array.isArray(images) ? images.filter(Boolean) : [images].filter(Boolean);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [zoom, setZoom] = useState(1);
+  const [rotation, setRotation] = useState(0);
 
+  // Reset viewer state whenever opened or image list changes
   useEffect(() => {
     setCurrentIndex(0);
+    setZoom(1);
+    setRotation(0);
   }, [isOpen, images]);
 
-  if (!isOpen || !images || images.length === 0) return null;
+  // Reset zoom/rotation when switching slides
+  const resetTransform = useCallback(() => {
+    setZoom(1);
+    setRotation(0);
+  }, []);
 
-  const validImages = Array.isArray(images) ? images.filter(Boolean) : [images];
-  if (validImages.length === 0) return null;
-
-  const handlePrev = (e) => {
-    e.stopPropagation();
+  const handlePrev = useCallback(() => {
+    if (validImages.length <= 1) return;
+    resetTransform();
     setCurrentIndex((prev) => (prev === 0 ? validImages.length - 1 : prev - 1));
-  };
+  }, [validImages.length, resetTransform]);
 
-  const handleNext = (e) => {
-    e.stopPropagation();
+  const handleNext = useCallback(() => {
+    if (validImages.length <= 1) return;
+    resetTransform();
     setCurrentIndex((prev) => (prev === validImages.length - 1 ? 0 : prev + 1));
-  };
+  }, [validImages.length, resetTransform]);
+
+  const handleZoomIn = useCallback(() => {
+    setZoom((prev) => Math.min(3, Number((prev + 0.5).toFixed(2))));
+  }, []);
+
+  const handleZoomOut = useCallback(() => {
+    setZoom((prev) => Math.max(1, Number((prev - 0.5).toFixed(2))));
+  }, []);
+
+  const handleRotate = useCallback(() => {
+    setRotation((prev) => (prev + 90) % 360);
+  }, []);
+
+  const handleToggleDoubleZoom = useCallback(() => {
+    setZoom((prev) => (prev > 1 ? 1 : 2));
+  }, []);
+
+  // Full keyboard navigation (Esc, Arrows, +/-)
+  useEffect(() => {
+    if (!isOpen || validImages.length === 0) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (e.key === 'ArrowLeft') {
+        handlePrev();
+      } else if (e.key === 'ArrowRight') {
+        handleNext();
+      } else if (e.key === '+' || e.key === '=') {
+        handleZoomIn();
+      } else if (e.key === '-') {
+        handleZoomOut();
+      } else if (e.key === '0') {
+        resetTransform();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, validImages.length, onClose, handlePrev, handleNext, handleZoomIn, handleZoomOut, resetTransform]);
+
+  // Lock page scroll while fullscreen viewer is open
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
+
+  if (!isOpen || validImages.length === 0) return null;
 
   const currentImage = validImages[currentIndex] || validImages[0];
+  const hasMultiple = validImages.length > 1;
 
   return (
-    <div 
-      className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6 animate-in fade-in"
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-2xl flex flex-col justify-between overflow-hidden select-none animate-in fade-in duration-150"
       onClick={onClose}
     >
-      {/* Top Header */}
-      <div 
-        className="w-full max-w-4xl flex items-center justify-between pb-3 px-2 border-b border-white/10 text-white"
+      {/* Subtle Studio Spotlight Glow */}
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06)_0%,transparent_65%)]" />
+
+      {/* Top Floating Glass HUD Bar */}
+      <header
         onClick={(e) => e.stopPropagation()}
+        className="relative z-20 w-full px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3 bg-gradient-to-b from-black/75 via-black/40 to-transparent"
       >
-        <div className="flex items-center gap-2">
-          <ImageIcon className="w-4 h-4 text-emerald-400" />
-          <span className="text-xs sm:text-sm font-black">{title}</span>
-          <span className="text-xs text-slate-400 ml-2 font-mono">
-            ({currentIndex + 1} of {validImages.length})
-          </span>
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+            <ImageIcon className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <h3 className="text-xs sm:text-sm font-black text-white truncate">
+                {title}
+              </h3>
+              <span className="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono font-bold text-slate-200 shrink-0">
+                {currentIndex + 1} / {validImages.length}
+              </span>
+            </div>
+            <p className="hidden sm:block text-[10px] text-slate-400">
+              Double-click photo to zoom &bull; Use arrows to switch &bull; Press Esc to close
+            </p>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="p-1.5 rounded-full hover:bg-white/10 text-slate-300 hover:text-white transition"
+
+        {/* Studio Inspection Controls */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-0.5 p-1 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md">
+            <button
+              type="button"
+              onClick={handleZoomOut}
+              disabled={zoom <= 1}
+              title="Zoom Out (-)"
+              aria-label="Zoom out"
+              className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 disabled:opacity-35 disabled:pointer-events-none transition"
+            >
+              <ZoomOut className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={resetTransform}
+              title="Reset Zoom & Rotation (0)"
+              className="hidden sm:block px-2 py-1 rounded-lg text-[11px] font-mono font-bold text-slate-200 hover:text-white hover:bg-white/10 transition min-w-[3.25rem] text-center"
+            >
+              {Math.round(zoom * 100)}%
+            </button>
+
+            <button
+              type="button"
+              onClick={handleZoomIn}
+              disabled={zoom >= 3}
+              title="Zoom In (+)"
+              aria-label="Zoom in"
+              className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 disabled:opacity-35 disabled:pointer-events-none transition"
+            >
+              <ZoomIn className="w-4 h-4" />
+            </button>
+
+            <div className="w-px h-4 bg-white/10 mx-0.5" />
+
+            <button
+              type="button"
+              onClick={handleRotate}
+              title="Rotate 90°"
+              aria-label="Rotate 90 degrees"
+              className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition"
+            >
+              <RotateCw className="w-4 h-4" />
+            </button>
+          </div>
+
+          <a
+            href={currentImage}
+            download
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            title="Open or Download Full Resolution"
+            aria-label="Open full resolution image"
+            className="p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white transition"
+          >
+            <Download className="w-4 h-4" />
+          </a>
+
+          <button
+            type="button"
+            onClick={onClose}
+            title="Close Viewer (Esc)"
+            aria-label="Close fullscreen viewer"
+            className="p-2 rounded-xl bg-white/10 hover:bg-rose-500/20 border border-white/15 hover:border-rose-500/40 text-white hover:text-rose-200 transition"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      </header>
+
+      {/* Main Full-Screen Image Stage */}
+      <div className="relative z-10 flex-1 w-full flex items-center justify-center px-3 sm:px-14 py-2 overflow-hidden">
+        <div
+          onClick={(e) => e.stopPropagation()}
+          onDoubleClick={handleToggleDoubleZoom}
+          className={`relative flex items-center justify-center max-w-full max-h-full transition-transform duration-300 ease-out ${
+            zoom > 1 ? 'cursor-zoom-out' : 'cursor-zoom-in'
+          }`}
         >
-          <X className="w-5 h-5" />
-        </button>
-      </div>
+          <img
+            src={currentImage}
+            alt={`Device condition inspection ${currentIndex + 1}`}
+            style={{
+              transform: `scale(${zoom}) rotate(${rotation}deg)`,
+            }}
+            className={`w-auto object-contain rounded-2xl shadow-[0_25px_70px_-15px_rgba(0,0,0,0.9)] ring-1 ring-white/15 transition-transform duration-200 ease-out animate-in zoom-in-95 ${
+              hasMultiple
+                ? 'max-h-[calc(100vh-11.5rem)] max-w-[calc(100vw-2rem)] sm:max-w-[calc(100vw-8rem)]'
+                : 'max-h-[calc(100vh-7rem)] max-w-[calc(100vw-2rem)] sm:max-w-[calc(100vw-6rem)]'
+            }`}
+          />
+        </div>
 
-      {/* Main Image Stage */}
-      <div 
-        className="relative w-full max-w-4xl flex-1 flex items-center justify-center p-2 sm:p-4 my-2"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <img
-          src={currentImage}
-          alt={`Device condition inspection ${currentIndex + 1}`}
-          className="max-h-[75vh] max-w-full object-contain rounded-2xl shadow-2xl border border-white/10 select-none animate-in zoom-in-95 duration-200"
-        />
-
-        {/* Prev / Next controls */}
-        {validImages.length > 1 && (
+        {/* Floating Prev / Next Carousel Buttons */}
+        {hasMultiple && (
           <>
             <button
               type="button"
-              onClick={handlePrev}
-              className="absolute left-2 sm:left-4 p-2.5 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white border border-white/20 backdrop-blur shadow-xl transition transform hover:scale-110"
-              title="Previous Photo"
+              onClick={(e) => {
+                e.stopPropagation();
+                handlePrev();
+              }}
+              aria-label="Previous photo"
+              title="Previous Photo (Left Arrow)"
+              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-2xl bg-slate-900/75 hover:bg-slate-800/95 text-white border border-white/15 hover:border-white/30 backdrop-blur-xl shadow-2xl transition transform hover:scale-105 active:scale-95"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
+
             <button
               type="button"
-              onClick={handleNext}
-              className="absolute right-2 sm:right-4 p-2.5 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white border border-white/20 backdrop-blur shadow-xl transition transform hover:scale-110"
-              title="Next Photo"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleNext();
+              }}
+              aria-label="Next photo"
+              title="Next Photo (Right Arrow)"
+              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-2xl bg-slate-900/75 hover:bg-slate-800/95 text-white border border-white/15 hover:border-white/30 backdrop-blur-xl shadow-2xl transition transform hover:scale-105 active:scale-95"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -87,26 +266,53 @@ export default function ImageLightboxModal({ isOpen, onClose, images = [], title
         )}
       </div>
 
-      {/* Thumbnails strip */}
-      {validImages.length > 1 && (
-        <div 
-          className="flex items-center gap-2 max-w-full overflow-x-auto p-2 rounded-2xl bg-slate-900/80 border border-white/10"
+      {/* Bottom Floating Glass Thumbnail Dock */}
+      {hasMultiple ? (
+        <footer
           onClick={(e) => e.stopPropagation()}
+          className="relative z-20 w-full px-4 pb-4 pt-2 flex justify-center bg-gradient-to-t from-black/75 via-black/35 to-transparent"
         >
-          {validImages.map((img, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setCurrentIndex(idx)}
-              className={`w-14 h-14 rounded-xl overflow-hidden border-2 transition shrink-0 ${
-                currentIndex === idx
-                  ? 'border-emerald-400 ring-2 ring-emerald-500/30 scale-105'
-                  : 'border-transparent opacity-60 hover:opacity-100'
-              }`}
-            >
-              <img src={img} alt="thumb" className="w-full h-full object-cover" />
-            </button>
-          ))}
+          <div className="flex items-center gap-2 max-w-full overflow-x-auto p-1.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl shadow-2xl">
+            {validImages.map((img, idx) => {
+              const active = currentIndex === idx;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => {
+                    resetTransform();
+                    setCurrentIndex(idx);
+                  }}
+                  aria-label={`View photo ${idx + 1}`}
+                  className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden transition-all duration-200 shrink-0 ${
+                    active
+                      ? 'ring-2 ring-emerald-400 scale-105 opacity-100 shadow-lg shadow-emerald-500/20'
+                      : 'opacity-50 hover:opacity-90 border border-white/10'
+                  }`}
+                >
+                  <img
+                    src={img}
+                    alt={`Thumbnail ${idx + 1}`}
+                    className="w-full h-full object-cover"
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </footer>
+      ) : (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="relative z-20 pb-3 flex justify-center sm:hidden"
+        >
+          <button
+            type="button"
+            onClick={handleToggleDoubleZoom}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-slate-200 backdrop-blur-md"
+          >
+            <Maximize2 className="w-3 h-3 text-emerald-400" />
+            <span>{zoom > 1 ? 'Reset Zoom' : 'Tap to Zoom'}</span>
+          </button>
         </div>
       )}
     </div>

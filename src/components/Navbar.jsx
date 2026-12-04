@@ -7,7 +7,8 @@ import {
   Wrench, ShieldCheck, Store, User, Database, LogOut,
   LogIn, UserPlus, ChevronDown, ShoppingBag, LayoutDashboard,
   Search, Sparkles, MapPin, Compass, KeyRound, Menu, X,
-  Sun, Moon, Monitor, MessageSquareQuote, AlertTriangle, Megaphone
+  Sun, Moon, Monitor, MessageSquareQuote, AlertTriangle, Megaphone,
+  Clock, ArrowRight, Bell
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -20,6 +21,7 @@ export default function Navbar() {
   const { user, role, logout, isAuthenticated } = useAuth();
   const { resolvedTheme } = useTheme();
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [showComingSoonMenu, setShowComingSoonMenu] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Coming Soon & Remind Me Feature State
@@ -29,6 +31,7 @@ export default function Navbar() {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setShowUserMenu(false);
+        setShowComingSoonMenu(false);
         setMobileMenuOpen(false);
       }
     };
@@ -58,6 +61,8 @@ export default function Navbar() {
   const roleInfo = getRoleBadge(role);
   const dashboardUrl = role === 'ADMIN' ? '/admin' : (role === 'SELLER' ? '/seller' : (role === 'SUPER_ADMIN' ? '/super-admin' : '/dashboard'));
   const dashboardLabel = role === 'ADMIN' ? 'Admin Hub' : (role === 'SELLER' ? 'Seller Workbench' : (role === 'SUPER_ADMIN' ? 'Super Admin Audit' : 'My Workbench'));
+
+  const isComingSoonActive = pathname === '/common-faults' || pathname === '/experience-share';
 
   const navLinks = [
     { href: '/', label: 'Home', icon: null },
@@ -104,6 +109,115 @@ export default function Navbar() {
               );
             })}
 
+            {/* Coming Soon Tab with Quick Module Dropdown */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowUserMenu(false);
+                  setShowComingSoonMenu((prev) => !prev);
+                }}
+                aria-expanded={showComingSoonMenu}
+                className={`px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${
+                  isComingSoonActive || showComingSoonMenu
+                    ? 'bg-slate-100 dark:bg-slate-900 text-amber-600 dark:text-amber-400 font-bold border border-slate-200 dark:border-slate-800'
+                    : 'hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900/60'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                <span>Coming Soon</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-150 ${
+                    showComingSoonMenu ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {showComingSoonMenu && (
+                <>
+                  <div
+                    onClick={() => setShowComingSoonMenu(false)}
+                    className="fixed inset-0 z-40"
+                  />
+                  <div className="absolute left-0 mt-2 w-72 bg-white dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700/80 rounded-2xl shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 space-y-1">
+                    <div className="px-3 py-1.5 flex items-center justify-between border-b border-slate-100 dark:border-slate-800">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                        <Clock className="w-3 h-3 text-amber-500" />
+                        <span>Upcoming Modules</span>
+                      </span>
+                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                        Preview Ready
+                      </span>
+                    </div>
+
+                    <Link
+                      href="/common-faults"
+                      onClick={() => setShowComingSoonMenu(false)}
+                      className="flex items-start justify-between gap-2.5 p-2.5 rounded-xl hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition group"
+                    >
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <div className="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25 flex items-center justify-center shrink-0 mt-0.5">
+                          <Wrench className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-xs font-extrabold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition">
+                            Common Fault Solutions
+                          </div>
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                            Diagnostic guides &amp; cost benchmarks
+                          </div>
+                        </div>
+                      </div>
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-500 group-hover:translate-x-0.5 transition shrink-0 mt-1" />
+                    </Link>
+
+                    <Link
+                      href="/experience-share"
+                      onClick={() => setShowComingSoonMenu(false)}
+                      className="flex items-start justify-between gap-2.5 p-2.5 rounded-xl hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition group"
+                    >
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <div className="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/25 flex items-center justify-center shrink-0 mt-0.5">
+                          <MessageSquareQuote className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-xs font-extrabold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition">
+                            Experience Sharing
+                          </div>
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                            Verified repair stories &amp; tech tips
+                          </div>
+                        </div>
+                      </div>
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-purple-500 group-hover:translate-x-0.5 transition shrink-0 mt-1" />
+                    </Link>
+
+                    <div className="pt-1 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-1 px-1">
+                      <Link
+                        href="/#coming-soon"
+                        onClick={() => setShowComingSoonMenu(false)}
+                        className="text-[11px] font-bold text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white px-2 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                      >
+                        View Section
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowComingSoonMenu(false);
+                          setComingSoonFeature(COMING_SOON_FEATURES.FAULT);
+                        }}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400 px-2 py-1.5 rounded-lg hover:bg-amber-500/10 transition"
+                      >
+                        <Bell className="w-3 h-3" />
+                        <span>Get Launch Alert</span>
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+
             {/* Dashboard ONLY visible when authenticated as shop staff */}
             {isAuthenticated && (
               <Link
@@ -128,7 +242,10 @@ export default function Navbar() {
               <div className="relative">
                 <button
                   type="button"
-                  onClick={() => setShowUserMenu(!showUserMenu)}
+                  onClick={() => {
+                    setShowComingSoonMenu(false);
+                    setShowUserMenu(!showUserMenu);
+                  }}
                   className="bg-slate-100 dark:bg-slate-900/90 hover:bg-slate-200 dark:hover:bg-slate-800 px-2 sm:px-3 py-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center space-x-2 transition shadow-sm text-slate-800 dark:text-white"
                 >
                   <div className="w-7 h-7 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-slate-950 text-xs font-black shadow-inner shrink-0">
@@ -322,41 +439,51 @@ export default function Navbar() {
               </Link>
             )}
 
-            {/* Mobile Common Faults (Coming Soon) */}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setComingSoonFeature(COMING_SOON_FEATURES.FAULT);
-              }}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition"
-            >
-              <div className="flex items-center gap-3">
-                <Wrench className="w-4 h-4 text-amber-500" />
-                <span>Common Fault Solutions</span>
+            {/* Mobile Coming Soon Section */}
+            <div className="pt-2 mt-1 border-t border-slate-200/70 dark:border-slate-800/70 space-y-1">
+              <div className="px-3.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                <Sparkles className="w-3 h-3" />
+                <span>Coming Soon</span>
               </div>
-              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                Coming Soon
-              </span>
-            </button>
 
-            {/* Mobile Experience Sharing (Coming Soon) */}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setComingSoonFeature(COMING_SOON_FEATURES.EXPERIENCE);
-              }}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition"
-            >
-              <div className="flex items-center gap-3">
-                <MessageSquareQuote className="w-4 h-4 text-purple-500" />
-                <span>Experience Sharing</span>
-              </div>
-              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
-                Coming Soon
-              </span>
-            </button>
+              {/* Mobile Common Faults Preview */}
+              <Link
+                href="/common-faults"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition ${
+                  pathname === '/common-faults'
+                    ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <Wrench className="w-4 h-4 text-amber-500" />
+                  <span>Common Fault Solutions</span>
+                </div>
+                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                  Coming Soon
+                </span>
+              </Link>
+
+              {/* Mobile Experience Sharing Preview */}
+              <Link
+                href="/experience-share"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition ${
+                  pathname === '/experience-share'
+                    ? 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <MessageSquareQuote className="w-4 h-4 text-purple-500" />
+                  <span>Experience Sharing</span>
+                </div>
+                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                  Coming Soon
+                </span>
+              </Link>
+            </div>
 
             {isAuthenticated && user?.role === 'ADMIN' && (
               <Link

@@ -513,6 +513,57 @@ body {
   --tw-enter-translate-y: 1rem;
 }
 
+/* 3D Hanging Partner Badge Cards */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.badge-holo {
+  background: linear-gradient(
+    135deg,
+    rgba(224, 242, 254, 0.94) 0%,
+    rgba(243, 232, 255, 0.95) 32%,
+    rgba(254, 243, 199, 0.92) 66%,
+    rgba(209, 250, 229, 0.94) 100%
+  );
+}
+
+.dark .badge-holo {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.96) 0%,
+    rgba(49, 46, 129, 0.72) 38%,
+    rgba(88, 28, 135, 0.52) 70%,
+    rgba(6, 78, 59, 0.65) 100%
+  );
+}
+
+@keyframes holoShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.group:hover .badge-shimmer-sweep {
+  animation: holoShimmer 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .animate-in,
