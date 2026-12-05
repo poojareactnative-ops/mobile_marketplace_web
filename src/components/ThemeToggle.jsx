@@ -25,10 +25,10 @@ export default function ThemeToggle() {
       role="switch"
       aria-checked={isDark}
       onClick={handleToggle}
-      className={`relative inline-flex items-center w-14 sm:w-16 h-7 sm:h-8 rounded-full p-1 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 shadow-md ${
+      className={`relative inline-flex items-center w-14 sm:w-16 h-7 sm:h-8 rounded-full p-1 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#167D8D] shadow-md ${
         isDark
-          ? 'bg-black border border-slate-800'
-          : 'bg-slate-900 border border-slate-700'
+          ? 'bg-[#071B2B] border border-[#167D8D]/50'
+          : 'bg-[#071B2B] border border-[#167D8D]/40'
       }`}
       title={isDark ? 'Dark Mode Active • Click for Light Mode' : 'Light Mode Active • Click for Dark Mode'}
       aria-label="Toggle dark and light theme"
@@ -41,7 +41,7 @@ export default function ThemeToggle() {
       >
         <svg
           viewBox="0 0 24 24"
-          className="w-4 h-4 text-amber-500 stroke-[2.5]"
+          className="w-4 h-4 text-[#B9E4E8] stroke-[2.5]"
           fill="none"
           stroke="currentColor"
           strokeLinecap="round"
@@ -65,7 +65,7 @@ export default function ThemeToggle() {
           !isDark ? 'opacity-100' : 'opacity-20'
         }`}
       >
-        <Moon className="w-3.5 h-3.5 text-indigo-400 stroke-[2.5] fill-indigo-400/20" />
+        <Moon className="w-3.5 h-3.5 text-[#B9E4E8] stroke-[2.5] fill-[#167D8D]/30" />
       </div>
 
       {/* Sliding White Circular Knob */}

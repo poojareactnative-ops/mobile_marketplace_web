@@ -18,7 +18,7 @@ const STEPS = [
     subtitle: 'Walk-in lab inspection with transparent pricing.',
     icon: Clock,
     circleClass:
-      'bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
+      'bg-[#B9E4E8]/60 dark:bg-[#167D8D]/25 text-[#071B2B] dark:text-[#B9E4E8]',
   },
   {
     id: '02',
@@ -26,7 +26,7 @@ const STEPS = [
     subtitle: 'Message verified repair shops on WhatsApp.',
     icon: MessageCircleQuestion,
     circleClass:
-      'bg-rose-500/10 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400',
+      'bg-[#167D8D]/15 dark:bg-[#167D8D]/30 text-[#167D8D] dark:text-[#B9E4E8]',
   },
   {
     id: '03',
@@ -34,7 +34,7 @@ const STEPS = [
     subtitle: 'Authentic displays, batteries & IC components.',
     icon: Zap,
     circleClass:
-      'bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-400',
+      'bg-[#B9E4E8]/75 dark:bg-[#B9E4E8]/15 text-[#071B2B] dark:text-[#B9E4E8]',
   },
   {
     id: '04',
@@ -42,7 +42,7 @@ const STEPS = [
     subtitle: 'Live ticket tracking & verified digital invoice.',
     icon: ShieldCheck,
     circleClass:
-      'bg-amber-500/10 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400',
+      'bg-[#071B2B]/10 dark:bg-[#167D8D]/25 text-[#071B2B] dark:text-[#B9E4E8]',
   },
 ];
 
@@ -90,7 +90,7 @@ export default function HowItWorksSection() {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="scroll-mt-16 relative min-h-[calc(100vh-4rem)] flex flex-col justify-center overflow-hidden py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-900 transition-colors duration-200"
+      className="scroll-mt-16 relative min-h-[calc(100vh-4rem)] flex flex-col justify-center overflow-hidden py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#EEEEEE]/50 dark:bg-[#071B2B] border-b border-[#071B2B]/10 dark:border-[#167D8D]/25 transition-colors duration-200"
     >
       {/* Parallax Ambient Studio Blobs */}
       <div
@@ -98,14 +98,14 @@ export default function HowItWorksSection() {
         style={{
           transform: `translate3d(0, ${parallaxOffset * 48}px, 0)`,
         }}
-        className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-400/10 dark:bg-amber-500/10 blur-[120px] will-change-transform"
+        className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#B9E4E8]/55 dark:bg-[#167D8D]/20 blur-[120px] will-change-transform"
       />
       <div
         aria-hidden="true"
         style={{
           transform: `translate3d(0, ${parallaxOffset * -48}px, 0)`,
         }}
-        className="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sky-400/10 dark:bg-emerald-500/10 blur-[120px] will-change-transform"
+        className="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-[#167D8D]/15 dark:bg-[#B9E4E8]/10 blur-[120px] will-change-transform"
       />
 
       {/* Parallax Watermark Typography Layer */}
@@ -114,7 +114,7 @@ export default function HowItWorksSection() {
         style={{
           transform: `translate3d(${parallaxOffset * -42}px, ${parallaxOffset * 26}px, 0)`,
         }}
-        className="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-black uppercase tracking-[0.22em] text-[15vw] sm:text-[12vw] leading-none text-slate-900/[0.025] dark:text-white/[0.025] whitespace-nowrap will-change-transform"
+        className="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-black uppercase tracking-[0.22em] text-[15vw] sm:text-[12vw] leading-none text-[#071B2B]/[0.03] dark:text-[#B9E4E8]/[0.04] whitespace-nowrap will-change-transform"
       >
         SMARTFIX
       </div>
@@ -130,23 +130,23 @@ export default function HowItWorksSection() {
           <ScrollReveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
-                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500">
+                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#167D8D] dark:text-[#B9E4E8]/80">
                   Taking Care of Every Device
                 </p>
                 <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06]">
-                  <span className="text-slate-950 dark:text-white">How </span>
-                  <span className="bg-gradient-to-r from-slate-950 via-amber-600 to-slate-950 dark:from-white dark:via-amber-400 dark:to-white bg-clip-text text-transparent animate-text-shimmer">
+                  <span className="text-[#071B2B] dark:text-[#EEEEEE]">How </span>
+                  <span className="bg-gradient-to-r from-[#071B2B] via-[#167D8D] to-[#071B2B] dark:from-[#EEEEEE] dark:via-[#B9E4E8] dark:to-[#EEEEEE] bg-clip-text text-transparent animate-text-shimmer">
                     SmartFix Works
                   </span>
                 </h2>
-                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
+                <p className="text-sm sm:text-base text-[#071B2B]/70 dark:text-[#B9E4E8]/75 leading-relaxed max-w-xl">
                   We are all about your device&apos;s reliability and speed. That&apos;s why we connect you straight to verified local repair labs with zero middleman markup.
                 </p>
               </div>
 
               <Link
                 href="/track"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slate-950 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 font-bold text-xs shadow-md transition self-start md:self-auto shrink-0 active:scale-95"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#167D8D] hover:bg-[#126876] dark:bg-[#B9E4E8] dark:hover:bg-[#EEEEEE] text-[#EEEEEE] dark:text-[#071B2B] font-bold text-xs shadow-md transition self-start md:self-auto shrink-0 active:scale-95"
               >
                 <span>Track Live Repair</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -172,7 +172,7 @@ export default function HowItWorksSection() {
                 className="h-full transition-transform duration-75 ease-out will-change-transform"
               >
                 <ScrollReveal delay={idx * 90} className="h-full">
-                  <div className="group h-full rounded-[26px] bg-white/95 dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800/90 p-6 sm:p-7 min-h-[220px] sm:min-h-[245px] flex flex-col justify-between shadow-[0_6px_24px_-12px_rgba(15,23,42,0.07)] hover:shadow-[0_18px_40px_-14px_rgba(15,23,42,0.16)] dark:hover:border-slate-700 hover:border-slate-300 transition-all duration-300 hover:-translate-y-1.5">
+                  <div className="group h-full rounded-[26px] bg-white dark:bg-[#0b2438]/90 backdrop-blur-sm border border-[#071B2B]/10 dark:border-[#167D8D]/30 p-6 sm:p-7 min-h-[220px] sm:min-h-[245px] flex flex-col justify-between shadow-[0_6px_24px_-12px_rgba(7,27,43,0.08)] hover:shadow-[0_18px_40px_-14px_rgba(22,125,141,0.22)] dark:hover:border-[#B9E4E8]/45 hover:border-[#167D8D]/50 transition-all duration-300 hover:-translate-y-1.5">
                     {/* Soft Pastel Circular Icon Badge */}
                     <div className="flex items-start justify-between">
                       <div
@@ -180,17 +180,17 @@ export default function HowItWorksSection() {
                       >
                         <Icon className="w-5 h-5" strokeWidth={1.9} />
                       </div>
-                      <span className="text-[10px] font-mono font-semibold text-slate-300 dark:text-slate-700 group-hover:text-slate-400 dark:group-hover:text-slate-500 transition">
+                      <span className="text-[10px] font-mono font-semibold text-[#071B2B]/25 dark:text-[#B9E4E8]/30 group-hover:text-[#167D8D] dark:group-hover:text-[#B9E4E8] transition">
                         {item.id}
                       </span>
                     </div>
 
                     {/* Crisp Bottom-Aligned Feature Headline */}
                     <div className="space-y-1.5 pt-8">
-                      <h3 className="text-base sm:text-[17px] font-extrabold text-slate-950 dark:text-white tracking-tight leading-snug">
+                      <h3 className="text-base sm:text-[17px] font-extrabold text-[#071B2B] dark:text-[#EEEEEE] tracking-tight leading-snug">
                         {item.title}
                       </h3>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                      <p className="text-[11px] text-[#071B2B]/65 dark:text-[#B9E4E8]/70 leading-relaxed">
                         {item.subtitle}
                       </p>
                     </div>

@@ -142,7 +142,7 @@ function LoginForm() {
           Repair workshop owner?{' '}
           <Link
             href={`/register${redirectTarget !== '/dashboard' ? `?redirect=${encodeURIComponent(redirectTarget)}` : ''}`}
-            className="font-bold text-amber-600 dark:text-amber-400 hover:text-amber-500 dark:hover:text-amber-300 inline-flex items-center gap-1 ml-1"
+            className="font-bold text-[#167D8D] dark:text-[#B9E4E8] hover:text-[#071B2B] dark:hover:text-[#EEEEEE] inline-flex items-center gap-1 ml-1"
           >
             <span>Register Workshop Admin</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -151,7 +151,7 @@ function LoginForm() {
 
         <div className="text-[11px] text-slate-500 pt-1">
           Customer tracking a device? No account needed.{' '}
-          <Link href="/track" className="text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 font-bold inline-flex items-center gap-0.5 ml-1">
+          <Link href="/track" className="text-[#167D8D] dark:text-[#B9E4E8] hover:text-[#071B2B] dark:hover:text-[#EEEEEE] font-bold inline-flex items-center gap-0.5 ml-1">
             <span>Track Repair Live</span>
             <ArrowRight className="w-3 h-3" />
           </Link>
@@ -164,27 +164,27 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950 relative overflow-hidden transition-colors duration-200">
+    <div className="min-h-screen bg-[#EEEEEE] dark:bg-[#071B2B] text-[#071B2B] dark:text-[#EEEEEE] flex flex-col font-sans selection:bg-[#167D8D] selection:text-[#EEEEEE] relative overflow-hidden transition-colors duration-200">
 
       {/* Subtle studio dot grid & background ambient lighting */}
       <div className="absolute inset-0 bg-studio-grid pointer-events-none opacity-60" />
-      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-amber-500/15 dark:bg-amber-500/10 blur-[120px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-indigo-500/15 dark:bg-indigo-500/10 blur-[120px] pointer-events-none rounded-full" />
+      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-[#167D8D]/15 dark:bg-[#167D8D]/20 blur-[120px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-[#B9E4E8]/35 dark:bg-[#B9E4E8]/10 blur-[120px] pointer-events-none rounded-full" />
 
       {/* Header */}
-      <header className="px-4 sm:px-6 py-3.5 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/70 backdrop-blur-xl relative z-20 transition-colors duration-200">
+      <header className="px-4 sm:px-6 py-3.5 border-b border-[#167D8D]/15 dark:border-[#B9E4E8]/15 bg-[#EEEEEE]/85 dark:bg-[#071B2B]/80 backdrop-blur-xl relative z-20 transition-colors duration-200">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-4">
-            <Link href="/" className="inline-flex items-center space-x-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white transition">
+            <Link href="/" className="inline-flex items-center space-x-2 text-xs font-semibold text-[#071B2B]/70 dark:text-[#EEEEEE]/75 hover:text-[#071B2B] dark:hover:text-[#EEEEEE] transition">
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Home</span>
             </Link>
-            <div className="hidden sm:flex items-center gap-2 pl-4 border-l border-slate-200 dark:border-slate-800">
-              <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-slate-950 shadow-sm">
+            <div className="hidden sm:flex items-center gap-2 pl-4 border-l border-[#167D8D]/20 dark:border-[#B9E4E8]/15">
+              <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#071B2B] to-[#167D8D] dark:from-[#167D8D] dark:to-[#B9E4E8] flex items-center justify-center text-[#EEEEEE] dark:text-[#071B2B] shadow-sm">
                 <Wrench className="w-3.5 h-3.5" />
               </div>
-              <span className="font-black text-sm tracking-tight text-slate-900 dark:text-white">
-                SmartFix<span className="text-amber-500">Hub</span>
+              <span className="font-black text-sm tracking-tight text-[#071B2B] dark:text-[#EEEEEE]">
+                SmartFix<span className="text-[#167D8D] dark:text-[#B9E4E8]">Hub</span>
               </span>
             </div>
           </div>
@@ -205,27 +205,27 @@ export default function LoginPage() {
           {/* LEFT COLUMN: BRAND STORY & QUICK ACCESS */}
           <div className="lg:col-span-6 space-y-8 text-center lg:text-left">
 
-            <div className="inline-flex items-center space-x-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-sm dark:shadow-md">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
+            <div className="inline-flex items-center space-x-2 bg-white dark:bg-[#0d2a42] border border-[#167D8D]/25 dark:border-[#B9E4E8]/20 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#071B2B] dark:text-[#EEEEEE] shadow-sm dark:shadow-md">
+              <Sparkles className="w-3.5 h-3.5 text-[#167D8D] dark:text-[#B9E4E8]" />
               <span>SmartFix Hub Platform Access</span>
             </div>
 
             <div className="space-y-3">
-              <h1 className="text-3xl sm:text-5xl font-black text-slate-950 dark:text-white tracking-tight leading-tight">
+              <h1 className="text-3xl sm:text-5xl font-black text-[#071B2B] dark:text-[#EEEEEE] tracking-tight leading-tight">
                 Welcome Back to Your{' '}
-                <span className="bg-gradient-to-r from-amber-500 via-orange-500 to-indigo-500 dark:from-amber-400 dark:via-orange-400 dark:to-indigo-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#071B2B] via-[#167D8D] to-[#167D8D] dark:from-[#B9E4E8] dark:via-[#167D8D] dark:to-[#EEEEEE] bg-clip-text text-transparent">
                   Repair Workspace
                 </span>
               </h1>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#071B2B]/70 dark:text-[#EEEEEE]/75 max-w-lg mx-auto lg:mx-0 leading-relaxed">
                 Log in to access your role-based dashboard, track live device tickets, manage customer referrals, and settle 2% commissions seamlessly.
               </p>
             </div>
 
             {/* Quick Role Badges */}
             <div className="space-y-3 pt-2 text-left max-w-md mx-auto lg:mx-0">
-              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-sm">
-                <div className="w-8 h-8 rounded-xl bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <div className="flex items-center space-x-3 bg-white/90 dark:bg-[#0d2a42]/80 border border-[#167D8D]/20 dark:border-[#B9E4E8]/15 p-3.5 rounded-2xl shadow-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#B9E4E8]/50 dark:bg-[#167D8D]/25 text-[#167D8D] dark:text-[#B9E4E8] flex items-center justify-center shrink-0">
                   <Wrench className="w-4 h-4" />
                 </div>
                 <div>

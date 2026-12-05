@@ -25,28 +25,28 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #EEEEEE;
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: #030712;
+  background: #071B2B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #B9E4E8;
   border-radius: 4px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #1f2937;
+  background: #167D8D;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #167D8D;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #374151;
+  background: #B9E4E8;
 }
 
 /* Glassmorphism Panels */
@@ -101,12 +101,12 @@ body {
 
 /* Pixelwise Studio Aesthetic Utilities */
 .bg-studio-grid {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(7, 27, 43, 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 .dark .bg-studio-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(185, 228, 232, 0.1) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -538,20 +538,18 @@ body {
 .badge-holo {
   background: linear-gradient(
     135deg,
-    rgba(224, 242, 254, 0.94) 0%,
-    rgba(243, 232, 255, 0.95) 32%,
-    rgba(254, 243, 199, 0.92) 66%,
-    rgba(209, 250, 229, 0.94) 100%
+    rgba(238, 238, 238, 0.96) 0%,
+    rgba(185, 228, 232, 0.94) 48%,
+    rgba(22, 125, 141, 0.28) 100%
   );
 }
 
 .dark .badge-holo {
   background: linear-gradient(
     135deg,
-    rgba(15, 23, 42, 0.96) 0%,
-    rgba(49, 46, 129, 0.72) 38%,
-    rgba(88, 28, 135, 0.52) 70%,
-    rgba(6, 78, 59, 0.65) 100%
+    rgba(7, 27, 43, 0.97) 0%,
+    rgba(22, 125, 141, 0.62) 55%,
+    rgba(185, 228, 232, 0.24) 100%
   );
 }
 

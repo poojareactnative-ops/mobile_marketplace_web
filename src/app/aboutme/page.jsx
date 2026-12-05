@@ -12,58 +12,58 @@ import {
 
 export default function AboutMePage() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950 overflow-x-hidden transition-colors duration-200">
+    <div className="min-h-screen bg-[#EEEEEE] dark:bg-[#071B2B] text-[#071B2B] dark:text-[#EEEEEE] flex flex-col font-sans selection:bg-[#167D8D] selection:text-[#EEEEEE] overflow-x-hidden transition-colors duration-200">
       
       {/* 1. TOP NAVBAR */}
       <Navbar />
 
       {/* 2. HERO SPOTLIGHT SECTION */}
-      <section className="relative overflow-hidden py-20 lg:py-28 px-4 sm:px-6 lg:px-8 border-b border-slate-200 dark:border-slate-800/80 bg-studio-grid bg-gradient-to-b from-slate-50 via-slate-100/50 to-slate-50 dark:from-slate-950 dark:via-slate-900/40 dark:to-slate-950">
+      <section className="relative overflow-hidden py-20 lg:py-28 px-4 sm:px-6 lg:px-8 border-b border-[#167D8D]/15 dark:border-[#B9E4E8]/15 bg-studio-grid bg-gradient-to-b from-[#EEEEEE] via-[#B9E4E8]/25 to-[#EEEEEE] dark:from-[#071B2B] dark:via-[#0b2438] dark:to-[#071B2B]">
         
         {/* Ambient Glow Spotlights */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[42rem] h-[42rem] bg-gradient-to-tr from-amber-500/10 via-orange-500/10 to-transparent blur-[140px] pointer-events-none rounded-full" />
-        <div className="absolute top-1/3 right-1/4 w-[32rem] h-[32rem] bg-emerald-500/10 blur-[120px] pointer-events-none rounded-full" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[42rem] h-[42rem] bg-gradient-to-tr from-[#167D8D]/15 via-[#B9E4E8]/20 to-transparent blur-[140px] pointer-events-none rounded-full" />
+        <div className="absolute top-1/3 right-1/4 w-[32rem] h-[32rem] bg-[#167D8D]/15 blur-[120px] pointer-events-none rounded-full" />
 
         <div className="max-w-5xl mx-auto text-center space-y-8 relative z-10">
           
           {/* Studio Badge */}
-          <div className="inline-flex items-center space-x-2 bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 px-4 py-1.5 rounded-full text-xs font-bold text-slate-700 dark:text-slate-300 shadow-sm dark:shadow-xl backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <Sparkles className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
+          <div className="inline-flex items-center space-x-2 bg-white/90 dark:bg-[#0d2a42]/90 border border-[#167D8D]/25 dark:border-[#B9E4E8]/20 px-4 py-1.5 rounded-full text-xs font-bold text-[#071B2B] dark:text-[#EEEEEE] shadow-sm dark:shadow-xl backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-[#167D8D] dark:bg-[#B9E4E8] animate-pulse" />
+            <Sparkles className="w-3.5 h-3.5 text-[#167D8D] dark:text-[#B9E4E8]" />
             <span className="tracking-wide uppercase text-[11px]">
               Developer Profile &bull; Product Vision &bull; SmartFix Hub
             </span>
           </div>
 
           {/* Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-900 dark:text-white tracking-tight leading-tight max-w-4xl mx-auto">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#071B2B] dark:text-[#EEEEEE] tracking-tight leading-tight max-w-4xl mx-auto">
             Building Hyperlocal Tech{' '}
-            <span className="bg-gradient-to-r from-amber-500 via-orange-500 to-emerald-500 dark:from-amber-400 dark:via-orange-400 dark:to-emerald-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#071B2B] via-[#167D8D] to-[#167D8D] dark:from-[#B9E4E8] dark:via-[#167D8D] dark:to-[#EEEEEE] bg-clip-text text-transparent">
               That Empowers Local Shops.
             </span>
           </h1>
 
           {/* Subtitle */}
-          <p className="max-w-3xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
+          <p className="max-w-3xl mx-auto text-base sm:text-lg text-[#071B2B]/70 dark:text-[#EEEEEE]/75 leading-relaxed font-normal">
             Hi, welcome! I am a passionate full-stack developer dedicated to engineering modern web solutions for local commerce.{' '}
-            <strong className="text-slate-900 dark:text-white font-bold">SmartFix Hub</strong> is an ecosystem born from a real-world problem: helping neighborhood mobile repair technicians and accessory retailers thrive together through automated 2% referral incentives and friction-free consumer discovery.
+            <strong className="text-[#071B2B] dark:text-[#EEEEEE] font-bold">SmartFix Hub</strong> is an ecosystem born from a real-world problem: helping neighborhood mobile repair technicians and accessory retailers thrive together through automated 2% referral incentives and friction-free consumer discovery.
           </p>
 
           {/* Action CTAs */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
               href="/#nearby"
-              className="px-7 py-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-400 text-white font-black rounded-2xl text-sm shadow-xl shadow-emerald-600/25 transition flex items-center space-x-2 transform hover:-translate-y-0.5"
+              className="px-7 py-4 bg-[#167D8D] hover:bg-[#071B2B] dark:hover:bg-[#B9E4E8] text-[#EEEEEE] dark:hover:text-[#071B2B] font-black rounded-2xl text-sm shadow-xl shadow-[#167D8D]/25 transition flex items-center space-x-2 transform hover:-translate-y-0.5"
             >
-              <Compass className="w-4 h-4 text-emerald-100" />
+              <Compass className="w-4 h-4 text-[#B9E4E8]" />
               <span>Explore Live Marketplace &darr;</span>
             </Link>
 
             <Link
               href="/track"
-              className="px-7 py-4 bg-white hover:bg-slate-50 dark:bg-slate-900/90 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-amber-600 dark:text-amber-400 font-bold rounded-2xl text-sm transition flex items-center space-x-2 shadow-sm dark:shadow-lg backdrop-blur-md transform hover:-translate-y-0.5"
+              className="px-7 py-4 bg-white hover:bg-[#B9E4E8]/25 dark:bg-[#0d2a42] dark:hover:bg-[#167D8D]/30 border border-[#167D8D]/30 dark:border-[#B9E4E8]/25 text-[#167D8D] dark:text-[#B9E4E8] font-bold rounded-2xl text-sm transition flex items-center space-x-2 shadow-sm dark:shadow-lg backdrop-blur-md transform hover:-translate-y-0.5"
             >
-              <Store className="w-4 h-4 text-amber-500 dark:text-amber-400" />
+              <Store className="w-4 h-4 text-[#167D8D] dark:text-[#B9E4E8]" />
               <span>Track Live Repair</span>
             </Link>
           </div>

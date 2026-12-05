@@ -388,10 +388,10 @@ export default function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-x-clip bg-white dark:bg-[#06070b] text-slate-900 dark:text-slate-100 pt-20 sm:pt-24 lg:pt-32 pb-20 sm:pb-28 lg:pb-32 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 dark:border-slate-900 transition-colors duration-200"
+      className="relative w-full min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-x-clip bg-[#EEEEEE] dark:bg-[#071B2B] text-[#071B2B] dark:text-[#EEEEEE] pt-20 sm:pt-24 lg:pt-32 pb-20 sm:pb-28 lg:pb-32 px-4 sm:px-6 lg:px-8 border-b border-[#071B2B]/10 dark:border-[#167D8D]/25 transition-colors duration-200"
     >
       {/* Subtle Studio Dot Grid */}
-      <div className="absolute inset-0 bg-studio-grid opacity-35 dark:opacity-25 pointer-events-none" />
+      <div className="absolute inset-0 bg-studio-grid opacity-45 dark:opacity-30 pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl w-full mx-auto flex-1 flex flex-col justify-between">
         {/* ================= TOP CENTERED EDITORIAL HEADER ================= */}
@@ -403,24 +403,24 @@ export default function HeroSection() {
           className="text-center max-w-4xl mx-auto px-2 space-y-6 sm:space-y-8 transition-transform duration-75 ease-out will-change-transform"
         >
           {/* Social Proof Pill Bar matching reference top pill */}
-          <div className="inline-flex items-center gap-2.5 p-1 pr-1.5 rounded-full bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-sm max-w-full animate-font-reveal">
+          <div className="inline-flex items-center gap-2.5 p-1 pr-1.5 rounded-full bg-white dark:bg-[#0b2438] border border-[#071B2B]/10 dark:border-[#167D8D]/40 shadow-sm max-w-full animate-font-reveal">
             <div className="flex -space-x-1.5 pl-1 shrink-0">
-              <span className="w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-slate-900">
+              <span className="w-6 h-6 rounded-full bg-[#071B2B] text-[#EEEEEE] text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-[#0b2438]">
                 A
               </span>
-              <span className="w-6 h-6 rounded-full bg-emerald-500 text-white text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-slate-900">
+              <span className="w-6 h-6 rounded-full bg-[#167D8D] text-[#EEEEEE] text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-[#0b2438]">
                 R
               </span>
-              <span className="w-6 h-6 rounded-full bg-sky-500 text-white text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-slate-900">
+              <span className="w-6 h-6 rounded-full bg-[#B9E4E8] text-[#071B2B] text-[9px] font-black flex items-center justify-center border-2 border-white dark:border-[#0b2438]">
                 V
               </span>
             </div>
-            <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 truncate">
+            <span className="text-[11px] font-semibold text-[#071B2B]/80 dark:text-[#EEEEEE]/90 truncate">
               Join 1,400+ Repairs
             </span>
             <Link
               href="/register"
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-500 hover:bg-sky-600 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-[10px] font-bold transition shrink-0"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#167D8D] hover:bg-[#126876] dark:bg-[#B9E4E8] dark:hover:bg-[#EEEEEE] text-[#EEEEEE] dark:text-[#071B2B] text-[10px] font-bold transition shrink-0"
             >
               <span>Get Access</span>
               <ArrowRight className="w-2.5 h-2.5" />
@@ -428,28 +428,28 @@ export default function HeroSection() {
           </div>
 
           {/* Monumental Centered Headline with Simple Clean Text Decoration */}
-          <h1 className="text-[2rem] sm:text-5xl lg:text-[3.5rem] font-extrabold text-slate-950 dark:text-white tracking-tight leading-[1.16] break-words">
+          <h1 className="text-[2rem] sm:text-5xl lg:text-[3.5rem] font-extrabold text-[#071B2B] dark:text-[#EEEEEE] tracking-tight leading-[1.16] break-words">
             <span className="block animate-font-reveal">
               The Future of Mobile
             </span>
             <span className="block animate-font-reveal-delay-1 mt-2 sm:mt-3">
-              <span className="bg-gradient-to-r from-slate-950 via-sky-600 to-slate-950 dark:from-white dark:via-amber-400 dark:to-white bg-clip-text text-transparent animate-text-shimmer">
+              <span className="bg-gradient-to-r from-[#071B2B] via-[#167D8D] to-[#071B2B] dark:from-[#EEEEEE] dark:via-[#B9E4E8] dark:to-[#EEEEEE] bg-clip-text text-transparent animate-text-shimmer">
                 Intelligence &amp;{' '}
               </span>
-              <span className="text-slate-950 dark:text-white underline decoration-sky-500 dark:decoration-amber-400 decoration-[3px] underline-offset-[8px]">
+              <span className="text-[#071B2B] dark:text-[#EEEEEE] underline decoration-[#167D8D] dark:decoration-[#B9E4E8] decoration-[3px] underline-offset-[8px]">
                 Repair Care
               </span>
             </span>
           </h1>
 
           {/* Concise Centered Subtitle with Clean Underline Decoration */}
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto leading-relaxed pt-2 animate-font-reveal-delay-2">
+          <p className="text-xs sm:text-sm text-[#071B2B]/70 dark:text-[#B9E4E8]/80 max-w-lg mx-auto leading-relaxed pt-2 animate-font-reveal-delay-2">
             Don&apos;t just drop off your phone&mdash;
-            <span className="font-semibold text-slate-800 dark:text-slate-200 underline decoration-sky-500/60 dark:decoration-amber-400/60 decoration-2 underline-offset-4">
+            <span className="font-semibold text-[#071B2B] dark:text-[#EEEEEE] underline decoration-[#167D8D]/70 dark:decoration-[#B9E4E8]/70 decoration-2 underline-offset-4">
               track every milestone
             </span>
             . SmartFix synchronizes local diagnostic labs with real-time transparency and a{' '}
-            <span className="font-semibold text-slate-800 dark:text-slate-200 underline decoration-emerald-500/60 dark:decoration-emerald-400/60 decoration-2 underline-offset-4">
+            <span className="font-semibold text-[#071B2B] dark:text-[#EEEEEE] underline decoration-[#167D8D]/70 dark:decoration-[#B9E4E8]/70 decoration-2 underline-offset-4">
               60-day warranty
             </span>
             .
@@ -459,7 +459,7 @@ export default function HeroSection() {
           <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2 animate-font-reveal-delay-2">
             <Link
               href="/track"
-              className="px-6 py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 text-xs font-bold shadow-md transition inline-flex items-center gap-2 active:scale-95"
+              className="px-6 py-2.5 rounded-full bg-[#071B2B] hover:bg-[#0c2b44] dark:bg-[#B9E4E8] dark:hover:bg-[#EEEEEE] text-[#EEEEEE] dark:text-[#071B2B] text-xs font-bold shadow-md transition inline-flex items-center gap-2 active:scale-95"
             >
               <span>Track Repair Live</span>
             </Link>
@@ -468,9 +468,9 @@ export default function HeroSection() {
               href="https://wa.me/917224009337"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold shadow-sm transition inline-flex items-center gap-2 active:scale-95"
+              className="px-5 py-2.5 rounded-full bg-white hover:bg-[#B9E4E8]/30 dark:bg-[#0b2438] dark:hover:bg-[#167D8D]/30 border border-[#167D8D]/30 dark:border-[#167D8D]/50 text-[#071B2B] dark:text-[#EEEEEE] text-xs font-bold shadow-sm transition inline-flex items-center gap-2 active:scale-95"
             >
-              <MessageSquare className="w-3.5 h-3.5 text-emerald-500 fill-current" />
+              <MessageSquare className="w-3.5 h-3.5 text-[#167D8D] dark:text-[#B9E4E8] fill-current" />
               <span>Book on WhatsApp</span>
             </a>
           </div>
@@ -484,7 +484,7 @@ export default function HeroSection() {
             style={{
               transform: `translate(-50%, ${scrollProgress * -10}px) scale(${1 + scrollProgress * 0.08})`,
             }}
-            className="pointer-events-none absolute top-0 left-1/2 w-[340px] sm:w-[700px] lg:w-[860px] h-[340px] sm:h-[580px] rounded-full bg-gradient-to-b from-sky-100/95 via-sky-50/55 to-transparent dark:from-amber-500/20 dark:via-orange-500/10 dark:to-transparent transition-transform duration-75 ease-out"
+            className="pointer-events-none absolute top-0 left-1/2 w-[340px] sm:w-[700px] lg:w-[860px] h-[340px] sm:h-[580px] rounded-full bg-gradient-to-b from-[#B9E4E8] via-[#B9E4E8]/45 to-transparent dark:from-[#167D8D]/35 dark:via-[#167D8D]/10 dark:to-transparent transition-transform duration-75 ease-out"
           />
 
           {/* Three-Phone Stage Wrapper */}
@@ -607,7 +607,7 @@ export default function HeroSection() {
                       <button
                         type="submit"
                         aria-label="Track ticket"
-                        className="w-6 h-6 rounded-full bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 flex items-center justify-center shrink-0 hover:opacity-90 transition"
+                        className="w-6 h-6 rounded-full bg-[#167D8D] dark:bg-[#B9E4E8] text-[#EEEEEE] dark:text-[#071B2B] flex items-center justify-center shrink-0 hover:opacity-90 transition"
                       >
                         <ArrowRight className="w-3 h-3" />
                       </button>
@@ -761,55 +761,55 @@ export default function HeroSection() {
           {/* Soft Bottom Atmospheric Vignette Fade (Blending Lower Phone Edges into Features) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-white via-white/85 to-transparent dark:from-[#06070b] dark:via-[#06070b]/85 dark:to-transparent z-30"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-[#EEEEEE] via-[#EEEEEE]/85 to-transparent dark:from-[#071B2B] dark:via-[#071B2B]/85 dark:to-transparent z-30"
           />
         </div>
 
         {/* Bottom Bridge Label + Feature Trio leading into How SmartFix Works */}
         <ScrollReveal delay={100}>
           <div className="relative z-30 mt-20 sm:mt-28 lg:mt-32 text-center space-y-6 sm:space-y-8">
-            <p className="text-xs font-bold text-slate-500 dark:text-slate-400 tracking-wide">
+            <p className="text-xs font-bold text-[#167D8D] dark:text-[#B9E4E8]/80 tracking-wide">
               Our Top Notch Features
             </p>
 
-            <div className="rounded-3xl bg-slate-50/90 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 text-left shadow-sm">
-              <div className="p-4 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <div className="rounded-3xl bg-white/85 dark:bg-[#0b2438]/90 border border-[#071B2B]/10 dark:border-[#167D8D]/30 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 text-left shadow-sm">
+              <div className="p-4 rounded-2xl bg-[#EEEEEE]/70 dark:bg-[#071B2B]/80 border border-[#071B2B]/10 dark:border-[#167D8D]/25 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-[#B9E4E8]/70 dark:bg-[#167D8D]/25 text-[#071B2B] dark:text-[#B9E4E8] flex items-center justify-center shrink-0">
                   <Clock className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">
+                  <h4 className="text-xs font-extrabold text-[#071B2B] dark:text-[#EEEEEE]">
                     45-Min Express Diagnostics
                   </h4>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] text-[#071B2B]/65 dark:text-[#B9E4E8]/70">
                     Rapid screen &amp; battery care.
                   </p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <div className="p-4 rounded-2xl bg-[#EEEEEE]/70 dark:bg-[#071B2B]/80 border border-[#071B2B]/10 dark:border-[#167D8D]/25 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-[#167D8D]/15 dark:bg-[#167D8D]/30 text-[#167D8D] dark:text-[#B9E4E8] flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">
+                  <h4 className="text-xs font-extrabold text-[#071B2B] dark:text-[#EEEEEE]">
                     60-Day Warranty Protection
                   </h4>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] text-[#071B2B]/65 dark:text-[#B9E4E8]/70">
                     100% Genuine OEM parts.
                   </p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+              <div className="p-4 rounded-2xl bg-[#EEEEEE]/70 dark:bg-[#071B2B]/80 border border-[#071B2B]/10 dark:border-[#167D8D]/25 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-[#071B2B]/10 dark:bg-[#B9E4E8]/15 text-[#071B2B] dark:text-[#B9E4E8] flex items-center justify-center shrink-0">
                   <Wrench className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">
+                  <h4 className="text-xs font-extrabold text-[#071B2B] dark:text-[#EEEEEE]">
                     Direct Lab Connection
                   </h4>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] text-[#071B2B]/65 dark:text-[#B9E4E8]/70">
                     Zero middleman markup.
                   </p>
                 </div>

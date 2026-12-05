@@ -11,7 +11,7 @@ import { ScrollProgressBar } from '../components/ScrollReveal';
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950 overflow-x-clip transition-colors duration-200">
+    <div className="min-h-screen bg-[#EEEEEE] dark:bg-[#071B2B] text-[#071B2B] dark:text-[#EEEEEE] flex flex-col font-sans selection:bg-[#167D8D] selection:text-[#EEEEEE] overflow-x-clip transition-colors duration-200">
       {/* Live Top Scroll Indicator */}
       <ScrollProgressBar />
 

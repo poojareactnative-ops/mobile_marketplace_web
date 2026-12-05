@@ -44,33 +44,25 @@ export default function ComingSoonPageShell({ feature, children }) {
           <div className="relative w-full max-w-md my-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-slate-200/90 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             {/* Animated Top Accent Line */}
             <div
-              className={`h-1.5 w-full animate-gradient-x ${
-                isFault
-                  ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400'
-                  : 'bg-gradient-to-r from-purple-600 via-indigo-500 to-purple-500'
-              }`}
+              className={`h-1.5 w-full animate-gradient-x bg-gradient-to-r from-[#071B2B] via-[#167D8D] to-[#B9E4E8]`}
             />
 
             {/* Soft Top Glow */}
             <div
-              className={`absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-32 rounded-full blur-3xl pointer-events-none ${
-                isFault ? 'bg-amber-500/20' : 'bg-purple-500/20'
-              }`}
+              className="absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-32 rounded-full blur-3xl pointer-events-none bg-[#167D8D]/25"
             />
 
             <div className="p-6 sm:p-7 space-y-5 relative z-10 text-center">
               {/* Glowing Gradient Icon Emblem */}
               <div className="relative w-14 h-14 mx-auto">
                 <div
-                  className={`absolute inset-0 rounded-2xl blur-md opacity-40 ${
-                    isFault ? 'bg-amber-500' : 'bg-purple-500'
-                  }`}
+                  className="absolute inset-0 rounded-2xl blur-md opacity-40 bg-[#167D8D]"
                 />
                 <div
                   className={`relative w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg ${
                     isFault
-                      ? 'bg-gradient-to-tr from-amber-500 to-orange-500 text-slate-950'
-                      : 'bg-gradient-to-tr from-purple-600 to-indigo-600 text-white'
+                      ? 'bg-gradient-to-tr from-[#071B2B] to-[#167D8D] text-[#EEEEEE]'
+                      : 'bg-gradient-to-tr from-[#167D8D] to-[#B9E4E8] text-[#071B2B]'
                   }`}
                 >
                   <Icon className="w-6 h-6" />
@@ -80,17 +72,9 @@ export default function ComingSoonPageShell({ feature, children }) {
               {/* Badge, Title & Subtitle */}
               <div className="space-y-2">
                 <span
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${
-                    isFault
-                      ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25'
-                      : 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/25'
-                  }`}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border bg-[#B9E4E8]/40 dark:bg-[#167D8D]/20 text-[#071B2B] dark:text-[#B9E4E8] border-[#167D8D]/30"
                 >
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full animate-pulse ${
-                      isFault ? 'bg-amber-500' : 'bg-purple-500'
-                    }`}
-                  />
+                  <span className="w-1.5 h-1.5 rounded-full animate-pulse bg-[#167D8D] dark:bg-[#B9E4E8]" />
                   <span>Coming Soon &bull; {feature?.badge || 'Preview'}</span>
                 </span>
 

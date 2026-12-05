@@ -153,26 +153,26 @@ export default function ComingSoonSection() {
   return (
     <section
       id="coming-soon"
-      className="scroll-mt-20 py-14 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-900 transition-colors duration-200"
+      className="scroll-mt-20 py-14 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#071B2B] border-b border-[#071B2B]/10 dark:border-[#167D8D]/25 transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto space-y-8 sm:space-y-10">
         {/* Two-Tone Editorial Header matching Reference */}
         <ScrollReveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
-                <Clock className="w-3 h-3 text-amber-500" />
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#167D8D] dark:text-[#B9E4E8]/80">
+                <Clock className="w-3 h-3 text-[#167D8D] dark:text-[#B9E4E8]" />
                 <span>Upcoming Platform Modules</span>
               </span>
-              <h2 className="text-2xl sm:text-4xl font-black tracking-tight uppercase text-slate-950 dark:text-white leading-tight">
+              <h2 className="text-2xl sm:text-4xl font-black tracking-tight uppercase text-[#071B2B] dark:text-[#EEEEEE] leading-tight">
                 Coming Soon{' '}
-                <span className="text-amber-600 dark:text-amber-400">
+                <span className="text-[#167D8D] dark:text-[#B9E4E8]">
                   on SmartFix Hub
                 </span>
               </h2>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#071B2B]/65 dark:text-[#B9E4E8]/75 max-w-sm leading-relaxed">
               Hover or tap a module card to expand its preview, explore the blurred early build, or join the launch alert list.
             </p>
           </div>
@@ -192,10 +192,10 @@ export default function ComingSoonSection() {
                 onClick={() => setExpandedIndex(idx)}
                 className={`group relative rounded-[30px] overflow-hidden border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer flex flex-col justify-between ${
                   isExpanded
-                    ? 'lg:w-[62%] bg-slate-100/95 dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 shadow-[0_18px_45px_-20px_rgba(15,23,42,0.16)] dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.75)]'
+                    ? 'lg:w-[62%] bg-[#EEEEEE] dark:bg-[#0b2438] border-[#071B2B]/10 dark:border-[#167D8D]/40 shadow-[0_18px_45px_-20px_rgba(7,27,43,0.16)] dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.75)]'
                     : isFault
-                    ? 'lg:w-[38%] bg-gradient-to-br from-amber-100/80 via-orange-50/90 to-amber-200/70 dark:from-amber-950/50 dark:via-slate-900 dark:to-orange-950/40 border-amber-200/80 dark:border-amber-500/25 shadow-sm hover:shadow-md'
-                    : 'lg:w-[38%] bg-gradient-to-br from-lime-100/85 via-emerald-50/90 to-teal-100/80 dark:from-purple-950/55 dark:via-slate-900 dark:to-indigo-950/45 border-emerald-200/80 dark:border-purple-500/25 shadow-sm hover:shadow-md'
+                    ? 'lg:w-[38%] bg-gradient-to-br from-[#B9E4E8] via-[#EEEEEE] to-[#B9E4E8]/70 dark:from-[#167D8D]/40 dark:via-[#0b2438] dark:to-[#071B2B] border-[#167D8D]/25 dark:border-[#167D8D]/40 shadow-sm hover:shadow-md'
+                    : 'lg:w-[38%] bg-gradient-to-br from-[#B9E4E8]/85 via-[#B9E4E8]/55 to-[#167D8D]/25 dark:from-[#0b2438] dark:via-[#167D8D]/30 dark:to-[#071B2B] border-[#167D8D]/25 dark:border-[#B9E4E8]/25 shadow-sm hover:shadow-md'
                 }`}
               >
                 {/* Decorative Pastel Bokeh Circles on Collapsed Card (Matching Reference Right Card) */}
@@ -244,8 +244,8 @@ export default function ComingSoonSection() {
                             <span
                               className={`w-9 h-9 rounded-full flex items-center justify-center shadow-sm transition-transform duration-200 group-hover/link:scale-105 ${
                                 isFault
-                                  ? 'bg-amber-500 text-slate-950'
-                                  : 'bg-emerald-600 text-white'
+                                  ? 'bg-[#167D8D] text-[#EEEEEE]'
+                                  : 'bg-[#071B2B] dark:bg-[#B9E4E8] text-[#EEEEEE] dark:text-[#071B2B]'
                               }`}
                             >
                               <ArrowRight className="w-4 h-4" />

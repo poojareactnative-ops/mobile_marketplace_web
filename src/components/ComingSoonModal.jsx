@@ -165,11 +165,7 @@ export function FeatureReminderBox({ feature }) {
             <button
               type="submit"
               disabled={submitting}
-              className={`px-4 py-2.5 font-black rounded-xl text-xs transition whitespace-nowrap disabled:opacity-60 inline-flex items-center justify-center gap-1.5 shadow-md active:scale-95 ${
-                isFault
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-amber-500/20'
-                  : 'bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-purple-500/20'
-              }`}
+              className="px-4 py-2.5 font-black rounded-xl text-xs transition whitespace-nowrap disabled:opacity-60 inline-flex items-center justify-center gap-1.5 shadow-md active:scale-95 bg-[#167D8D] hover:bg-[#126876] text-[#EEEEEE]"
             >
               <Bell className="w-3.5 h-3.5" />
               <span>{submitting ? 'Saving...' : 'Notify Me'}</span>
@@ -209,16 +205,10 @@ export default function ComingSoonModal({ feature, onClose }) {
       >
         {/* Top Accent Ribbon & Subtle Ambient Corner Glow */}
         <div
-          className={`h-1.5 w-full ${
-            isFault
-              ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400'
-              : 'bg-gradient-to-r from-purple-600 via-indigo-500 to-purple-500'
-          }`}
+          className="h-1.5 w-full bg-gradient-to-r from-[#071B2B] via-[#167D8D] to-[#B9E4E8]"
         />
         <div
-          className={`absolute -top-14 -right-14 w-36 h-36 rounded-full blur-3xl pointer-events-none ${
-            isFault ? 'bg-amber-500/15' : 'bg-purple-500/15'
-          }`}
+          className="absolute -top-14 -right-14 w-36 h-36 rounded-full blur-3xl pointer-events-none bg-[#167D8D]/20"
         />
 
         <div className="p-6 space-y-5 relative z-10">

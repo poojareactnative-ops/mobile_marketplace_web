@@ -71,7 +71,7 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 text-slate-900 dark:text-white shadow-sm dark:shadow-2xl transition-colors duration-200">
+    <header className="sticky top-0 z-40 bg-[#EEEEEE]/90 dark:bg-[#071B2B]/90 backdrop-blur-xl border-b border-[#071B2B]/10 dark:border-[#167D8D]/25 text-[#071B2B] dark:text-[#EEEEEE] shadow-sm dark:shadow-2xl transition-colors duration-200">
 
       {/* Main Nav Header */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -79,18 +79,18 @@ export default function Navbar() {
 
           {/* Logo & Brand */}
           <Link href="/" className="flex items-center space-x-2.5 sm:space-x-3 group shrink-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-600 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
-              <Wrench className="w-4 h-4 text-slate-950 font-black" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-[#071B2B] via-[#167D8D] to-[#167D8D] flex items-center justify-center text-[#EEEEEE] font-black shadow-lg shadow-[#167D8D]/25 group-hover:scale-105 transition">
+              <Wrench className="w-4 h-4 text-[#EEEEEE] font-black" />
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="font-black text-base sm:text-lg tracking-tight text-slate-900 dark:text-white group-hover:text-amber-500 transition">
-                SmartFix<span className="text-amber-500">Hub</span>
+              <span className="font-black text-base sm:text-lg tracking-tight text-[#071B2B] dark:text-[#EEEEEE] group-hover:text-[#167D8D] dark:group-hover:text-[#B9E4E8] transition">
+                SmartFix<span className="text-[#167D8D] dark:text-[#B9E4E8]">Hub</span>
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <nav className="hidden md:flex items-center space-x-1 text-xs font-semibold text-[#071B2B]/75 dark:text-[#B9E4E8]/80">
             {navLinks.map((item) => {
               const Icon = item.icon;
               const isActive = pathname === item.href || (item.href === '/aboutme' && pathname === '/about');
@@ -99,8 +99,8 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={`px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${isActive
-                    ? 'bg-slate-100 dark:bg-slate-900 text-amber-600 dark:text-amber-400 font-bold border border-slate-200 dark:border-slate-800'
-                    : 'hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900/60'
+                    ? 'bg-white dark:bg-[#0b2438] text-[#167D8D] dark:text-[#B9E4E8] font-bold border border-[#B9E4E8] dark:border-[#167D8D]/40 shadow-sm'
+                    : 'hover:text-[#071B2B] dark:hover:text-[#EEEEEE] hover:bg-white/70 dark:hover:bg-[#0b2438]/70'
                     }`}
                 >
                   {Icon && <Icon className="w-3.5 h-3.5" />}
@@ -120,13 +120,13 @@ export default function Navbar() {
                 aria-expanded={showComingSoonMenu}
                 className={`px-3 py-2 rounded-xl transition flex items-center gap-1.5 ${
                   isComingSoonActive || showComingSoonMenu
-                    ? 'bg-slate-100 dark:bg-slate-900 text-amber-600 dark:text-amber-400 font-bold border border-slate-200 dark:border-slate-800'
-                    : 'hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900/60'
+                    ? 'bg-white dark:bg-[#0b2438] text-[#167D8D] dark:text-[#B9E4E8] font-bold border border-[#B9E4E8] dark:border-[#167D8D]/40 shadow-sm'
+                    : 'hover:text-[#071B2B] dark:hover:text-[#EEEEEE] hover:bg-white/70 dark:hover:bg-[#0b2438]/70'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                <Sparkles className="w-3.5 h-3.5 text-[#167D8D] dark:text-[#B9E4E8]" />
                 <span>Coming Soon</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#167D8D] dark:bg-[#B9E4E8] animate-pulse" />
                 <ChevronDown
                   className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-150 ${
                     showComingSoonMenu ? 'rotate-180' : ''
@@ -369,15 +369,15 @@ export default function Navbar() {
               <div className="hidden sm:flex items-center space-x-2">
                 <Link
                   href="/login"
-                  className="px-3 py-1.5 text-xs text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition font-medium rounded-xl hover:bg-slate-100 dark:hover:bg-slate-900 border border-transparent hover:border-slate-200 dark:hover:border-slate-800"
+                  className="px-3 py-1.5 text-xs text-[#071B2B]/80 dark:text-[#EEEEEE]/85 hover:text-[#071B2B] dark:hover:text-white transition font-semibold rounded-xl hover:bg-white/80 dark:hover:bg-[#0b2438] border border-transparent hover:border-[#B9E4E8] dark:hover:border-[#167D8D]/40"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/register"
-                  className="px-3.5 py-1.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-xl text-xs shadow-md transition flex items-center space-x-1"
+                  className="px-3.5 py-1.5 bg-[#167D8D] hover:bg-[#126876] text-[#EEEEEE] font-black rounded-xl text-xs shadow-md shadow-[#167D8D]/25 transition flex items-center space-x-1"
                 >
-                  <Sparkles className="w-3 h-3" />
+                  <Sparkles className="w-3 h-3 text-[#B9E4E8]" />
                   <span>Register Workshop</span>
                 </Link>
               </div>

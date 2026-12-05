@@ -69,50 +69,50 @@ function TrackPageContent() {
   };
 
   return (
-    <main className="w-full min-h-[calc(100vh-4rem)] flex flex-col justify-center relative overflow-hidden px-4 sm:px-8 lg:px-14 py-10 sm:py-14 flex-1">
+    <main className="w-full min-h-[calc(100vh-4rem)] flex flex-col justify-center relative overflow-hidden bg-[#EEEEEE] dark:bg-[#071B2B] px-4 sm:px-8 lg:px-14 py-10 sm:py-14 flex-1">
       {/* Full-Screen Studio Backdrop */}
       <div className="absolute inset-0 bg-studio-grid opacity-35 dark:opacity-25 pointer-events-none" />
-      <div className="absolute -top-24 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute -bottom-24 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute -top-24 left-1/4 w-96 h-96 bg-[#B9E4E8]/45 dark:bg-[#167D8D]/20 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute -bottom-24 right-1/4 w-96 h-96 bg-[#167D8D]/15 dark:bg-[#B9E4E8]/10 rounded-full blur-[130px] pointer-events-none" />
 
       <div className="w-full max-w-[1600px] mx-auto space-y-8 sm:space-y-10 relative z-10">
         {/* Full-Width Header */}
         <div className="text-center max-w-4xl mx-auto space-y-3.5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 text-xs font-bold border border-blue-500/20 dark:border-blue-500/30 shadow-sm animate-font-reveal">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#0b2438] text-[#167D8D] dark:text-[#B9E4E8] text-xs font-bold border border-[#167D8D]/25 dark:border-[#167D8D]/40 shadow-sm animate-font-reveal">
             <Smartphone className="w-3.5 h-3.5" />
             <span>Public Diagnostic &amp; Bill Portal</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 dark:text-white tracking-tight leading-[1.08] animate-font-reveal">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#071B2B] dark:text-[#EEEEEE] tracking-tight leading-[1.08] animate-font-reveal">
             Track Device{' '}
-            <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-amber-500 dark:from-blue-400 dark:via-cyan-300 dark:to-amber-400 bg-clip-text text-transparent animate-text-shimmer">
+            <span className="bg-gradient-to-r from-[#071B2B] via-[#167D8D] to-[#167D8D] dark:from-[#EEEEEE] dark:via-[#B9E4E8] dark:to-[#167D8D] bg-clip-text text-transparent animate-text-shimmer">
               Repair Ticket
             </span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed animate-font-reveal-delay-1">
-            Enter your repair Ticket ID (e.g. <strong className="font-mono text-slate-900 dark:text-white">REP-1385</strong>) to view live technician diagnostic stages, intake photos, assigned repair shop, and verified warranty bills.
+          <p className="text-xs sm:text-sm text-[#071B2B]/70 dark:text-[#B9E4E8]/75 max-w-2xl mx-auto leading-relaxed animate-font-reveal-delay-1">
+            Enter your repair Ticket ID (e.g. <strong className="font-mono text-[#071B2B] dark:text-[#EEEEEE]">REP-1385</strong>) to view live technician diagnostic stages, intake photos, assigned repair shop, and verified warranty bills.
           </p>
         </div>
 
         {/* Wide Search Input Box */}
         <form
           onSubmit={handleTrackSubmit}
-          className="w-full max-w-5xl mx-auto bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 p-2.5 sm:p-3.5 rounded-3xl flex flex-col sm:flex-row gap-2.5 sm:gap-3 shadow-lg dark:shadow-2xl backdrop-blur-xl animate-font-reveal-delay-2"
+          className="w-full max-w-5xl mx-auto bg-white/95 dark:bg-[#0b2438]/95 border border-[#071B2B]/10 dark:border-[#167D8D]/40 p-2.5 sm:p-3.5 rounded-3xl flex flex-col sm:flex-row gap-2.5 sm:gap-3 shadow-lg dark:shadow-2xl backdrop-blur-xl animate-font-reveal-delay-2"
         >
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#167D8D] dark:text-[#B9E4E8] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={ticketInput}
               onChange={(e) => setTicketInput(e.target.value)}
               placeholder="Enter Ticket ID (e.g. REP-1385)"
               aria-label="Repair Ticket ID"
-              className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700/80 rounded-2xl text-xs sm:text-sm font-bold text-slate-900 dark:text-white uppercase focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 font-mono tracking-wider shadow-inner placeholder:text-slate-400 dark:placeholder:text-slate-600"
+              className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-[#EEEEEE]/70 dark:bg-[#071B2B] border border-[#071B2B]/15 dark:border-[#167D8D]/40 rounded-2xl text-xs sm:text-sm font-bold text-[#071B2B] dark:text-[#EEEEEE] uppercase focus:outline-none focus:border-[#167D8D] focus:ring-2 focus:ring-[#167D8D]/25 font-mono tracking-wider shadow-inner placeholder:text-[#071B2B]/40 dark:placeholder:text-[#B9E4E8]/40"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full sm:w-auto px-7 py-3 sm:py-3.5 bg-blue-600 hover:bg-blue-500 text-white rounded-2xl text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25 transition shrink-0 transform active:scale-95"
+            className="w-full sm:w-auto px-7 py-3 sm:py-3.5 bg-[#167D8D] hover:bg-[#126876] text-[#EEEEEE] rounded-2xl text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-lg shadow-[#167D8D]/25 transition shrink-0 transform active:scale-95"
           >
             <Search className="w-4 h-4" />
             <span>{loading ? 'Searching...' : 'Track Ticket'}</span>

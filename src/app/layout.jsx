@@ -39,7 +39,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-200">
+      <body className="bg-[#EEEEEE] dark:bg-[#071B2B] text-[#071B2B] dark:text-[#EEEEEE] antialiased min-h-screen flex flex-col transition-colors duration-200">
         <Providers>
           {children}
         </Providers>
