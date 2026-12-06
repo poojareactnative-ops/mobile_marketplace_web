@@ -64,14 +64,14 @@ export default function AdminPayCommissionModal({ isOpen, onClose, commission, o
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-md w-full p-4 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95">
-        <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
+    <div className="fixed inset-0 z-50 bg-[#071B2B]/60 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-white dark:bg-[#0b2438] border border-[#167D8D]/20 dark:border-[#167D8D]/35 rounded-3xl max-w-md w-full p-4 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95">
+        <div className="flex justify-between items-center border-b border-[#167D8D]/20 dark:border-[#167D8D]/30 pb-3">
           <div>
-            <h3 className="text-base font-extrabold text-slate-950 dark:text-white">Settle 2% Referral Commission</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono">Ticket: {commission.ticket_id}</p>
+            <h3 className="text-base font-extrabold text-[#071B2B] dark:text-white">Settle 2% Referral Commission</h3>
+            <p className="text-xs text-[#071B2B]/60 dark:text-[#B9E4E8]/75 mt-0.5 font-mono">Ticket: {commission.ticket_id}</p>
           </div>
-          <button onClick={onClose} className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-xl font-bold">&times;</button>
+          <button onClick={onClose} className="text-[#071B2B]/60 hover:text-[#071B2B] dark:text-[#B9E4E8]/75 dark:hover:text-white text-xl font-bold">&times;</button>
         </div>
 
         {error && (
@@ -82,13 +82,13 @@ export default function AdminPayCommissionModal({ isOpen, onClose, commission, o
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="bg-slate-50 dark:bg-slate-950 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 text-center">
-            <div className="text-xs text-slate-500 dark:text-slate-400">Owed 2% Commission</div>
-            <div className="text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-1">₹{commission.commission_amount}</div>
-            <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-              Beneficiary: <strong className="text-slate-950 dark:text-white">{commission.seller_name || 'Partner Seller'}</strong>
+          <div className="bg-[#EEEEEE] dark:bg-[#071B2B] p-4 rounded-2xl border border-[#167D8D]/20 dark:border-[#167D8D]/30 text-center">
+            <div className="text-xs text-[#071B2B]/60 dark:text-[#B9E4E8]/75">Owed 2% Commission</div>
+            <div className="text-3xl font-black text-[#167D8D] dark:text-[#B9E4E8] mt-1">₹{commission.commission_amount}</div>
+            <div className="text-xs text-[#071B2B]/70 dark:text-[#B9E4E8]/75 mt-1">
+              Beneficiary: <strong className="text-[#071B2B] dark:text-white">{commission.seller_name || 'Partner Seller'}</strong>
             </div>
-            <div className="text-[11px] text-slate-500 mt-1">
+            <div className="text-[11px] text-[#071B2B]/60 mt-1">
               Final repair bill was: ₹{commission.final_repair_amount}
             </div>
           </div>
@@ -96,12 +96,12 @@ export default function AdminPayCommissionModal({ isOpen, onClose, commission, o
           {/* UPI ID verification */}
           <div className="space-y-1">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                <Smartphone className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <label className="text-xs font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/85 flex items-center gap-1.5">
+                <Smartphone className="w-3.5 h-3.5 text-[#167D8D] dark:text-[#B9E4E8]" />
                 Seller UPI ID
               </label>
               {upiId && upiTouched && upiValidation.isValid && (
-                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                <span className="text-[10px] text-[#167D8D] dark:text-[#B9E4E8] font-bold flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" />
                   Valid Format
                 </span>
@@ -115,12 +115,12 @@ export default function AdminPayCommissionModal({ isOpen, onClose, commission, o
                 setUpiTouched(true);
               }}
               placeholder="e.g. 9876543210@paytm or seller@okaxis"
-              className={`w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border rounded-xl text-xs text-slate-900 dark:text-white font-mono focus:outline-none transition ${
+              className={`w-full px-3 py-2 bg-[#EEEEEE] dark:bg-[#071B2B] border rounded-xl text-xs text-[#071B2B] dark:text-white font-mono focus:outline-none transition ${
                 upiId && upiTouched && !upiValidation.isValid
                   ? 'border-rose-500 focus:border-rose-400'
                   : upiId && upiValidation.isValid
-                  ? 'border-emerald-500/80 focus:border-emerald-400'
-                  : 'border-slate-200 dark:border-slate-700 focus:border-emerald-500'
+                  ? 'border-[#167D8D]/80 focus:border-[#B9E4E8]'
+                  : 'border-[#167D8D]/20 dark:border-[#167D8D]/35 focus:border-[#167D8D]'
               }`}
             />
             {upiId && upiTouched && !upiValidation.isValid && (
@@ -130,13 +130,13 @@ export default function AdminPayCommissionModal({ isOpen, onClose, commission, o
             )}
             {/* Quick Handle Chips */}
             <div className="flex items-center gap-1 flex-wrap pt-0.5">
-              <span className="text-[10px] text-slate-500 mr-1">Handle:</span>
+              <span className="text-[10px] text-[#071B2B]/60 mr-1">Handle:</span>
               {POPULAR_UPI_HANDLES.slice(0, 4).map((handle) => (
                 <button
                   key={handle}
                   type="button"
                   onClick={() => handleHandleClick(handle)}
-                  className="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono transition"
+                  className="text-[9px] px-1.5 py-0.5 rounded bg-[#EEEEEE] hover:bg-[#B9E4E8]/50 dark:bg-[#0d2a42] dark:hover:bg-[#167D8D]/30 text-[#071B2B]/80 dark:text-[#EEEEEE]/85 font-mono transition"
                 >
                   {handle}
                 </button>
@@ -146,11 +146,11 @@ export default function AdminPayCommissionModal({ isOpen, onClose, commission, o
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Settlement Reference / UTR</label>
+              <label className="text-xs font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/85">Settlement Reference / UTR</label>
               <button
                 type="button"
                 onClick={handleAutoGenerateRef}
-                className="text-[10px] text-amber-600 dark:text-amber-400 hover:text-amber-500 dark:hover:text-amber-300 flex items-center gap-1 font-semibold"
+                className="text-[10px] text-[#167D8D] dark:text-[#B9E4E8] hover:text-[#167D8D] dark:hover:text-[#EEEEEE] flex items-center gap-1 font-semibold"
               >
                 <Sparkles className="w-3 h-3" />
                 Auto-generate
@@ -161,23 +161,23 @@ export default function AdminPayCommissionModal({ isOpen, onClose, commission, o
               value={paymentRef}
               onChange={(e) => setPaymentRef(e.target.value)}
               placeholder="e.g. UPI-9876543210 (or click Auto-generate)"
-              className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+              className="w-full px-3 py-2 bg-[#EEEEEE] dark:bg-[#071B2B] border border-[#167D8D]/20 dark:border-[#167D8D]/35 rounded-xl text-xs text-[#071B2B] dark:text-white font-mono focus:outline-none focus:border-[#167D8D]"
             />
           </div>
 
-          <div className="flex justify-end space-x-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex justify-end space-x-2 pt-2 border-t border-[#167D8D]/20 dark:border-[#167D8D]/30">
             <button
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="px-4 py-2 rounded-xl text-xs font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/85 hover:bg-[#EEEEEE] dark:hover:bg-[#0d2a42]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading || (upiId ? !upiValidation.isValid : false)}
-              className="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg flex items-center space-x-1.5 disabled:opacity-50"
+              className="px-5 py-2 rounded-xl text-xs font-bold bg-[#167D8D] hover:bg-[#126876] text-white shadow-lg flex items-center space-x-1.5 disabled:opacity-50"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>{loading ? 'Recording...' : 'Record Payment As Paid'}</span>

@@ -124,7 +124,7 @@ function PartnerAvatarArt({ variant = 0 }) {
 
   return (
     <div
-      className={`relative w-full aspect-square rounded-2xl bg-gradient-to-br ${palette.stageBg} overflow-hidden border border-slate-200/70 dark:border-white/10 shadow-inner flex items-end justify-center`}
+      className={`relative w-full aspect-square rounded-2xl bg-gradient-to-br ${palette.stageBg} overflow-hidden border border-[#167D8D]/20 dark:border-[#B9E4E8]/15 shadow-inner flex items-end justify-center`}
     >
       {/* Soft Studio Rim Light */}
       <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full bg-white/45 dark:bg-white/10 blur-2xl pointer-events-none" />
@@ -268,13 +268,13 @@ function MatrixQrBadge() {
     1,1,1,0,1,1,1,0,1,
   ];
   return (
-    <div className="p-1.5 rounded-lg bg-white/95 dark:bg-slate-950 border border-slate-300/70 dark:border-white/15 shadow-sm shrink-0">
+    <div className="p-1.5 rounded-lg bg-white/95 dark:bg-[#071B2B] border border-[#167D8D]/30 shadow-sm shrink-0">
       <div className="grid grid-cols-9 gap-[1.5px] w-11 h-11">
         {cells.map((filled, idx) => (
           <span
             key={idx}
             className={`rounded-[1px] ${
-              filled ? 'bg-slate-900 dark:bg-white' : 'bg-transparent'
+              filled ? 'bg-[#071B2B] dark:bg-[#EEEEEE]' : 'bg-transparent'
             }`}
           />
         ))}
@@ -380,12 +380,12 @@ export default function PromotedWorkshopsSection() {
             {[1, 2, 3, 4].map((n) => (
               <div
                 key={n}
-                className="rounded-3xl bg-white dark:bg-slate-900 p-5 border border-slate-200 dark:border-slate-800 animate-pulse space-y-4 h-[380px]"
+                className="rounded-3xl bg-white dark:bg-[#0b2438] p-5 border border-[#167D8D]/20 animate-pulse space-y-4 h-[380px]"
               >
-                <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-1/3" />
-                <div className="aspect-square bg-slate-200/80 dark:bg-slate-800/70 rounded-2xl" />
-                <div className="h-5 bg-slate-200 dark:bg-slate-800 rounded w-2/3" />
-                <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-1/2" />
+                <div className="h-3 bg-[#B9E4E8]/50 dark:bg-[#167D8D]/25 rounded w-1/3" />
+                <div className="aspect-square bg-[#EEEEEE] dark:bg-[#071B2B] rounded-2xl" />
+                <div className="h-5 bg-[#B9E4E8]/50 dark:bg-[#167D8D]/25 rounded w-2/3" />
+                <div className="h-3 bg-[#B9E4E8]/40 dark:bg-[#167D8D]/20 rounded w-1/2" />
               </div>
             ))}
           </div>
@@ -406,7 +406,7 @@ export default function PromotedWorkshopsSection() {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.75"
-                  className="text-slate-300 dark:text-slate-700"
+                  className="text-[#167D8D]/35 dark:text-[#B9E4E8]/25"
                 />
               </svg>
             </div>
@@ -425,14 +425,14 @@ export default function PromotedWorkshopsSection() {
                     label: 'Instagram',
                     url: w.socialLinks?.instagram,
                     badge:
-                      'bg-pink-500/10 text-pink-700 dark:text-pink-300 border-pink-500/25 hover:bg-pink-500/20',
+                      'bg-[#167D8D]/10 text-[#167D8D] dark:text-[#B9E4E8] border-[#167D8D]/25 hover:bg-[#167D8D]/20',
                   },
                   {
                     key: 'facebook',
                     label: 'Facebook',
                     url: w.socialLinks?.facebook,
                     badge:
-                      'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25 hover:bg-blue-500/20',
+                      'bg-[#167D8D]/10 text-[#167D8D] dark:text-[#B9E4E8] border-[#167D8D]/25 hover:bg-[#167D8D]/20',
                   },
                   {
                     key: 'youtube',
@@ -446,7 +446,7 @@ export default function PromotedWorkshopsSection() {
                     label: 'Website',
                     url: w.socialLinks?.website,
                     badge:
-                      'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25 hover:bg-amber-500/20',
+                      'bg-[#B9E4E8]/45 dark:bg-[#167D8D]/20 text-[#071B2B] dark:text-[#B9E4E8] border-[#167D8D]/25 hover:bg-[#167D8D]/25',
                   },
                 ].filter((item) => Boolean(item.url));
 
@@ -459,9 +459,9 @@ export default function PromotedWorkshopsSection() {
                   >
                     {/* Lanyard Clip & Drop Cord */}
                     <div className="flex flex-col items-center pointer-events-none select-none">
-                      <span className="hidden lg:block w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600 border border-slate-400/70 dark:border-slate-500 shadow-sm" />
+                      <span className="hidden lg:block w-2.5 h-2.5 rounded-full bg-[#B9E4E8] dark:bg-[#167D8D] border border-[#167D8D]/60 dark:border-[#B9E4E8]/50 shadow-sm" />
                       <span
-                        className={`w-[2px] ${preset.cordHeight} bg-gradient-to-b from-slate-300 via-slate-300/80 to-slate-400 dark:from-slate-600 dark:via-slate-700 dark:to-slate-600`}
+                        className={`w-[2px] ${preset.cordHeight} bg-gradient-to-b from-[#167D8D]/40 via-[#167D8D]/60 to-[#071B2B]/50 dark:from-[#B9E4E8]/40 dark:via-[#167D8D]/60 dark:to-[#B9E4E8]/40`}
                       />
                     </div>
 
@@ -488,21 +488,21 @@ export default function PromotedWorkshopsSection() {
                         }`}
                       >
                         {/* ================= FRONT FACE ================= */}
-                        <div className="absolute inset-0 backface-hidden rounded-[26px] bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-[0_20px_45px_-18px_rgba(15,23,42,0.18)] dark:shadow-[0_24px_50px_-18px_rgba(0,0,0,0.75)] p-4 flex flex-col justify-between overflow-hidden">
+                        <div className="absolute inset-0 backface-hidden rounded-[26px] bg-white dark:bg-[#0b2438] border border-[#167D8D]/25 dark:border-[#167D8D]/40 shadow-[0_20px_45px_-18px_rgba(7,27,43,0.18)] dark:shadow-[0_24px_50px_-18px_rgba(0,0,0,0.75)] p-4 flex flex-col justify-between overflow-hidden">
                           {/* Hover Iridescent Foil Sweep */}
-                          <div className="badge-shimmer-sweep pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/45 dark:via-white/10 to-transparent -translate-x-full z-20" />
+                          <div className="badge-shimmer-sweep pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/45 dark:via-[#B9E4E8]/15 to-transparent -translate-x-full z-20" />
 
                           {/* Top Grommet Punch Slot */}
-                          <div className="flex items-center justify-between text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 relative z-10">
+                          <div className="flex items-center justify-between text-[9px] font-mono font-bold uppercase tracking-widest text-[#071B2B]/50 dark:text-[#B9E4E8]/60 relative z-10">
                             <span className="truncate">CERTIFIED &bull; LAB</span>
-                            <div className="w-6 h-2.5 rounded-full bg-slate-100 dark:bg-slate-950 border border-slate-300/80 dark:border-slate-700 shadow-inner shrink-0" />
+                            <div className="w-6 h-2.5 rounded-full bg-[#EEEEEE] dark:bg-[#071B2B] border border-[#167D8D]/30 shadow-inner shrink-0" />
                             <span>#{badgeNum}</span>
                           </div>
 
                           {/* Center Portrait Stage */}
                           <div className="my-2.5 relative z-10">
                             <PartnerAvatarArt variant={idx} />
-                            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black bg-white/90 dark:bg-slate-950/90 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 shadow-sm backdrop-blur-md">
+                            <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black bg-white/95 dark:bg-[#071B2B]/90 text-[#167D8D] dark:text-[#B9E4E8] border border-[#167D8D]/35 shadow-sm backdrop-blur-md">
                               <ShieldCheck className="w-2.5 h-2.5" />
                               <span>{w.isShowcase ? 'Sample' : 'Verified'}</span>
                             </span>
@@ -510,20 +510,20 @@ export default function PromotedWorkshopsSection() {
 
                           {/* Name & Specialty */}
                           <div className="space-y-0.5 px-0.5 relative z-10">
-                            <h3 className="text-lg font-black text-slate-950 dark:text-white tracking-tight truncate">
+                            <h3 className="text-lg font-black text-[#071B2B] dark:text-[#EEEEEE] tracking-tight truncate">
                               {w.shopName}
                             </h3>
-                            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                            <p className="text-[11px] font-medium text-[#071B2B]/65 dark:text-[#B9E4E8]/75 truncate">
                               {w.ownerName} &bull;{' '}
-                              <span className="text-amber-600 dark:text-amber-400 font-semibold">
+                              <span className="text-[#167D8D] dark:text-[#B9E4E8] font-semibold">
                                 {w.promoTitle || 'Certified Repair Hub'}
                               </span>
                             </p>
                           </div>
 
                           {/* Bottom Action Divider */}
-                          <div className="pt-2.5 mt-2 border-t border-slate-100 dark:border-slate-800/90 flex items-center justify-between px-0.5 relative z-10">
-                            <span className="text-[9px] font-mono font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition">
+                          <div className="pt-2.5 mt-2 border-t border-[#071B2B]/10 dark:border-[#B9E4E8]/10 flex items-center justify-between px-0.5 relative z-10">
+                            <span className="text-[9px] font-mono font-black uppercase tracking-widest text-[#071B2B]/60 dark:text-[#B9E4E8]/75 group-hover:text-[#071B2B] dark:group-hover:text-[#EEEEEE] transition">
                               View Profile
                             </span>
                             <span className="w-6 h-6 rounded-full bg-[#071B2B] dark:bg-[#B9E4E8] text-[#EEEEEE] dark:text-[#071B2B] flex items-center justify-center shadow-sm group-hover:scale-110 transition">
@@ -533,16 +533,16 @@ export default function PromotedWorkshopsSection() {
                         </div>
 
                         {/* ================= BACK FACE (IRIDESCENT HOLO) ================= */}
-                        <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-[26px] badge-holo border border-slate-200 dark:border-white/15 shadow-[0_24px_55px_-18px_rgba(15,23,42,0.28)] dark:shadow-[0_24px_55px_-15px_rgba(0,0,0,0.85)] p-4 flex flex-col justify-between overflow-hidden text-slate-900 dark:text-white">
+                        <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-[26px] badge-holo border border-[#167D8D]/30 dark:border-[#B9E4E8]/20 shadow-[0_24px_55px_-18px_rgba(7,27,43,0.28)] dark:shadow-[0_24px_55px_-15px_rgba(0,0,0,0.85)] p-4 flex flex-col justify-between overflow-hidden text-[#071B2B] dark:text-[#EEEEEE]">
                           {/* Subtle Hologram Foil Diagonal Sheen */}
-                          <div className="badge-shimmer-sweep pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/55 dark:via-white/10 to-transparent -translate-x-full z-20" />
+                          <div className="badge-shimmer-sweep pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/55 dark:via-[#B9E4E8]/15 to-transparent -translate-x-full z-20" />
 
                           {/* Top Row */}
                           <div className="space-y-3 relative z-10">
-                            <div className="flex items-center justify-between text-[9px] font-mono font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300">
+                            <div className="flex items-center justify-between text-[9px] font-mono font-bold uppercase tracking-widest text-[#071B2B]/70 dark:text-[#B9E4E8]/85">
                               <span>PROFILE / #{badgeNum}</span>
-                              <div className="w-6 h-2.5 rounded-full bg-white/70 dark:bg-slate-950/70 border border-slate-300/80 dark:border-white/15 shadow-inner" />
-                              <span className="inline-flex items-center gap-1 text-slate-700 dark:text-slate-200">
+                              <div className="w-6 h-2.5 rounded-full bg-white/80 dark:bg-[#071B2B]/80 border border-[#167D8D]/30 shadow-inner" />
+                              <span className="inline-flex items-center gap-1 text-[#071B2B] dark:text-[#EEEEEE]">
                                 <RotateCw className="w-3 h-3" />
                                 <span>Flip</span>
                               </span>
@@ -550,38 +550,38 @@ export default function PromotedWorkshopsSection() {
 
                             {/* Mini Identity Header */}
                             <div className="flex items-center gap-2.5">
-                              <div className="w-9 h-9 rounded-full overflow-hidden border border-white/80 dark:border-white/20 shadow-sm shrink-0">
+                              <div className="w-9 h-9 rounded-full overflow-hidden border border-white/80 dark:border-[#B9E4E8]/30 shadow-sm shrink-0">
                                 <PartnerAvatarArt variant={idx} />
                               </div>
                               <div className="min-w-0">
-                                <div className="text-sm font-black text-slate-950 dark:text-white truncate leading-tight">
+                                <div className="text-sm font-black text-[#071B2B] dark:text-[#EEEEEE] truncate leading-tight">
                                   {w.shopName}
                                 </div>
-                                <div className="text-[10px] font-semibold text-slate-600 dark:text-slate-300 truncate">
+                                <div className="text-[10px] font-semibold text-[#071B2B]/70 dark:text-[#B9E4E8]/85 truncate">
                                   {w.ownerName} &bull; Partner Lab
                                 </div>
                               </div>
                             </div>
 
                             {/* Specialty Description */}
-                            <p className="text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed line-clamp-3 font-medium">
+                            <p className="text-[11px] text-[#071B2B]/80 dark:text-[#EEEEEE]/85 leading-relaxed line-clamp-3 font-medium">
                               {w.promoDescription ||
                                 w.promoTitle ||
                                 'Verified local smartphone repair center offering OEM spare parts & 60-day warranty.'}
                             </p>
 
                             {/* Contact Stack */}
-                            <div className="pt-2 border-t border-slate-900/10 dark:border-white/10 space-y-1.5 text-[10px]">
-                              <div className="font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-[9px]">
+                            <div className="pt-2 border-t border-[#071B2B]/15 dark:border-[#B9E4E8]/15 space-y-1.5 text-[10px]">
+                              <div className="font-mono font-bold uppercase tracking-wider text-[#071B2B]/60 dark:text-[#B9E4E8]/70 text-[9px]">
                                 Direct Contact &amp; Bench
                               </div>
                               {w.phone && (
                                 <a
                                   href={`tel:${w.phone}`}
                                   onClick={(e) => e.stopPropagation()}
-                                  className="flex items-center gap-1.5 text-slate-800 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 font-semibold transition"
+                                  className="flex items-center gap-1.5 text-[#071B2B] dark:text-[#EEEEEE] hover:text-[#167D8D] dark:hover:text-[#B9E4E8] font-semibold transition"
                                 >
-                                  <Phone className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                                  <Phone className="w-3 h-3 text-[#167D8D] dark:text-[#B9E4E8] shrink-0" />
                                   <span className="font-mono truncate">{w.phone}</span>
                                 </a>
                               )}
@@ -589,15 +589,15 @@ export default function PromotedWorkshopsSection() {
                                 <a
                                   href={`mailto:${w.ownerEmail}`}
                                   onClick={(e) => e.stopPropagation()}
-                                  className="flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-400 transition"
+                                  className="flex items-center gap-1.5 text-[#071B2B]/80 dark:text-[#EEEEEE]/85 hover:text-[#167D8D] dark:hover:text-[#B9E4E8] transition"
                                 >
-                                  <Mail className="w-3 h-3 text-blue-600 dark:text-blue-400 shrink-0" />
+                                  <Mail className="w-3 h-3 text-[#167D8D] dark:text-[#B9E4E8] shrink-0" />
                                   <span className="truncate">{w.ownerEmail}</span>
                                 </a>
                               )}
                               {w.address && (
-                                <div className="flex items-start gap-1.5 text-slate-700 dark:text-slate-300">
-                                  <MapPin className="w-3 h-3 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                                <div className="flex items-start gap-1.5 text-[#071B2B]/80 dark:text-[#EEEEEE]/85">
+                                  <MapPin className="w-3 h-3 text-[#167D8D] dark:text-[#B9E4E8] shrink-0 mt-0.5" />
                                   <span className="line-clamp-1">{w.address}</span>
                                 </div>
                               )}
@@ -624,13 +624,13 @@ export default function PromotedWorkshopsSection() {
                           </div>
 
                           {/* Bottom Row: Action CTA + QR Matrix (matching flipped badge reference) */}
-                          <div className="pt-2 border-t border-slate-900/10 dark:border-white/10 flex items-end justify-between gap-2 relative z-10">
+                          <div className="pt-2 border-t border-[#071B2B]/15 dark:border-[#B9E4E8]/15 flex items-end justify-between gap-2 relative z-10">
                             <div className="min-w-0 space-y-1">
                               {w.isShowcase ? (
                                 <Link
                                   href="/register"
                                   onClick={(e) => e.stopPropagation()}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 font-black text-[10px] shadow-sm hover:opacity-90 transition"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#071B2B] dark:bg-[#B9E4E8] text-[#EEEEEE] dark:text-[#071B2B] font-black text-[10px] shadow-sm hover:opacity-90 transition"
                                 >
                                   <span>Claim Spot</span>
                                   <ArrowRight className="w-3 h-3" />
@@ -643,24 +643,24 @@ export default function PromotedWorkshopsSection() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   onClick={(e) => e.stopPropagation()}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-slate-950 font-black text-[10px] shadow-sm transition"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#167D8D] hover:bg-[#071B2B] text-[#EEEEEE] font-black text-[10px] shadow-sm transition"
                                 >
                                   <MessageSquare className="w-3 h-3 fill-current" />
                                   <span>WhatsApp</span>
                                 </a>
                               ) : (
-                                <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                                <span className="text-[10px] font-bold text-[#071B2B]/75 dark:text-[#B9E4E8]">
                                   Verified Workshop
                                 </span>
                               )}
-                              <div className="text-[9px] font-mono text-slate-500 dark:text-slate-400 truncate">
+                              <div className="text-[9px] font-mono text-[#071B2B]/60 dark:text-[#B9E4E8]/70 truncate">
                                 SMARTFIX CERTIFIED
                               </div>
                             </div>
 
                             <div className="flex flex-col items-center gap-0.5 shrink-0">
                               <MatrixQrBadge />
-                              <span className="text-[7px] font-mono font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                              <span className="text-[7px] font-mono font-bold uppercase tracking-widest text-[#071B2B]/60 dark:text-[#B9E4E8]/70">
                                 Scan QR
                               </span>
                             </div>
@@ -676,7 +676,7 @@ export default function PromotedWorkshopsSection() {
         )}
 
         {/* Bottom Caption Bar matching reference micro-typography */}
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-widest text-slate-400 dark:text-slate-500">
+        <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-widest text-[#071B2B]/50 dark:text-[#B9E4E8]/60">
           <span>
             {isShowingShowcase
               ? 'Showcase preview • Promoted workshops appear here automatically'

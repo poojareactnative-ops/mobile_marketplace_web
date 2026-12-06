@@ -9,7 +9,7 @@ export default function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="w-14 sm:w-16 h-7 sm:h-8 rounded-full bg-slate-800 animate-pulse" />
+      <div className="w-14 sm:w-16 h-7 sm:h-8 rounded-full bg-[#167D8D]/30 animate-pulse" />
     );
   }
 

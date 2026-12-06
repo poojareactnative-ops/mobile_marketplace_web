@@ -496,12 +496,12 @@ export default function HeroSection() {
               }}
               className="hidden md:block w-[205px] lg:w-[245px] shrink-0 mb-4 transition-transform duration-75 ease-out will-change-transform origin-bottom-right"
             >
-              <div className="rounded-t-[36px] rounded-b-[24px] bg-slate-900 p-2 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.25)] ring-1 ring-slate-700/70">
-                <div className="rounded-t-[28px] rounded-b-[18px] bg-gradient-to-b from-sky-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 border border-slate-200/70 dark:border-slate-800 overflow-hidden h-[310px] lg:h-[340px] flex flex-col">
+              <div className="rounded-t-[36px] rounded-b-[24px] bg-[#071B2B] p-2 shadow-[0_24px_60px_-15px_rgba(7,27,43,0.3)] ring-1 ring-[#167D8D]/40">
+                <div className="rounded-t-[28px] rounded-b-[18px] bg-gradient-to-b from-[#B9E4E8]/40 via-white to-[#EEEEEE] dark:from-[#0b2438] dark:via-[#0b2438] dark:to-[#071B2B] border border-[#167D8D]/25 overflow-hidden h-[310px] lg:h-[340px] flex flex-col">
                   {/* Status Bar + Dynamic Island */}
-                  <div className="px-4 pt-2.5 pb-1.5 flex items-center justify-between text-[9px] font-bold text-slate-700 dark:text-slate-300">
+                  <div className="px-4 pt-2.5 pb-1.5 flex items-center justify-between text-[9px] font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/80">
                     <span>9:54</span>
-                    <div className="w-16 h-3.5 rounded-full bg-slate-950" />
+                    <div className="w-16 h-3.5 rounded-full bg-[#071B2B]" />
                     <div className="flex items-center gap-1">
                       <Wifi className="w-2.5 h-2.5" />
                       <Battery className="w-3 h-3" />
@@ -510,10 +510,10 @@ export default function HeroSection() {
 
                   {/* Screen Header */}
                   <div className="px-3.5 py-2 flex items-center justify-between">
-                    <span className="w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                    <span className="w-6 h-6 rounded-full bg-white dark:bg-[#0d2a42] border border-[#167D8D]/25 flex items-center justify-center text-[#071B2B] dark:text-[#B9E4E8]">
                       <ChevronLeft className="w-3 h-3" />
                     </span>
-                    <span className="text-[11px] font-extrabold text-slate-900 dark:text-white">
+                    <span className="text-[11px] font-extrabold text-[#071B2B] dark:text-[#EEEEEE]">
                       Repair Journey
                     </span>
                     <span className="w-6" />
@@ -521,34 +521,34 @@ export default function HeroSection() {
 
                   {/* Mode Pills */}
                   <div className="px-3 grid grid-cols-2 gap-1.5 pb-3">
-                    <div className="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-center shadow-sm">
-                      <Clock className="w-3.5 h-3.5 text-amber-500 mx-auto mb-1" />
-                      <div className="text-[9px] font-extrabold text-slate-800 dark:text-white">Timeline</div>
+                    <div className="p-2 rounded-xl bg-white dark:bg-[#0d2a42] border border-[#167D8D]/25 text-center shadow-sm">
+                      <Clock className="w-3.5 h-3.5 text-[#167D8D] dark:text-[#B9E4E8] mx-auto mb-1" />
+                      <div className="text-[9px] font-extrabold text-[#071B2B] dark:text-[#EEEEEE]">Timeline</div>
                     </div>
-                    <div className="p-2 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
-                      <Wrench className="w-3.5 h-3.5 text-sky-500 mx-auto mb-1" />
-                      <div className="text-[9px] font-bold text-slate-600 dark:text-slate-300">Lab Notes</div>
+                    <div className="p-2 rounded-xl bg-white/75 dark:bg-[#0d2a42]/70 border border-[#167D8D]/20 text-center">
+                      <Wrench className="w-3.5 h-3.5 text-[#167D8D] dark:text-[#B9E4E8] mx-auto mb-1" />
+                      <div className="text-[9px] font-bold text-[#071B2B]/75 dark:text-[#B9E4E8]/80">Lab Notes</div>
                     </div>
                   </div>
 
                   {/* Milestone List */}
                   <div className="px-3 space-y-2 flex-1">
-                    <div className="p-2.5 rounded-2xl bg-gradient-to-br from-sky-100/80 to-emerald-50 dark:from-sky-950/60 dark:to-emerald-950/40 border border-sky-200/60 dark:border-sky-800/40 space-y-2">
-                      <div className="flex items-center justify-between text-[9px] font-bold text-emerald-700 dark:text-emerald-400">
+                    <div className="p-2.5 rounded-2xl bg-gradient-to-br from-[#B9E4E8]/60 to-[#EEEEEE] dark:from-[#167D8D]/25 dark:to-[#071B2B]/80 border border-[#167D8D]/30 space-y-2">
+                      <div className="flex items-center justify-between text-[9px] font-bold text-[#167D8D] dark:text-[#B9E4E8]">
                         <span>● 45m Express Bay</span>
                         <span>Ready</span>
                       </div>
-                      <div className="space-y-1.5 text-[9px] text-slate-700 dark:text-slate-300 font-semibold">
+                      <div className="space-y-1.5 text-[9px] text-[#071B2B] dark:text-[#EEEEEE] font-semibold">
                         <div className="flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0" />
+                          <CheckCircle2 className="w-3 h-3 text-[#167D8D] dark:text-[#B9E4E8] shrink-0" />
                           <span>Board &amp; IC Verified</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0" />
+                          <CheckCircle2 className="w-3 h-3 text-[#167D8D] dark:text-[#B9E4E8] shrink-0" />
                           <span>OEM Display Calibrated</span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3 h-3 text-amber-500 shrink-0" />
+                          <CheckCircle2 className="w-3 h-3 text-[#167D8D] dark:text-[#B9E4E8] shrink-0" />
                           <span>60-Day Warranty Issued</span>
                         </div>
                       </div>
@@ -565,13 +565,13 @@ export default function HeroSection() {
               }}
               className="relative z-20 w-full max-w-[300px] sm:max-w-[325px] shrink-0 transition-transform duration-75 ease-out will-change-transform"
             >
-              <div className="rounded-t-[42px] rounded-b-[28px] bg-slate-950 p-2.5 shadow-[0_30px_80px_-15px_rgba(15,23,42,0.32)] dark:shadow-[0_30px_85px_-15px_rgba(0,0,0,0.9)] ring-1 ring-slate-700/80">
-                <div className="rounded-t-[34px] rounded-b-[20px] bg-gradient-to-b from-amber-50/90 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col">
+              <div className="rounded-t-[42px] rounded-b-[28px] bg-[#071B2B] p-2.5 shadow-[0_30px_80px_-15px_rgba(7,27,43,0.35)] dark:shadow-[0_30px_85px_-15px_rgba(0,0,0,0.9)] ring-1 ring-[#167D8D]/50">
+                <div className="rounded-t-[34px] rounded-b-[20px] bg-gradient-to-b from-[#B9E4E8]/50 via-white to-[#EEEEEE] dark:from-[#0b2438] dark:via-[#0b2438] dark:to-[#071B2B] border border-[#167D8D]/25 overflow-hidden flex flex-col">
                   {/* Status Bar + Dynamic Island */}
-                  <div className="px-5 pt-3 pb-2 flex items-center justify-between text-[10px] font-bold text-slate-800 dark:text-slate-200">
+                  <div className="px-5 pt-3 pb-2 flex items-center justify-between text-[10px] font-bold text-[#071B2B] dark:text-[#EEEEEE]">
                     <span>9:54</span>
-                    <div className="w-20 h-4 rounded-full bg-slate-950 flex items-center justify-end px-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80" />
+                    <div className="w-20 h-4 rounded-full bg-[#071B2B] flex items-center justify-end px-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#B9E4E8]" />
                     </div>
                     <div className="flex items-center gap-1">
                       <Wifi className="w-3 h-3" />
@@ -582,10 +582,10 @@ export default function HeroSection() {
                   {/* Screen Welcome Headline (Matching Center Phone in Reference) */}
                   <div className="px-4 pt-2 pb-3 text-center space-y-2.5">
                     <div>
-                      <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      <div className="text-[11px] font-medium text-[#167D8D] dark:text-[#B9E4E8]/80">
                         Ready to Track
                       </div>
-                      <h2 className="text-lg sm:text-xl font-black text-slate-950 dark:text-white tracking-tight leading-tight">
+                      <h2 className="text-lg sm:text-xl font-black text-[#071B2B] dark:text-[#EEEEEE] tracking-tight leading-tight">
                         SmartFix Hub!
                       </h2>
                     </div>
@@ -593,16 +593,16 @@ export default function HeroSection() {
                     {/* Interactive Ticket Search Bar inside Phone Screen */}
                     <form
                       onSubmit={handleTrackSubmit}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700/80 shadow-sm focus-within:border-amber-500 transition"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#071B2B] border border-[#167D8D]/30 shadow-sm focus-within:border-[#167D8D] transition"
                     >
-                      <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <Search className="w-3.5 h-3.5 text-[#167D8D] dark:text-[#B9E4E8] shrink-0" />
                       <input
                         type="text"
                         value={ticketQuery}
                         onChange={(e) => setTicketQuery(e.target.value)}
                         placeholder="Ticket ID: REP-7477..."
                         aria-label="Track repair ticket ID"
-                        className="w-full bg-transparent border-0 text-[11px] font-mono uppercase text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none py-0.5"
+                        className="w-full bg-transparent border-0 text-[11px] font-mono uppercase text-[#071B2B] dark:text-[#EEEEEE] placeholder:text-[#071B2B]/40 dark:placeholder:text-[#B9E4E8]/45 focus:outline-none py-0.5"
                       />
                       <button
                         type="submit"
@@ -617,10 +617,10 @@ export default function HeroSection() {
                   {/* Interactive Hardware Insights Today Stage */}
                   <div className="px-3.5 pb-4 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-black text-slate-800 dark:text-slate-200">
+                      <span className="text-[10px] font-black text-[#071B2B] dark:text-[#EEEEEE]">
                         Lab Gear Today
                       </span>
-                      <div className="flex items-center gap-1 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-full">
+                      <div className="flex items-center gap-1 p-0.5 bg-[#EEEEEE] dark:bg-[#071B2B] rounded-full">
                         <button
                           type="button"
                           onClick={() => {
@@ -628,8 +628,8 @@ export default function HeroSection() {
                             setActiveItemIndex(0);
                           }}
                           className={`px-2 py-0.5 rounded-full text-[9px] font-bold transition ${selectedCategory === 'tools'
-                            ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm'
-                            : 'text-slate-500'
+                            ? 'bg-white dark:bg-[#167D8D] text-[#071B2B] dark:text-[#EEEEEE] shadow-sm'
+                            : 'text-[#071B2B]/60 dark:text-[#B9E4E8]/70'
                             }`}
                         >
                           Tools
@@ -641,8 +641,8 @@ export default function HeroSection() {
                             setActiveItemIndex(0);
                           }}
                           className={`px-2 py-0.5 rounded-full text-[9px] font-bold transition ${selectedCategory === 'accessories'
-                            ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm'
-                            : 'text-slate-500'
+                            ? 'bg-white dark:bg-[#167D8D] text-[#071B2B] dark:text-[#EEEEEE] shadow-sm'
+                            : 'text-[#071B2B]/60 dark:text-[#B9E4E8]/70'
                             }`}
                         >
                           Gear
@@ -651,14 +651,14 @@ export default function HeroSection() {
                     </div>
 
                     {/* Featured Vector Graphic Card */}
-                    <div className="rounded-2xl bg-slate-50/90 dark:bg-slate-950/75 border border-slate-200/80 dark:border-slate-800 p-2.5 text-center space-y-1">
+                    <div className="rounded-2xl bg-[#EEEEEE]/90 dark:bg-[#071B2B]/80 border border-[#167D8D]/20 p-2.5 text-center space-y-1">
                       <div className="w-24 h-24 mx-auto flex items-center justify-center transition-transform duration-300 hover:scale-105">
                         {activeItem.renderGraphic()}
                       </div>
-                      <div className="text-xs font-black text-slate-900 dark:text-white truncate">
+                      <div className="text-xs font-black text-[#071B2B] dark:text-[#EEEEEE] truncate">
                         {activeItem.name}
                       </div>
-                      <div className="text-[9px] text-slate-500 dark:text-slate-400 truncate">
+                      <div className="text-[9px] text-[#071B2B]/65 dark:text-[#B9E4E8]/75 truncate">
                         {activeItem.stats} &bull; {activeItem.warranty}
                       </div>
                     </div>
@@ -673,8 +673,8 @@ export default function HeroSection() {
                             type="button"
                             onClick={() => setActiveItemIndex(idx)}
                             className={`p-1.5 rounded-xl text-center transition flex flex-col items-center justify-center gap-0.5 ${isSelected
-                              ? 'bg-amber-500/15 border border-amber-500/40 text-amber-700 dark:text-amber-300 font-bold shadow-sm'
-                              : 'bg-white dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                              ? 'bg-[#167D8D]/15 dark:bg-[#167D8D]/30 border border-[#167D8D]/50 text-[#167D8D] dark:text-[#B9E4E8] font-bold shadow-sm'
+                              : 'bg-white dark:bg-[#0d2a42]/70 border border-[#167D8D]/20 text-[#071B2B]/70 dark:text-[#B9E4E8]/70 hover:bg-[#B9E4E8]/25 dark:hover:bg-[#167D8D]/20'
                               }`}
                           >
                             <div className="w-5 h-5 shrink-0">{item.renderGraphic()}</div>
@@ -697,12 +697,12 @@ export default function HeroSection() {
               }}
               className="hidden md:block w-[205px] lg:w-[245px] shrink-0 mb-4 transition-transform duration-75 ease-out will-change-transform origin-bottom-left"
             >
-              <div className="rounded-t-[36px] rounded-b-[24px] bg-slate-900 p-2 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.25)] ring-1 ring-slate-700/70">
-                <div className="rounded-t-[28px] rounded-b-[18px] bg-gradient-to-b from-sky-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 border border-slate-200/70 dark:border-slate-800 overflow-hidden h-[310px] lg:h-[340px] flex flex-col">
+              <div className="rounded-t-[36px] rounded-b-[24px] bg-[#071B2B] p-2 shadow-[0_24px_60px_-15px_rgba(7,27,43,0.3)] ring-1 ring-[#167D8D]/40">
+                <div className="rounded-t-[28px] rounded-b-[18px] bg-gradient-to-b from-[#B9E4E8]/40 via-white to-[#EEEEEE] dark:from-[#0b2438] dark:via-[#0b2438] dark:to-[#071B2B] border border-[#167D8D]/25 overflow-hidden h-[310px] lg:h-[340px] flex flex-col">
                   {/* Status Bar + Dynamic Island */}
-                  <div className="px-4 pt-2.5 pb-1.5 flex items-center justify-between text-[9px] font-bold text-slate-700 dark:text-slate-300">
+                  <div className="px-4 pt-2.5 pb-1.5 flex items-center justify-between text-[9px] font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/80">
                     <span>9:54</span>
-                    <div className="w-16 h-3.5 rounded-full bg-slate-950" />
+                    <div className="w-16 h-3.5 rounded-full bg-[#071B2B]" />
                     <div className="flex items-center gap-1">
                       <Wifi className="w-2.5 h-2.5" />
                       <Battery className="w-3 h-3" />
@@ -711,19 +711,19 @@ export default function HeroSection() {
 
                   {/* Mini Search & Filter Chips */}
                   <div className="px-3 pt-2 space-y-2">
-                    <div className="px-2.5 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 text-[9px] text-slate-400">
+                    <div className="px-2.5 py-1.5 rounded-full bg-white dark:bg-[#071B2B] border border-[#167D8D]/25 flex items-center gap-1.5 text-[9px] text-[#071B2B]/55 dark:text-[#B9E4E8]/70">
                       <Search className="w-3 h-3" />
                       <span className="truncate">Find repair labs...</span>
                     </div>
 
                     <div className="flex items-center gap-1 overflow-hidden">
-                      <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[8px] font-black shrink-0">
+                      <span className="px-2 py-0.5 rounded-full bg-[#167D8D] text-[#EEEEEE] text-[8px] font-black shrink-0">
                         Verified
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[8px] font-bold shrink-0">
+                      <span className="px-2 py-0.5 rounded-full bg-white dark:bg-[#0d2a42] border border-[#167D8D]/25 text-[#071B2B]/75 dark:text-[#B9E4E8] text-[8px] font-bold shrink-0">
                         OEM Parts
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[8px] font-bold shrink-0">
+                      <span className="px-2 py-0.5 rounded-full bg-white dark:bg-[#0d2a42] border border-[#167D8D]/25 text-[#071B2B]/75 dark:text-[#B9E4E8] text-[8px] font-bold shrink-0">
                         60D Plan
                       </span>
                     </div>
@@ -731,23 +731,23 @@ export default function HeroSection() {
 
                   {/* Nearby Lab Preview Card */}
                   <div className="p-3 flex-1 flex flex-col justify-between">
-                    <div className="rounded-2xl bg-gradient-to-br from-sky-100/90 via-indigo-50 to-amber-50 dark:from-slate-800 dark:via-slate-850 dark:to-slate-900 border border-sky-200/70 dark:border-slate-700 p-3 flex-1 flex flex-col justify-between">
+                    <div className="rounded-2xl bg-gradient-to-br from-[#B9E4E8]/70 via-[#EEEEEE] to-white dark:from-[#0d2a42] dark:via-[#167D8D]/25 dark:to-[#071B2B] border border-[#167D8D]/30 p-3 flex-1 flex flex-col justify-between">
                       <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-950 text-[8px] font-bold text-slate-700 dark:text-slate-300 shadow-sm">
-                          <MapPin className="w-2.5 h-2.5 text-amber-500" />
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 dark:bg-[#071B2B] text-[8px] font-bold text-[#071B2B] dark:text-[#EEEEEE] shadow-sm">
+                          <MapPin className="w-2.5 h-2.5 text-[#167D8D] dark:text-[#B9E4E8]" />
                           <span>0.8 km</span>
                         </span>
-                        <span className="inline-flex items-center gap-0.5 text-[9px] font-black text-amber-600 dark:text-amber-400">
+                        <span className="inline-flex items-center gap-0.5 text-[9px] font-black text-[#167D8D] dark:text-[#B9E4E8]">
                           <Star className="w-2.5 h-2.5 fill-current" />
                           <span>5.0</span>
                         </span>
                       </div>
 
                       <div className="space-y-1">
-                        <div className="text-[11px] font-black text-slate-900 dark:text-white">
+                        <div className="text-[11px] font-black text-[#071B2B] dark:text-[#EEEEEE]">
                           Apex Micro Lab
                         </div>
-                        <div className="text-[9px] text-slate-600 dark:text-slate-400 leading-snug">
+                        <div className="text-[9px] text-[#071B2B]/70 dark:text-[#B9E4E8]/75 leading-snug">
                           OLED &amp; Board IC Specialists &bull; Direct WhatsApp Booking
                         </div>
                       </div>

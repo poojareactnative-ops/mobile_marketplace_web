@@ -138,9 +138,9 @@ export function FeatureReminderBox({ feature }) {
   return (
     <div className="space-y-2 text-left">
       {reminderSet ? (
-        <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs flex items-center gap-2.5 font-medium shadow-sm">
-          <div className="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+        <div className="p-3.5 rounded-2xl bg-[#B9E4E8]/35 dark:bg-[#167D8D]/20 border border-[#167D8D]/30 text-[#071B2B] dark:text-[#B9E4E8] text-xs flex items-center gap-2.5 font-medium shadow-sm">
+          <div className="w-6 h-6 rounded-full bg-[#167D8D]/20 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#167D8D] dark:text-[#B9E4E8]" />
           </div>
           <span>
             You&apos;re on the list! We&apos;ll notify <strong className="font-bold">{reminderEmail || 'you'}</strong> at launch.
@@ -160,7 +160,7 @@ export function FeatureReminderBox({ feature }) {
               value={reminderEmail}
               onChange={(e) => setReminderEmail(e.target.value)}
               placeholder="Enter email for launch alert"
-              className="flex-1 px-3.5 py-2.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-700/80 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition shadow-inner"
+              className="flex-1 px-3.5 py-2.5 text-xs rounded-xl bg-[#EEEEEE] dark:bg-[#071B2B]/90 border border-[#167D8D]/25 focus:outline-none focus:ring-2 focus:ring-[#167D8D]/30 focus:border-[#167D8D] text-[#071B2B] dark:text-[#EEEEEE] placeholder:text-[#071B2B]/45 dark:placeholder:text-[#B9E4E8]/50 transition shadow-inner"
             />
             <button
               type="submit"
@@ -196,12 +196,12 @@ export default function ComingSoonModal({ feature, onClose }) {
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 dark:bg-black/75 backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#071B2B]/70 dark:bg-[#071B2B]/85 backdrop-blur-sm animate-in fade-in duration-150"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden text-slate-900 dark:text-white animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-md bg-white dark:bg-[#0b2438] border border-[#167D8D]/25 dark:border-[#167D8D]/40 rounded-3xl shadow-2xl overflow-hidden text-[#071B2B] dark:text-[#EEEEEE] animate-in zoom-in-95 duration-200"
       >
         {/* Top Accent Ribbon & Subtle Ambient Corner Glow */}
         <div
@@ -215,7 +215,7 @@ export default function ComingSoonModal({ feature, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 p-1.5 rounded-xl text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="absolute top-4 right-4 p-1.5 rounded-xl text-[#071B2B]/55 dark:text-[#B9E4E8]/70 hover:text-[#071B2B] dark:hover:text-[#EEEEEE] hover:bg-[#EEEEEE] dark:hover:bg-[#071B2B] transition"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
@@ -225,8 +225,8 @@ export default function ComingSoonModal({ feature, onClose }) {
             <div
               className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-lg ${
                 isFault
-                  ? 'bg-gradient-to-tr from-amber-500 to-orange-500 text-slate-950 shadow-amber-500/20'
-                  : 'bg-gradient-to-tr from-purple-600 to-indigo-600 text-white shadow-purple-500/20'
+                  ? 'bg-gradient-to-tr from-[#071B2B] to-[#167D8D] text-[#EEEEEE] shadow-[#167D8D]/25'
+                  : 'bg-gradient-to-tr from-[#167D8D] to-[#B9E4E8] text-[#EEEEEE] shadow-[#167D8D]/25'
               }`}
             >
               <Icon className="w-5 h-5" />
@@ -234,45 +234,37 @@ export default function ComingSoonModal({ feature, onClose }) {
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border ${
-                    isFault
-                      ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25'
-                      : 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/25'
-                  }`}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border bg-[#B9E4E8]/35 dark:bg-[#167D8D]/20 text-[#071B2B] dark:text-[#B9E4E8] border-[#167D8D]/30"
                 >
                   <Clock className="w-2.5 h-2.5" />
                   <span>Coming Soon</span>
                 </span>
                 {feature.badge && (
-                  <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="text-[10px] font-semibold text-[#071B2B]/60 dark:text-[#B9E4E8]/70">
                     &bull; {feature.badge}
                   </span>
                 )}
               </div>
-              <h3 className="text-lg font-black tracking-tight text-slate-950 dark:text-white leading-snug">
+              <h3 className="text-lg font-black tracking-tight text-[#071B2B] dark:text-[#EEEEEE] leading-snug">
                 {feature.title}
               </h3>
             </div>
           </div>
 
-          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-xs text-[#071B2B]/70 dark:text-[#EEEEEE]/80 leading-relaxed">
             {feature.description}
           </p>
 
           {Array.isArray(feature.highlights) && feature.highlights.length > 0 && (
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-2">
-              <div className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                <Sparkles className={`w-3 h-3 ${isFault ? 'text-amber-500' : 'text-purple-500'}`} />
+            <div className="p-3.5 rounded-2xl bg-[#EEEEEE] dark:bg-[#071B2B]/80 border border-[#167D8D]/20 space-y-2">
+              <div className="text-[10px] font-black uppercase tracking-wider text-[#071B2B]/60 dark:text-[#B9E4E8]/75 flex items-center gap-1.5">
+                <Sparkles className="w-3 h-3 text-[#167D8D] dark:text-[#B9E4E8]" />
                 <span>What&apos;s Included at Launch</span>
               </div>
               <ul className="space-y-1.5">
                 {feature.highlights.map((item, idx) => (
-                  <li key={idx} className="text-[11px] text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                    <CheckCircle2
-                      className={`w-3.5 h-3.5 shrink-0 ${
-                        isFault ? 'text-amber-500' : 'text-purple-500'
-                      }`}
-                    />
+                  <li key={idx} className="text-[11px] text-[#071B2B]/80 dark:text-[#EEEEEE]/85 flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-[#167D8D] dark:text-[#B9E4E8]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -282,11 +274,11 @@ export default function ComingSoonModal({ feature, onClose }) {
 
           <FeatureReminderBox feature={feature} />
 
-          <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#071B2B]/10 dark:border-[#B9E4E8]/10">
             <button
               type="button"
               onClick={onClose}
-              className="px-3 py-1.5 text-xs font-semibold rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="px-3 py-1.5 text-xs font-semibold rounded-xl text-[#071B2B]/65 dark:text-[#B9E4E8]/75 hover:text-[#071B2B] dark:hover:text-[#EEEEEE] hover:bg-[#EEEEEE] dark:hover:bg-[#071B2B] transition"
             >
               Close
             </button>
@@ -295,11 +287,7 @@ export default function ComingSoonModal({ feature, onClose }) {
               <Link
                 href={feature.previewUrl}
                 onClick={onClose}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl transition ${
-                  isFault
-                    ? 'text-amber-700 dark:text-amber-400 bg-amber-500/10 hover:bg-amber-500/15'
-                    : 'text-purple-700 dark:text-purple-300 bg-purple-500/10 hover:bg-purple-500/15'
-                }`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold rounded-xl transition text-[#167D8D] dark:text-[#B9E4E8] bg-[#167D8D]/10 hover:bg-[#167D8D]/20"
               >
                 <span>Explore Preview</span>
                 <ArrowRight className="w-3.5 h-3.5" />

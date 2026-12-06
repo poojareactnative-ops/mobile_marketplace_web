@@ -88,34 +88,34 @@ function RegisterForm() {
     return (
       <div className="w-full space-y-5 animate-in fade-in zoom-in-95">
         <div className="text-center space-y-2">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/10 dark:shadow-emerald-950/40">
+          <div className="w-14 h-14 rounded-2xl bg-[#167D8D]/15 dark:bg-[#167D8D]/25 text-[#167D8D] dark:text-[#B9E4E8] border border-[#167D8D]/30 flex items-center justify-center mx-auto shadow-lg shadow-[#167D8D]/15 dark:shadow-[#071B2B]/50">
             <CheckCircle2 className="w-7 h-7" />
           </div>
-          <h3 className="text-xl font-extrabold text-slate-950 dark:text-white">
+          <h3 className="text-xl font-extrabold text-[#071B2B] dark:text-white">
             Workshop Account Submitted!
           </h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 max-w-sm mx-auto leading-relaxed">
+          <p className="text-xs text-[#071B2B]/70 dark:text-[#B9E4E8]/75 max-w-sm mx-auto leading-relaxed">
             Your application is registered. We have prepared an instant WhatsApp alert to dispatch to the Super Admin.
           </p>
         </div>
 
         {/* Application details pill */}
-        <div className="p-4 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
-          <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
+        <div className="p-4 bg-[#EEEEEE] dark:bg-[#071B2B] rounded-2xl border border-[#167D8D]/20 dark:border-[#167D8D]/30 space-y-2 text-xs">
+          <div className="flex items-center justify-between text-[#071B2B]/70 dark:text-[#B9E4E8]/75">
             <span>Workshop Name:</span>
-            <strong className="text-slate-950 dark:text-white font-mono">{registeredSuccess.shopName}</strong>
+            <strong className="text-[#071B2B] dark:text-white font-mono">{registeredSuccess.shopName}</strong>
           </div>
-          <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
+          <div className="flex items-center justify-between text-[#071B2B]/70 dark:text-[#B9E4E8]/75">
             <span>Owner Name:</span>
-            <span className="text-slate-900 dark:text-white font-semibold">{registeredSuccess.name}</span>
+            <span className="text-[#071B2B] dark:text-white font-semibold">{registeredSuccess.name}</span>
           </div>
-          <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
+          <div className="flex items-center justify-between text-[#071B2B]/70 dark:text-[#B9E4E8]/75">
             <span>Contact Email:</span>
-            <span className="text-slate-700 dark:text-slate-300 font-mono">{registeredSuccess.email}</span>
+            <span className="text-[#071B2B]/80 dark:text-[#EEEEEE]/85 font-mono">{registeredSuccess.email}</span>
           </div>
-          <div className="flex items-center justify-between pt-1 border-t border-slate-200 dark:border-slate-800/80">
-            <span className="text-slate-600 dark:text-slate-400">Platform Status:</span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+          <div className="flex items-center justify-between pt-1 border-t border-[#167D8D]/20 dark:border-[#167D8D]/25">
+            <span className="text-[#071B2B]/70 dark:text-[#B9E4E8]/75">Platform Status:</span>
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#167D8D]/15 dark:bg-[#167D8D]/25 text-[#071B2B] dark:text-[#B9E4E8] border border-[#167D8D]/30">
               Awaiting Approval
             </span>
           </div>
@@ -127,7 +127,7 @@ function RegisterForm() {
             href={registeredSuccess.waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#20ba59] text-slate-950 font-black rounded-xl text-xs sm:text-sm shadow-xl shadow-[#25D366]/20 transition flex items-center justify-center gap-2 transform active:scale-95"
+            className="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#20ba59] text-[#071B2B] font-black rounded-xl text-xs sm:text-sm shadow-xl shadow-[#25D366]/20 transition flex items-center justify-center gap-2 transform active:scale-95"
           >
             <MessageSquare className="w-4 h-4 fill-current" />
             <span>Open WhatsApp Alert to Super Admin</span>
@@ -135,14 +135,14 @@ function RegisterForm() {
 
           <Link
             href={redirectTarget || '/dashboard'}
-            className="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 px-4 bg-[#EEEEEE] hover:bg-[#B9E4E8]/50 dark:bg-[#0d2a42] dark:hover:bg-[#167D8D]/30 text-[#071B2B] dark:text-white border border-[#167D8D]/20 dark:border-[#167D8D]/35 font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5"
           >
             <span>Proceed to Pending Approval Workspace</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <p className="text-[11px] text-slate-500 text-center">
+        <p className="text-[11px] text-[#071B2B]/60 text-center">
           Super Admin will verify your repair center. You will receive immediate WhatsApp access updates.
         </p>
       </div>
@@ -161,16 +161,16 @@ function RegisterForm() {
       )}
 
       {/* Customer Notice: Customers do NOT register */}
-      <div className="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 p-3.5 rounded-2xl text-[11px] text-blue-800 dark:text-blue-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm dark:shadow-md">
+      <div className="bg-[#B9E4E8]/30 dark:bg-[#0d2a42]/80 border border-[#167D8D]/25 dark:border-[#167D8D]/45 p-3.5 rounded-2xl text-[11px] text-[#071B2B] dark:text-[#B9E4E8] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm dark:shadow-md">
         <div className="flex items-start gap-2.5">
-          <User className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+          <User className="w-4 h-4 text-[#167D8D] dark:text-[#B9E4E8] shrink-0 mt-0.5" />
           <div className="leading-relaxed">
-            <strong className="text-slate-950 dark:text-white">Looking to track your repair?</strong> Customers do not need to register. You can check your device status instantly using your ticket ID.
+            <strong className="text-[#071B2B] dark:text-white">Looking to track your repair?</strong> Customers do not need to register. You can check your device status instantly using your ticket ID.
           </div>
         </div>
         <Link
           href="/track"
-          className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs shrink-0 flex items-center gap-1 transition shadow"
+          className="px-3 py-1.5 bg-[#071B2B] hover:bg-[#167D8D] text-white font-bold rounded-xl text-xs shrink-0 flex items-center gap-1 transition shadow"
         >
           <span>Track Device</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -178,56 +178,56 @@ function RegisterForm() {
       </div>
 
       {/* Accessory Store Partner Notice */}
-      <div className="bg-slate-50 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800/80 p-3.5 rounded-2xl text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-3">
-        <Store className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+      <div className="bg-[#EEEEEE] dark:bg-[#071B2B]/90 border border-[#167D8D]/20 dark:border-[#167D8D]/25 p-3.5 rounded-2xl text-[11px] text-[#071B2B]/70 dark:text-[#B9E4E8]/75 flex items-start gap-3">
+        <Store className="w-4 h-4 text-[#167D8D] dark:text-[#B9E4E8] shrink-0 mt-0.5" />
         <div className="leading-relaxed">
-          <strong className="text-slate-900 dark:text-slate-200">Mobile Accessory Store Partner?</strong> Sellers are onboarded directly by their affiliated Repair Shop Admin to preserve 2% referral commissions.
+          <strong className="text-[#071B2B] dark:text-[#EEEEEE]">Mobile Accessory Store Partner?</strong> Sellers are onboarded directly by their affiliated Repair Shop Admin to preserve 2% referral commissions.
         </div>
       </div>
 
       {/* Registration Input Form */}
       <form onSubmit={handleRegister} className="space-y-4 pt-1">
         <div className="flex items-center justify-between">
-          <label className="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
+          <label className="block text-xs font-black uppercase tracking-wider text-[#071B2B]/80 dark:text-[#EEEEEE]/85">
             Repair Shop Admin Registration
           </label>
-          <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+          <span className="text-[10px] font-bold text-[#071B2B] dark:text-[#B9E4E8] bg-[#167D8D]/10 border border-[#167D8D]/20 px-2 py-0.5 rounded-full">
             Workshop Hub
           </span>
         </div>
 
         {/* Repair Shop Name */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-            Repair Shop / Center Name <span className="text-amber-600 dark:text-amber-400">*</span>
+          <label className="block text-xs font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/85 mb-1.5">
+            Repair Shop / Center Name <span className="text-[#167D8D] dark:text-[#B9E4E8]">*</span>
           </label>
           <div className="relative">
-            <Building className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
+            <Building className="w-4 h-4 absolute left-3.5 top-3 text-[#071B2B]/45 dark:text-[#B9E4E8]/60" />
             <input
               type="text"
               required
               value={form.shopName}
               onChange={(e) => setForm({ ...form, shopName: e.target.value })}
               placeholder="e.g. Apex Mobile Care &amp; Repair Hub"
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 font-medium transition shadow-inner"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#EEEEEE] dark:bg-[#071B2B]/90 border border-[#167D8D]/30 dark:border-[#167D8D]/30 rounded-xl text-xs text-[#071B2B] dark:text-white placeholder-[#071B2B]/45 dark:placeholder-[#B9E4E8]/50 focus:outline-none focus:border-[#167D8D] focus:ring-2 focus:ring-[#167D8D]/25 font-medium transition shadow-inner"
             />
           </div>
         </div>
 
         {/* Full Name */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-            Workshop Owner Full Name <span className="text-amber-600 dark:text-amber-400">*</span>
+          <label className="block text-xs font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/85 mb-1.5">
+            Workshop Owner Full Name <span className="text-[#167D8D] dark:text-[#B9E4E8]">*</span>
           </label>
           <div className="relative">
-            <User className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
+            <User className="w-4 h-4 absolute left-3.5 top-3 text-[#071B2B]/45 dark:text-[#B9E4E8]/60" />
             <input
               type="text"
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="e.g. Rahul Verma"
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 font-medium transition shadow-inner"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#EEEEEE] dark:bg-[#071B2B]/90 border border-[#167D8D]/30 dark:border-[#167D8D]/30 rounded-xl text-xs text-[#071B2B] dark:text-white placeholder-[#071B2B]/45 dark:placeholder-[#B9E4E8]/50 focus:outline-none focus:border-[#167D8D] focus:ring-2 focus:ring-[#167D8D]/25 font-medium transition shadow-inner"
             />
           </div>
         </div>
@@ -235,30 +235,30 @@ function RegisterForm() {
         {/* Email & Phone Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
+            <label className="block text-xs font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/85 mb-1.5">Email Address</label>
             <div className="relative">
-              <Mail className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
+              <Mail className="w-4 h-4 absolute left-3.5 top-3 text-[#071B2B]/45 dark:text-[#B9E4E8]/60" />
               <input
                 type="email"
                 required
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="name@email.com"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 font-medium transition shadow-inner"
+                className="w-full pl-10 pr-4 py-2.5 bg-[#EEEEEE] dark:bg-[#071B2B]/90 border border-[#167D8D]/30 dark:border-[#167D8D]/30 rounded-xl text-xs text-[#071B2B] dark:text-white placeholder-[#071B2B]/45 dark:placeholder-[#B9E4E8]/50 focus:outline-none focus:border-[#167D8D] focus:ring-2 focus:ring-[#167D8D]/25 font-medium transition shadow-inner"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Phone Number</label>
+            <label className="block text-xs font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/85 mb-1.5">Phone Number</label>
             <div className="relative">
-              <Phone className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
+              <Phone className="w-4 h-4 absolute left-3.5 top-3 text-[#071B2B]/45 dark:text-[#B9E4E8]/60" />
               <input
                 type="tel"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 placeholder="9876543210"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 font-medium transition shadow-inner"
+                className="w-full pl-10 pr-4 py-2.5 bg-[#EEEEEE] dark:bg-[#071B2B]/90 border border-[#167D8D]/30 dark:border-[#167D8D]/30 rounded-xl text-xs text-[#071B2B] dark:text-white placeholder-[#071B2B]/45 dark:placeholder-[#B9E4E8]/50 focus:outline-none focus:border-[#167D8D] focus:ring-2 focus:ring-[#167D8D]/25 font-medium transition shadow-inner"
               />
             </div>
           </div>
@@ -266,9 +266,9 @@ function RegisterForm() {
 
         {/* Password with Eye Toggle */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Create Secure Password</label>
+          <label className="block text-xs font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/85 mb-1.5">Create Secure Password</label>
           <div className="relative">
-            <Lock className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
+            <Lock className="w-4 h-4 absolute left-3.5 top-3 text-[#071B2B]/45 dark:text-[#B9E4E8]/60" />
             <input
               type={showPassword ? 'text' : 'password'}
               required
@@ -276,12 +276,12 @@ function RegisterForm() {
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               placeholder="Minimum 6 characters"
-              className="w-full pl-10 pr-10 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 font-medium transition shadow-inner"
+              className="w-full pl-10 pr-10 py-2.5 bg-[#EEEEEE] dark:bg-[#071B2B]/90 border border-[#167D8D]/30 dark:border-[#167D8D]/30 rounded-xl text-xs text-[#071B2B] dark:text-white placeholder-[#071B2B]/45 dark:placeholder-[#B9E4E8]/50 focus:outline-none focus:border-[#167D8D] focus:ring-2 focus:ring-[#167D8D]/25 font-medium transition shadow-inner"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3.5 top-2.5 text-slate-400 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition"
+              className="absolute right-3.5 top-2.5 text-[#071B2B]/45 dark:text-[#B9E4E8]/60 hover:text-[#071B2B] dark:hover:text-white transition"
               title={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -293,7 +293,7 @@ function RegisterForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full py-3 mt-4 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black rounded-xl text-xs shadow-xl shadow-amber-500/20 transition flex items-center justify-center space-x-2 transform hover:-translate-y-0.5 disabled:opacity-60"
+          className="w-full py-3 mt-4 bg-gradient-to-r from-[#167D8D] via-[#167D8D] to-[#071B2B] hover:from-[#071B2B] hover:to-[#167D8D] text-[#EEEEEE] font-black rounded-xl text-xs shadow-xl shadow-[#167D8D]/20 transition flex items-center justify-center space-x-2 transform hover:-translate-y-0.5 disabled:opacity-60"
         >
           <span>{submitting ? 'Registering Workshop...' : 'Register Workshop Admin'}</span>
           <ArrowRight className="w-4 h-4" />
@@ -301,7 +301,7 @@ function RegisterForm() {
       </form>
 
       {/* Footer Link to Login */}
-      <div className="pt-4 text-center text-xs text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800">
+      <div className="pt-4 text-center text-xs text-[#071B2B]/70 dark:text-[#B9E4E8]/75 border-t border-[#167D8D]/20 dark:border-[#167D8D]/30">
         Already have an active account?{' '}
         <Link 
           href={`/login${redirectTarget !== '/dashboard' ? `?redirect=${encodeURIComponent(redirectTarget)}` : ''}`} 
@@ -334,7 +334,7 @@ export default function RegisterPage() {
               <span>Back to Home</span>
             </Link>
             <div className="hidden sm:flex items-center gap-2 pl-4 border-l border-[#167D8D]/20 dark:border-[#B9E4E8]/15">
-              <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#071B2B] to-[#167D8D] dark:from-[#167D8D] dark:to-[#B9E4E8] flex items-center justify-center text-[#EEEEEE] dark:text-[#071B2B] shadow-sm">
+              <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#071B2B] to-[#167D8D] dark:from-[#167D8D] dark:to-[#B9E4E8] flex items-center justify-center text-[#EEEEEE] dark:text-[#EEEEEE] shadow-sm">
                 <Wrench className="w-3.5 h-3.5" />
               </div>
               <span className="font-black text-sm tracking-tight text-[#071B2B] dark:text-[#EEEEEE]">
@@ -343,8 +343,8 @@ export default function RegisterPage() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center space-x-2 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
+            <div className="hidden sm:flex items-center space-x-2 text-[11px] text-[#071B2B]/60 dark:text-[#B9E4E8]/75 font-medium">
+              <span className="w-2 h-2 rounded-full bg-[#167D8D] dark:bg-[#B9E4E8] animate-pulse"></span>
               <span>Supabase Live Database</span>
             </div>
             <ThemeToggle />
@@ -383,38 +383,38 @@ export default function RegisterPage() {
                   <Wrench className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Full Repair Shop Workbench</h4>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Manage technician work orders, update device diagnostic states, and generate transparent bills.</p>
+                  <h4 className="text-xs font-bold text-[#071B2B] dark:text-white">Full Repair Shop Workbench</h4>
+                  <p className="text-[11px] text-[#071B2B]/60 dark:text-[#B9E4E8]/75 mt-0.5">Manage technician work orders, update device diagnostic states, and generate transparent bills.</p>
                 </div>
               </div>
 
-              <div className="flex items-start space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-sm">
-                <div className="w-7 h-7 rounded-lg bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex items-start space-x-3 bg-white/90 dark:bg-[#0b2438]/75 border border-[#167D8D]/25 dark:border-[#167D8D]/25 p-3.5 rounded-2xl shadow-sm">
+                <div className="w-7 h-7 rounded-lg bg-[#167D8D]/15 dark:bg-[#167D8D]/25 text-[#167D8D] dark:text-[#B9E4E8] flex items-center justify-center shrink-0 mt-0.5">
                   <Store className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Direct Seller Partner Onboarding</h4>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Admins onboard local accessory shops as 2% referral partners with dedicated login credentials.</p>
+                  <h4 className="text-xs font-bold text-[#071B2B] dark:text-white">Direct Seller Partner Onboarding</h4>
+                  <p className="text-[11px] text-[#071B2B]/60 dark:text-[#B9E4E8]/75 mt-0.5">Admins onboard local accessory shops as 2% referral partners with dedicated login credentials.</p>
                 </div>
               </div>
 
-              <div className="flex items-start space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-sm">
-                <div className="w-7 h-7 rounded-lg bg-blue-500/15 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex items-start space-x-3 bg-white/90 dark:bg-[#0b2438]/75 border border-[#167D8D]/25 dark:border-[#167D8D]/25 p-3.5 rounded-2xl shadow-sm">
+                <div className="w-7 h-7 rounded-lg bg-[#167D8D]/15 dark:bg-[#167D8D]/25 text-[#167D8D] dark:text-[#B9E4E8] flex items-center justify-center shrink-0 mt-0.5">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Real-Time Supabase Ledger</h4>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Automated 2% commission splits, public customer ticket tracker, and tamper-proof audit trails.</p>
+                  <h4 className="text-xs font-bold text-[#071B2B] dark:text-white">Real-Time Supabase Ledger</h4>
+                  <p className="text-[11px] text-[#071B2B]/60 dark:text-[#B9E4E8]/75 mt-0.5">Automated 2% commission splits, public customer ticket tracker, and tamper-proof audit trails.</p>
                 </div>
               </div>
             </div>
 
             {/* Testimonial / Trust banner */}
-            <div className="pt-2 flex items-center justify-center lg:justify-start space-x-3 text-xs text-slate-600 dark:text-slate-400">
+            <div className="pt-2 flex items-center justify-center lg:justify-start space-x-3 text-xs text-[#071B2B]/70 dark:text-[#B9E4E8]/75">
               <div className="flex -space-x-2">
-                <div className="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center text-slate-950 font-bold border-2 border-white dark:border-slate-950">A</div>
-                <div className="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-slate-950 font-bold border-2 border-white dark:border-slate-950">S</div>
-                <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-slate-950 font-bold border-2 border-white dark:border-slate-950">C</div>
+                <div className="w-8 h-8 rounded-full bg-[#167D8D] flex items-center justify-center text-[#EEEEEE] font-bold border-2 border-white dark:border-[#071B2B]">A</div>
+                <div className="w-8 h-8 rounded-full bg-[#167D8D] flex items-center justify-center text-[#EEEEEE] font-bold border-2 border-white dark:border-[#071B2B]">S</div>
+                <div className="w-8 h-8 rounded-full bg-[#167D8D] flex items-center justify-center text-[#EEEEEE] font-bold border-2 border-white dark:border-[#071B2B]">C</div>
               </div>
               <span>Trusted by local repair centers &amp; accessory partners</span>
             </div>
@@ -423,17 +423,17 @@ export default function RegisterPage() {
 
           {/* RIGHT COLUMN: REGISTRATION FORM CARD */}
           <div className="lg:col-span-6 w-full max-w-lg mx-auto">
-            <div className="bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 sm:p-9 shadow-xl dark:shadow-2xl backdrop-blur-xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-bl-full pointer-events-none" />
+            <div className="bg-white/95 dark:bg-[#0b2438]/90 border border-[#167D8D]/25 dark:border-[#167D8D]/30 rounded-3xl p-6 sm:p-9 shadow-xl dark:shadow-2xl backdrop-blur-xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#167D8D]/10 rounded-bl-full pointer-events-none" />
 
               <div className="mb-6 space-y-1">
-                <h2 className="text-2xl font-black text-slate-950 dark:text-white">Register Repair Workshop</h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <h2 className="text-2xl font-black text-[#071B2B] dark:text-white">Register Repair Workshop</h2>
+                <p className="text-xs text-[#071B2B]/60 dark:text-[#B9E4E8]/75">
                   Register your repair shop to join the SmartFix partner network
                 </p>
               </div>
 
-              <Suspense fallback={<div className="p-12 text-center text-xs text-slate-500 dark:text-slate-400">Loading registration form...</div>}>
+              <Suspense fallback={<div className="p-12 text-center text-xs text-[#071B2B]/60 dark:text-[#B9E4E8]/75">Loading registration form...</div>}>
                 <RegisterForm />
               </Suspense>
 
@@ -444,7 +444,7 @@ export default function RegisterPage() {
       </main>
 
       {/* Simple Footer */}
-      <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950 py-6 px-4 text-xs text-slate-500 text-center relative z-10 transition-colors duration-200">
+      <footer className="border-t border-[#167D8D]/20 dark:border-[#167D8D]/25 bg-white/80 dark:bg-[#071B2B] py-6 px-4 text-xs text-[#071B2B]/60 text-center relative z-10 transition-colors duration-200">
         SmartFix Hub &bull; Hyperlocal Mobile Repair &amp; 2% Referral Platform &bull; Powered by Next.js &amp; Supabase
       </footer>
 

@@ -63,9 +63,9 @@ function LoginForm() {
     <div className="w-full space-y-6">
 
       {redirectTarget !== '/dashboard' && (
-        <div className="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300 p-3.5 rounded-2xl text-xs flex items-center gap-2.5 animate-in fade-in">
-          <ShieldAlert className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
-          <span>Please sign in to access: <strong className="text-slate-950 dark:text-white font-mono">{redirectTarget}</strong></span>
+        <div className="bg-[#B9E4E8]/30 dark:bg-[#167D8D]/20 border border-[#167D8D]/25 dark:border-[#B9E4E8]/30 text-[#071B2B] dark:text-[#B9E4E8] p-3.5 rounded-2xl text-xs flex items-center gap-2.5 animate-in fade-in">
+          <ShieldAlert className="w-4 h-4 shrink-0 text-[#167D8D] dark:text-[#B9E4E8]" />
+          <span>Please sign in to access: <strong className="text-[#071B2B] dark:text-white font-mono">{redirectTarget}</strong></span>
         </div>
       )}
       {error && (
@@ -78,39 +78,39 @@ function LoginForm() {
       {/* Email / Password Form */}
       <form onSubmit={handleLogin} className="space-y-4">
         <div>
-          <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
+          <label className="block text-xs font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/85 mb-1.5">Email Address</label>
           <div className="relative">
-            <Mail className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
+            <Mail className="w-4 h-4 absolute left-3.5 top-3 text-[#071B2B]/45 dark:text-[#B9E4E8]/60" />
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="e.g. partner@smartfixhub.com"
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 font-medium transition shadow-inner"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#EEEEEE] dark:bg-[#071B2B]/90 border border-[#167D8D]/30 dark:border-[#167D8D]/30 rounded-xl text-xs text-[#071B2B] dark:text-white placeholder-[#071B2B]/45 dark:placeholder-[#B9E4E8]/50 focus:outline-none focus:border-[#167D8D] focus:ring-2 focus:ring-[#167D8D]/25 font-medium transition shadow-inner"
             />
           </div>
         </div>
 
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">Password</label>
-            <span className="text-[11px] text-slate-500">Secured via Supabase</span>
+            <label className="block text-xs font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/85">Password</label>
+            <span className="text-[11px] text-[#071B2B]/60">Secured via Supabase</span>
           </div>
           <div className="relative">
-            <Lock className="w-4 h-4 absolute left-3.5 top-3 text-slate-400 dark:text-slate-500" />
+            <Lock className="w-4 h-4 absolute left-3.5 top-3 text-[#071B2B]/45 dark:text-[#B9E4E8]/60" />
             <input
               type={showPassword ? 'text' : 'password'}
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full pl-10 pr-10 py-2.5 bg-slate-50 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700/80 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 font-medium transition shadow-inner"
+              className="w-full pl-10 pr-10 py-2.5 bg-[#EEEEEE] dark:bg-[#071B2B]/90 border border-[#167D8D]/30 dark:border-[#167D8D]/30 rounded-xl text-xs text-[#071B2B] dark:text-white placeholder-[#071B2B]/45 dark:placeholder-[#B9E4E8]/50 focus:outline-none focus:border-[#167D8D] focus:ring-2 focus:ring-[#167D8D]/25 font-medium transition shadow-inner"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3.5 top-2.5 text-slate-400 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition"
+              className="absolute right-3.5 top-2.5 text-[#071B2B]/45 dark:text-[#B9E4E8]/60 hover:text-[#071B2B] dark:hover:text-white transition"
               title={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -121,7 +121,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full py-3 mt-2 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black rounded-xl text-xs shadow-xl shadow-amber-500/20 transition flex items-center justify-center space-x-2 transform hover:-translate-y-0.5 disabled:opacity-60"
+          className="w-full py-3 mt-2 bg-gradient-to-r from-[#167D8D] via-[#167D8D] to-[#071B2B] hover:from-[#071B2B] hover:to-[#167D8D] text-[#EEEEEE] font-black rounded-xl text-xs shadow-xl shadow-[#167D8D]/20 transition flex items-center justify-center space-x-2 transform hover:-translate-y-0.5 disabled:opacity-60"
         >
           <span>{submitting ? 'Authenticating...' : 'Sign In to Workspace'}</span>
           <ArrowRight className="w-4 h-4" />
@@ -129,15 +129,15 @@ function LoginForm() {
       </form>
 
       {/* Helpful Hint for Sellers */}
-      <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800/80 p-3.5 rounded-2xl text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-2.5">
-        <Store className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+      <div className="bg-[#EEEEEE] dark:bg-[#071B2B]/80 border border-[#167D8D]/20 dark:border-[#167D8D]/25 p-3.5 rounded-2xl text-[11px] text-[#071B2B]/70 dark:text-[#B9E4E8]/75 flex items-start gap-2.5">
+        <Store className="w-4 h-4 text-[#167D8D] dark:text-[#B9E4E8] shrink-0 mt-0.5" />
         <span className="leading-relaxed">
-          <strong className="text-slate-900 dark:text-slate-200">Affiliated Seller?</strong> Sign in with the credentials created for you by your partner Repair Shop Admin.
+          <strong className="text-[#071B2B] dark:text-[#EEEEEE]">Affiliated Seller?</strong> Sign in with the credentials created for you by your partner Repair Shop Admin.
         </span>
       </div>
 
       {/* Customer Notice & Registration links */}
-      <div className="pt-3 space-y-2 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 text-center">
+      <div className="pt-3 space-y-2 border-t border-[#167D8D]/20 dark:border-[#167D8D]/30 text-xs text-[#071B2B]/70 dark:text-[#B9E4E8]/75 text-center">
         <div>
           Repair workshop owner?{' '}
           <Link
@@ -149,7 +149,7 @@ function LoginForm() {
           </Link>
         </div>
 
-        <div className="text-[11px] text-slate-500 pt-1">
+        <div className="text-[11px] text-[#071B2B]/60 pt-1">
           Customer tracking a device? No account needed.{' '}
           <Link href="/track" className="text-[#167D8D] dark:text-[#B9E4E8] hover:text-[#071B2B] dark:hover:text-[#EEEEEE] font-bold inline-flex items-center gap-0.5 ml-1">
             <span>Track Repair Live</span>
@@ -180,7 +180,7 @@ export default function LoginPage() {
               <span>Back to Home</span>
             </Link>
             <div className="hidden sm:flex items-center gap-2 pl-4 border-l border-[#167D8D]/20 dark:border-[#B9E4E8]/15">
-              <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#071B2B] to-[#167D8D] dark:from-[#167D8D] dark:to-[#B9E4E8] flex items-center justify-center text-[#EEEEEE] dark:text-[#071B2B] shadow-sm">
+              <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#071B2B] to-[#167D8D] dark:from-[#167D8D] dark:to-[#B9E4E8] flex items-center justify-center text-[#EEEEEE] dark:text-[#EEEEEE] shadow-sm">
                 <Wrench className="w-3.5 h-3.5" />
               </div>
               <span className="font-black text-sm tracking-tight text-[#071B2B] dark:text-[#EEEEEE]">
@@ -189,8 +189,8 @@ export default function LoginPage() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center space-x-2 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
+            <div className="hidden sm:flex items-center space-x-2 text-[11px] text-[#071B2B]/60 dark:text-[#B9E4E8]/75 font-medium">
+              <span className="w-2 h-2 rounded-full bg-[#167D8D] dark:bg-[#B9E4E8] animate-pulse"></span>
               <span>Supabase Live Connection</span>
             </div>
             <ThemeToggle />
@@ -229,28 +229,28 @@ export default function LoginPage() {
                   <Wrench className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Repair Shop Admin</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">Diagnosis, parts billing, work order dispatch &amp; seller payouts</div>
+                  <div className="text-xs font-bold text-[#071B2B] dark:text-white">Repair Shop Admin</div>
+                  <div className="text-[11px] text-[#071B2B]/60 dark:text-[#B9E4E8]/75">Diagnosis, parts billing, work order dispatch &amp; seller payouts</div>
                 </div>
               </div>
 
-              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-sm">
-                <div className="w-8 h-8 rounded-xl bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <div className="flex items-center space-x-3 bg-white/90 dark:bg-[#0b2438]/75 border border-[#167D8D]/25 dark:border-[#167D8D]/25 p-3.5 rounded-2xl shadow-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#167D8D]/15 dark:bg-[#167D8D]/25 text-[#167D8D] dark:text-[#B9E4E8] flex items-center justify-center shrink-0">
                   <Store className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Affiliated Accessory Seller</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">Refer walk-in device repairs &amp; track 2% commission balance</div>
+                  <div className="text-xs font-bold text-[#071B2B] dark:text-white">Affiliated Accessory Seller</div>
+                  <div className="text-[11px] text-[#071B2B]/60 dark:text-[#B9E4E8]/75">Refer walk-in device repairs &amp; track 2% commission balance</div>
                 </div>
               </div>
 
-              <div className="flex items-center space-x-3 bg-white/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 p-3.5 rounded-2xl shadow-sm">
-                <div className="w-8 h-8 rounded-xl bg-blue-500/15 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+              <div className="flex items-center space-x-3 bg-white/90 dark:bg-[#0b2438]/75 border border-[#167D8D]/25 dark:border-[#167D8D]/25 p-3.5 rounded-2xl shadow-sm">
+                <div className="w-8 h-8 rounded-xl bg-[#167D8D]/15 dark:bg-[#167D8D]/25 text-[#167D8D] dark:text-[#B9E4E8] flex items-center justify-center shrink-0">
                   <UserCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Customer &amp; Device Owner</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">View real-time diagnostic progress &amp; itemized repair invoice</div>
+                  <div className="text-xs font-bold text-[#071B2B] dark:text-white">Customer &amp; Device Owner</div>
+                  <div className="text-[11px] text-[#071B2B]/60 dark:text-[#B9E4E8]/75">View real-time diagnostic progress &amp; itemized repair invoice</div>
                 </div>
               </div>
             </div>
@@ -259,21 +259,21 @@ export default function LoginPage() {
 
           {/* RIGHT COLUMN: LOGIN CARD */}
           <div className="lg:col-span-6 w-full max-w-lg mx-auto">
-            <div className="bg-white/95 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 sm:p-9 shadow-xl dark:shadow-2xl backdrop-blur-xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-bl-full pointer-events-none" />
+            <div className="bg-white/95 dark:bg-[#0b2438]/90 border border-[#167D8D]/25 dark:border-[#167D8D]/30 rounded-3xl p-6 sm:p-9 shadow-xl dark:shadow-2xl backdrop-blur-xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#167D8D]/10 rounded-bl-full pointer-events-none" />
 
               <div className="mb-6 space-y-1">
-                <div className="flex items-center space-x-2 text-amber-600 dark:text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">
+                <div className="flex items-center space-x-2 text-[#167D8D] dark:text-[#B9E4E8] text-xs font-bold uppercase tracking-wider mb-1">
                   <KeyRound className="w-4 h-4" />
                   <span>Secure Sign-In</span>
                 </div>
-                <h2 className="text-2xl font-black text-slate-950 dark:text-white">Sign In to Account</h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <h2 className="text-2xl font-black text-[#071B2B] dark:text-white">Sign In to Account</h2>
+                <p className="text-xs text-[#071B2B]/60 dark:text-[#B9E4E8]/75">
                   Enter your verified email and password to continue
                 </p>
               </div>
 
-              <Suspense fallback={<div className="p-12 text-center text-xs text-slate-500 dark:text-slate-400">Loading sign in form...</div>}>
+              <Suspense fallback={<div className="p-12 text-center text-xs text-[#071B2B]/60 dark:text-[#B9E4E8]/75">Loading sign in form...</div>}>
                 <LoginForm />
               </Suspense>
 
@@ -284,10 +284,10 @@ export default function LoginPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950 py-6 px-4 text-xs text-slate-500 text-center flex flex-col sm:flex-row items-center justify-center gap-2 relative z-10 transition-colors duration-200">
+      <footer className="border-t border-[#167D8D]/20 dark:border-[#167D8D]/25 bg-white/80 dark:bg-[#071B2B] py-6 px-4 text-xs text-[#071B2B]/60 text-center flex flex-col sm:flex-row items-center justify-center gap-2 relative z-10 transition-colors duration-200">
         <span>SmartFix Hub &bull; Hyperlocal Mobile Repair &amp; 2% Referral Platform &bull; Powered by Next.js &amp; Supabase</span>
         <span className="hidden sm:inline">&bull;</span>
-        <Link href="/super-admin/login" className="text-slate-500 dark:text-slate-600 hover:text-purple-600 dark:hover:text-purple-400 text-[11px] font-medium transition">
+        <Link href="/super-admin/login" className="text-[#071B2B]/60 dark:text-[#B9E4E8]/45 hover:text-[#071B2B] dark:hover:text-[#B9E4E8] text-[11px] font-medium transition">
           Restricted Super Admin Portal
         </Link>
       </footer>

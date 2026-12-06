@@ -19,8 +19,8 @@ function BrandMiniBot() {
       <line x1="16" y1="29" x2="16" y2="37" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
       <line x1="26" y1="29" x2="26" y2="37" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
       {/* Eyes */}
-      <circle cx="16.5" cy="19.5" r="2.3" fill="#ffffff" className="dark:fill-slate-900" />
-      <circle cx="25.5" cy="19.5" r="2.3" fill="#ffffff" className="dark:fill-slate-900" />
+      <circle cx="16.5" cy="19.5" r="2.3" fill="#EEEEEE" className="dark:fill-[#071B2B]" />
+      <circle cx="25.5" cy="19.5" r="2.3" fill="#EEEEEE" className="dark:fill-[#071B2B]" />
     </svg>
   );
 }
@@ -186,27 +186,27 @@ export default function AnimatedFooter() {
 
                   {/* Column 1: Explore */}
                   <div className="space-y-3">
-                    <h4 className="text-xs font-extrabold text-slate-950 dark:text-white">
+                    <h4 className="text-xs font-extrabold text-[#071B2B] dark:text-[#EEEEEE]">
                       Explore
                     </h4>
-                    <ul className="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+                    <ul className="space-y-2 text-xs font-medium text-[#071B2B]/70 dark:text-[#B9E4E8]/75">
                       <li>
-                        <Link href="/#how-it-works" className="hover:text-slate-950 dark:hover:text-white transition">
+                        <Link href="/#how-it-works" className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition">
                           How it works
                         </Link>
                       </li>
                       <li>
-                        <Link href="/track" className="hover:text-slate-950 dark:hover:text-white transition">
+                        <Link href="/track" className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition">
                           Track repair
                         </Link>
                       </li>
                       <li>
-                        <Link href="/#featured-workshops" className="hover:text-slate-950 dark:hover:text-white transition">
+                        <Link href="/#featured-workshops" className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition">
                           Certified labs
                         </Link>
                       </li>
                       <li>
-                        <Link href="/common-faults" className="hover:text-slate-950 dark:hover:text-white transition">
+                        <Link href="/common-faults" className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition">
                           Fault guides
                         </Link>
                       </li>
@@ -215,27 +215,27 @@ export default function AnimatedFooter() {
 
                   {/* Column 2: Partners */}
                   <div className="space-y-3">
-                    <h4 className="text-xs font-extrabold text-slate-950 dark:text-white">
+                    <h4 className="text-xs font-extrabold text-[#071B2B] dark:text-[#EEEEEE]">
                       Discover
                     </h4>
-                    <ul className="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+                    <ul className="space-y-2 text-xs font-medium text-[#071B2B]/70 dark:text-[#B9E4E8]/75">
                       <li>
-                        <Link href="/register" className="hover:text-slate-950 dark:hover:text-white transition">
+                        <Link href="/register" className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition">
                           Register workshop
                         </Link>
                       </li>
                       <li>
-                        <Link href="/login" className="hover:text-slate-950 dark:hover:text-white transition">
+                        <Link href="/login" className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition">
                           Partner portal
                         </Link>
                       </li>
                       <li>
-                        <Link href="/experience-share" className="hover:text-slate-950 dark:hover:text-white transition">
+                        <Link href="/experience-share" className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition">
                           Community stories
                         </Link>
                       </li>
                       <li>
-                        <Link href="/aboutme" className="hover:text-slate-950 dark:hover:text-white transition">
+                        <Link href="/aboutme" className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition">
                           About platform
                         </Link>
                       </li>
@@ -244,16 +244,16 @@ export default function AnimatedFooter() {
 
                   {/* Column 3: Social media */}
                   <div className="space-y-3">
-                    <h4 className="text-xs font-extrabold text-slate-950 dark:text-white">
+                    <h4 className="text-xs font-extrabold text-[#071B2B] dark:text-[#EEEEEE]">
                       Social media
                     </h4>
-                    <ul className="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+                    <ul className="space-y-2 text-xs font-medium text-[#071B2B]/70 dark:text-[#B9E4E8]/75">
                       <li>
                         <a
                           href="https://wa.me/917224009337"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-slate-950 dark:hover:text-white transition"
+                          className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition"
                         >
                           WhatsApp
                         </a>
@@ -263,7 +263,7 @@ export default function AnimatedFooter() {
                           href="https://instagram.com"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-slate-950 dark:hover:text-white transition"
+                          className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition"
                         >
                           Instagram
                         </a>
@@ -273,7 +273,7 @@ export default function AnimatedFooter() {
                           href="https://smartfixhub.com"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-slate-950 dark:hover:text-white transition"
+                          className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition"
                         >
                           Website
                         </a>
@@ -281,7 +281,7 @@ export default function AnimatedFooter() {
                       <li>
                         <a
                           href="tel:+917224009337"
-                          className="hover:text-slate-950 dark:hover:text-white transition font-mono"
+                          className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition font-mono"
                         >
                           +91 7224009337
                         </a>
@@ -304,7 +304,7 @@ export default function AnimatedFooter() {
               </div>
 
               {/* Bottom Legal & Support Row inside Card */}
-              <div className="pt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <div className="pt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-[11px] font-medium text-[#071B2B]/60 dark:text-[#B9E4E8]/70">
                 <div className="space-y-0.5 leading-relaxed">
                   <p>&copy; {new Date().getFullYear()} SmartFix Hub. Local Repair Network.</p>
                   <p>Verified Mobile Care &amp; 2% Commission Ecosystem</p>
@@ -313,13 +313,13 @@ export default function AnimatedFooter() {
                 <div className="flex items-center gap-6">
                   <a
                     href="mailto:support@smartfixhub.com"
-                    className="hover:text-slate-950 dark:hover:text-white transition"
+                    className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition"
                   >
                     Help &amp; Support
                   </a>
                   <Link
                     href="/track"
-                    className="hover:text-slate-950 dark:hover:text-white transition"
+                    className="hover:text-[#167D8D] dark:hover:text-[#EEEEEE] transition"
                   >
                     Warranty Check
                   </Link>

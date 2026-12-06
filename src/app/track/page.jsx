@@ -129,18 +129,18 @@ function TrackPageContent() {
         {job && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-in fade-in zoom-in-95">
             {/* Left / Main Column: Status Stepper, Diagnostics & Photos */}
-            <div className="lg:col-span-8 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm dark:shadow-2xl space-y-6 text-slate-900 dark:text-white">
+            <div className="lg:col-span-8 bg-white dark:bg-[#0b2438]/90 border border-[#167D8D]/20 dark:border-[#167D8D]/30 rounded-3xl p-6 sm:p-8 shadow-sm dark:shadow-2xl space-y-6 text-[#071B2B] dark:text-white">
               {/* Top Bar of Ticket */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-100 dark:border-slate-800 gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-[#071B2B]/10 dark:border-[#167D8D]/30 gap-3">
                 <div>
-                  <span className="font-mono text-amber-600 dark:text-amber-400 font-black text-xs tracking-wider bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">
+                  <span className="font-mono text-[#167D8D] dark:text-[#B9E4E8] font-black text-xs tracking-wider bg-[#167D8D]/10 px-2.5 py-0.5 rounded-full border border-[#167D8D]/20">
                     {job.ticket_id}
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1.5">
+                  <h2 className="text-xl sm:text-2xl font-black text-[#071B2B] dark:text-white mt-1.5">
                     {job.device_brand} {job.device_model}
                   </h2>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Customer: <strong className="text-slate-800 dark:text-slate-200">{job.customer_name}</strong> {job.customer_phone && `(${job.customer_phone})`}
+                  <div className="text-xs text-[#071B2B]/60 dark:text-[#B9E4E8]/75 mt-0.5">
+                    Customer: <strong className="text-[#071B2B] dark:text-[#EEEEEE]">{job.customer_name}</strong> {job.customer_phone && `(${job.customer_phone})`}
                   </div>
                 </div>
 
@@ -159,7 +159,7 @@ function TrackPageContent() {
                       })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 bg-[#25D366]/15 hover:bg-[#25D366] text-emerald-700 dark:text-[#25D366] hover:text-slate-950 font-bold rounded-xl text-xs transition flex items-center gap-1.5 border border-[#25D366]/40 shadow-sm"
+                      className="px-3 py-1.5 bg-[#25D366]/15 hover:bg-[#25D366] text-[#071B2B] dark:text-[#25D366] hover:text-[#071B2B] font-bold rounded-xl text-xs transition flex items-center gap-1.5 border border-[#25D366]/40 shadow-sm"
                       title="Send Tracking Link via WhatsApp"
                     >
                       <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -172,12 +172,12 @@ function TrackPageContent() {
                   <span
                     className={`px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider self-start sm:self-auto border ${
                       job.status === 'COMPLETED'
-                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 shadow-lg shadow-emerald-500/10'
+                        ? 'bg-[#167D8D]/15 text-[#071B2B] dark:text-[#B9E4E8] border-[#167D8D]/30 shadow-lg shadow-[#167D8D]/15'
                         : job.status === 'IN_PROGRESS'
-                        ? 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border-blue-500/30 shadow-lg shadow-blue-500/10'
+                        ? 'bg-[#167D8D]/15 text-[#071B2B] dark:text-[#B9E4E8] border-[#167D8D]/30 shadow-lg shadow-[#167D8D]/15'
                         : job.status === 'CANCELLED'
                         ? 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30'
-                        : 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30'
+                        : 'bg-[#167D8D]/15 text-[#071B2B] dark:text-[#B9E4E8] border-[#167D8D]/30'
                     }`}
                   >
                     {job.status.replace('_', ' ')}
@@ -200,10 +200,10 @@ function TrackPageContent() {
                       <div
                         className={`w-9 h-9 rounded-full mx-auto flex items-center justify-center border-2 transition ${
                           status === 'completed'
-                            ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow'
+                            ? 'bg-[#167D8D] text-[#EEEEEE] border-[#167D8D]/50 shadow'
                             : status === 'current'
-                            ? 'bg-blue-600 text-white border-blue-400 animate-pulse'
-                            : 'bg-slate-100 dark:bg-slate-950 text-slate-400 dark:text-slate-600 border-slate-200 dark:border-slate-800'
+                            ? 'bg-[#071B2B] text-white border-[#167D8D]/50 animate-pulse'
+                            : 'bg-[#EEEEEE] dark:bg-[#071B2B] text-[#071B2B]/45 dark:text-[#B9E4E8]/45 border-[#167D8D]/20 dark:border-[#167D8D]/30'
                         }`}
                       >
                         <Icon className="w-4 h-4" />
@@ -211,10 +211,10 @@ function TrackPageContent() {
                       <div
                         className={`text-[10px] sm:text-xs font-bold ${
                           status === 'completed'
-                            ? 'text-emerald-600 dark:text-emerald-400'
+                            ? 'text-[#167D8D] dark:text-[#B9E4E8]'
                             : status === 'current'
-                            ? 'text-slate-900 dark:text-white'
-                            : 'text-slate-400 dark:text-slate-600'
+                            ? 'text-[#071B2B] dark:text-white'
+                            : 'text-[#071B2B]/45 dark:text-[#B9E4E8]/45'
                         }`}
                       >
                         {step.title}
@@ -226,15 +226,15 @@ function TrackPageContent() {
 
               {/* Diagnostic Details Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div className="bg-slate-50 dark:bg-slate-950/80 p-4 rounded-2xl border border-slate-200 dark:border-slate-800/80 space-y-1">
-                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Reported Issue</div>
-                  <div className="text-slate-900 dark:text-white font-medium">{job.problem_description}</div>
+                <div className="bg-[#EEEEEE] dark:bg-[#071B2B]/80 p-4 rounded-2xl border border-[#167D8D]/20 dark:border-[#167D8D]/25 space-y-1">
+                  <div className="text-[11px] font-bold text-[#071B2B]/60 dark:text-[#B9E4E8]/75 uppercase tracking-wider">Reported Issue</div>
+                  <div className="text-[#071B2B] dark:text-white font-medium">{job.problem_description}</div>
                 </div>
 
-                <div className="bg-slate-50 dark:bg-slate-950/80 p-4 rounded-2xl border border-slate-200 dark:border-slate-800/80 space-y-1">
-                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Assigned Repair Center</div>
-                  <div className="text-slate-900 dark:text-white font-medium flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
+                <div className="bg-[#EEEEEE] dark:bg-[#071B2B]/80 p-4 rounded-2xl border border-[#167D8D]/20 dark:border-[#167D8D]/25 space-y-1">
+                  <div className="text-[11px] font-bold text-[#071B2B]/60 dark:text-[#B9E4E8]/75 uppercase tracking-wider">Assigned Repair Center</div>
+                  <div className="text-[#071B2B] dark:text-white font-medium flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-[#167D8D] dark:text-[#B9E4E8]" />
                     <span>{job.shop_name || 'Verified Partner Repair Center'}</span>
                   </div>
                 </div>
@@ -242,12 +242,12 @@ function TrackPageContent() {
 
               {/* Verified Device Intake Condition */}
               {job.notes && (
-                <div className="p-4 bg-slate-50 dark:bg-slate-950/90 rounded-2xl border border-slate-200 dark:border-slate-800/90 text-xs space-y-1">
-                  <div className="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
+                <div className="p-4 bg-[#EEEEEE] dark:bg-[#071B2B]/90 rounded-2xl border border-[#167D8D]/20 dark:border-[#167D8D]/30 text-xs space-y-1">
+                  <div className="text-[10px] font-bold text-[#167D8D] dark:text-[#B9E4E8] uppercase tracking-wider flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Verified Device Intake Condition</span>
                   </div>
-                  <div className="text-slate-700 dark:text-slate-300 font-mono text-[11px] leading-relaxed">
+                  <div className="text-[#071B2B]/80 dark:text-[#EEEEEE]/85 font-mono text-[11px] leading-relaxed">
                     {job.notes}
                   </div>
                 </div>
@@ -255,13 +255,13 @@ function TrackPageContent() {
 
               {/* Verified Device Intake Condition Photos */}
               {getRepairJobImages(job).length > 0 && (
-                <div className="p-4 bg-slate-50 dark:bg-slate-950/90 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                <div className="p-4 bg-[#EEEEEE] dark:bg-[#071B2B]/90 rounded-2xl border border-[#167D8D]/20 dark:border-[#167D8D]/30 space-y-3">
                   <div className="flex items-center justify-between text-xs">
-                    <div className="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                    <div className="text-[11px] font-bold text-[#167D8D] dark:text-[#B9E4E8] uppercase tracking-wider flex items-center gap-1.5">
                       <Camera className="w-4 h-4" />
                       <span>Verified Device Intake Photos ({getRepairJobImages(job).length})</span>
                     </div>
-                    <span className="text-[10px] text-slate-500">Tap photo to enlarge</span>
+                    <span className="text-[10px] text-[#071B2B]/60">Tap photo to enlarge</span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {getRepairJobImages(job).map((photoUrl, idx) => (
@@ -272,7 +272,7 @@ function TrackPageContent() {
                           setLightboxImages(getRepairJobImages(job));
                           setLightboxTitle(`${job.ticket_id} • Intake Photo ${idx + 1}`);
                         }}
-                        className="relative group aspect-square rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:border-amber-400 bg-slate-100 dark:bg-slate-900 shadow-sm transition"
+                        className="relative group aspect-square rounded-xl overflow-hidden border border-[#167D8D]/20 dark:border-[#167D8D]/35 hover:border-[#167D8D] bg-[#EEEEEE] dark:bg-[#0b2438] shadow-sm transition"
                       >
                         <img
                           src={photoUrl}
@@ -280,7 +280,7 @@ function TrackPageContent() {
                           className="w-full h-full object-cover group-hover:scale-105 transition duration-200"
                         />
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
-                          <span className="p-1.5 rounded-full bg-slate-900/80 text-white shadow">
+                          <span className="p-1.5 rounded-full bg-[#071B2B]/80 text-white shadow">
                             <ZoomIn className="w-4 h-4" />
                           </span>
                         </div>
@@ -293,44 +293,44 @@ function TrackPageContent() {
 
             {/* Right Sidebar: Billing & Warranty Actions */}
             <div className="lg:col-span-4 space-y-5">
-              <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm dark:shadow-2xl space-y-5">
+              <div className="bg-white dark:bg-[#0b2438]/90 border border-[#167D8D]/20 dark:border-[#167D8D]/30 rounded-3xl p-6 shadow-sm dark:shadow-2xl space-y-5">
                 <div className="space-y-1">
-                  <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Total Bill Amount</div>
-                  <div className="text-3xl font-black text-slate-950 dark:text-white">
+                  <div className="text-xs text-[#071B2B]/60 dark:text-[#B9E4E8]/75 font-semibold">Total Bill Amount</div>
+                  <div className="text-3xl font-black text-[#071B2B] dark:text-white">
                     {job.final_amount
                       ? `₹${Number(job.final_amount).toLocaleString('en-IN')}`
                       : job.estimated_cost
                       ? `₹${job.estimated_cost} (est.)`
                       : 'Diagnostics in progress'}
                   </div>
-                  <div className="text-[11px] text-slate-500">Includes genuine parts and technician labor</div>
+                  <div className="text-[11px] text-[#071B2B]/60">Includes genuine parts and technician labor</div>
                 </div>
 
-                <div className="text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-800">
-                  Referred via: <strong className="text-emerald-600 dark:text-emerald-400">{job.seller_name || 'Partner Accessory Store'}</strong>
+                <div className="text-xs text-[#071B2B]/70 dark:text-[#B9E4E8]/75 bg-[#EEEEEE] dark:bg-[#071B2B] px-3.5 py-2.5 rounded-2xl border border-[#167D8D]/20 dark:border-[#167D8D]/30">
+                  Referred via: <strong className="text-[#167D8D] dark:text-[#B9E4E8]">{job.seller_name || 'Partner Accessory Store'}</strong>
                 </div>
 
                 {job.status === 'COMPLETED' && (
                   <button
                     type="button"
                     onClick={() => setIsInvoiceOpen(true)}
-                    className="w-full px-4 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5"
+                    className="w-full px-4 py-3 bg-gradient-to-r from-[#167D8D] to-[#071B2B] hover:from-[#071B2B] hover:to-[#167D8D] text-[#EEEEEE] font-black text-xs rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-[#167D8D]/20 transition transform hover:-translate-y-0.5"
                   >
-                    <Award className="w-4 h-4 text-slate-950" />
+                    <Award className="w-4 h-4 text-[#071B2B]" />
                     <span>View Invoice &amp; 60D Warranty</span>
                   </button>
                 )}
               </div>
 
               {job.status === 'COMPLETED' && (
-                <div className="p-5 rounded-3xl bg-emerald-500/10 dark:bg-gradient-to-br dark:from-emerald-950/40 dark:to-purple-950/30 border border-emerald-500/30 space-y-3 text-xs">
+                <div className="p-5 rounded-3xl bg-[#167D8D]/10 dark:bg-gradient-to-br dark:from-[#0d2a42]/85 dark:to-[#071B2B]/80 border border-[#167D8D]/30 space-y-3 text-xs">
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#167D8D]/20 text-[#167D8D] dark:text-[#B9E4E8] flex items-center justify-center shrink-0">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="font-bold text-slate-900 dark:text-white">SmartFix 60-Day Protection Active</div>
-                      <div className="text-slate-600 dark:text-slate-400 text-[11px] mt-0.5 leading-relaxed">
+                      <div className="font-bold text-[#071B2B] dark:text-white">SmartFix 60-Day Protection Active</div>
+                      <div className="text-[#071B2B]/70 dark:text-[#B9E4E8]/75 text-[11px] mt-0.5 leading-relaxed">
                         Free component defect replacement valid for 60 days from completion.
                       </div>
                     </div>
@@ -338,7 +338,7 @@ function TrackPageContent() {
                   <button
                     type="button"
                     onClick={() => setIsInvoiceOpen(true)}
-                    className="w-full px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-[11px] border border-emerald-600 transition"
+                    className="w-full px-3.5 py-2 bg-[#167D8D] hover:bg-[#126876] text-white font-bold rounded-xl text-[11px] border border-[#167D8D] transition"
                   >
                     Verify Certificate
                   </button>
@@ -369,11 +369,11 @@ function TrackPageContent() {
 
 export default function TrackPage() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-[#EEEEEE] dark:bg-[#071B2B] text-[#071B2B] dark:text-white flex flex-col font-sans transition-colors duration-200">
       <Navbar />
       <Suspense fallback={
         <div className="flex-1 flex items-center justify-center p-12">
-          <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-[#167D8D] border-t-transparent rounded-full animate-spin" />
         </div>
       }>
         <TrackPageContent />

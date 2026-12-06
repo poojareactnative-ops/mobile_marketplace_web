@@ -109,31 +109,31 @@ export default function ImageLightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-2xl flex flex-col justify-between overflow-hidden select-none animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 bg-[#071B2B]/95 backdrop-blur-2xl flex flex-col justify-between overflow-hidden select-none animate-in fade-in duration-150"
       onClick={onClose}
     >
       {/* Subtle Studio Spotlight Glow */}
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06)_0%,transparent_65%)]" />
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_center,rgba(185,228,232,0.08)_0%,transparent_65%)]" />
 
       {/* Top Floating Glass HUD Bar */}
       <header
         onClick={(e) => e.stopPropagation()}
-        className="relative z-20 w-full px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3 bg-gradient-to-b from-black/75 via-black/40 to-transparent"
+        className="relative z-20 w-full px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3 bg-gradient-to-b from-[#071B2B]/90 via-[#071B2B]/55 to-transparent"
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#167D8D]/25 border border-[#B9E4E8]/35 text-[#B9E4E8] flex items-center justify-center shrink-0">
             <ImageIcon className="w-4 h-4" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h3 className="text-xs sm:text-sm font-black text-white truncate">
+              <h3 className="text-xs sm:text-sm font-black text-[#EEEEEE] truncate">
                 {title}
               </h3>
-              <span className="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono font-bold text-slate-200 shrink-0">
+              <span className="px-2 py-0.5 rounded-full bg-[#167D8D]/25 border border-[#B9E4E8]/25 text-[10px] font-mono font-bold text-[#B9E4E8] shrink-0">
                 {currentIndex + 1} / {validImages.length}
               </span>
             </div>
-            <p className="hidden sm:block text-[10px] text-slate-400">
+            <p className="hidden sm:block text-[10px] text-[#B9E4E8]/70">
               Double-click photo to zoom &bull; Use arrows to switch &bull; Press Esc to close
             </p>
           </div>
@@ -141,14 +141,14 @@ export default function ImageLightboxModal({
 
         {/* Studio Inspection Controls */}
         <div className="flex items-center gap-1.5 shrink-0">
-          <div className="flex items-center gap-0.5 p-1 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md">
+          <div className="flex items-center gap-0.5 p-1 rounded-xl bg-[#0b2438]/90 border border-[#B9E4E8]/20 backdrop-blur-md">
             <button
               type="button"
               onClick={handleZoomOut}
               disabled={zoom <= 1}
               title="Zoom Out (-)"
               aria-label="Zoom out"
-              className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 disabled:opacity-35 disabled:pointer-events-none transition"
+              className="p-1.5 rounded-lg text-[#B9E4E8] hover:text-[#EEEEEE] hover:bg-[#167D8D]/30 disabled:opacity-35 disabled:pointer-events-none transition"
             >
               <ZoomOut className="w-4 h-4" />
             </button>
@@ -157,7 +157,7 @@ export default function ImageLightboxModal({
               type="button"
               onClick={resetTransform}
               title="Reset Zoom & Rotation (0)"
-              className="hidden sm:block px-2 py-1 rounded-lg text-[11px] font-mono font-bold text-slate-200 hover:text-white hover:bg-white/10 transition min-w-[3.25rem] text-center"
+              className="hidden sm:block px-2 py-1 rounded-lg text-[11px] font-mono font-bold text-[#EEEEEE] hover:bg-[#167D8D]/30 transition min-w-[3.25rem] text-center"
             >
               {Math.round(zoom * 100)}%
             </button>
@@ -168,19 +168,19 @@ export default function ImageLightboxModal({
               disabled={zoom >= 3}
               title="Zoom In (+)"
               aria-label="Zoom in"
-              className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 disabled:opacity-35 disabled:pointer-events-none transition"
+              className="p-1.5 rounded-lg text-[#B9E4E8] hover:text-[#EEEEEE] hover:bg-[#167D8D]/30 disabled:opacity-35 disabled:pointer-events-none transition"
             >
               <ZoomIn className="w-4 h-4" />
             </button>
 
-            <div className="w-px h-4 bg-white/10 mx-0.5" />
+            <div className="w-px h-4 bg-[#B9E4E8]/20 mx-0.5" />
 
             <button
               type="button"
               onClick={handleRotate}
               title="Rotate 90°"
               aria-label="Rotate 90 degrees"
-              className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition"
+              className="p-1.5 rounded-lg text-[#B9E4E8] hover:text-[#EEEEEE] hover:bg-[#167D8D]/30 transition"
             >
               <RotateCw className="w-4 h-4" />
             </button>
@@ -194,7 +194,7 @@ export default function ImageLightboxModal({
             onClick={(e) => e.stopPropagation()}
             title="Open or Download Full Resolution"
             aria-label="Open full resolution image"
-            className="p-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white transition"
+            className="p-2 rounded-xl bg-[#0b2438]/90 hover:bg-[#167D8D]/40 border border-[#B9E4E8]/20 text-[#B9E4E8] hover:text-[#EEEEEE] transition"
           >
             <Download className="w-4 h-4" />
           </a>
@@ -204,7 +204,7 @@ export default function ImageLightboxModal({
             onClick={onClose}
             title="Close Viewer (Esc)"
             aria-label="Close fullscreen viewer"
-            className="p-2 rounded-xl bg-white/10 hover:bg-rose-500/20 border border-white/15 hover:border-rose-500/40 text-white hover:text-rose-200 transition"
+            className="p-2 rounded-xl bg-[#0b2438]/90 hover:bg-rose-500/20 border border-[#B9E4E8]/20 hover:border-rose-500/40 text-[#EEEEEE] hover:text-rose-200 transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -245,7 +245,7 @@ export default function ImageLightboxModal({
               }}
               aria-label="Previous photo"
               title="Previous Photo (Left Arrow)"
-              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-2xl bg-slate-900/75 hover:bg-slate-800/95 text-white border border-white/15 hover:border-white/30 backdrop-blur-xl shadow-2xl transition transform hover:scale-105 active:scale-95"
+              className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-2xl bg-[#0b2438]/85 hover:bg-[#167D8D] text-[#EEEEEE] border border-[#B9E4E8]/25 backdrop-blur-xl shadow-2xl transition transform hover:scale-105 active:scale-95"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -258,7 +258,7 @@ export default function ImageLightboxModal({
               }}
               aria-label="Next photo"
               title="Next Photo (Right Arrow)"
-              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-2xl bg-slate-900/75 hover:bg-slate-800/95 text-white border border-white/15 hover:border-white/30 backdrop-blur-xl shadow-2xl transition transform hover:scale-105 active:scale-95"
+              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-2xl bg-[#0b2438]/85 hover:bg-[#167D8D] text-[#EEEEEE] border border-[#B9E4E8]/25 backdrop-blur-xl shadow-2xl transition transform hover:scale-105 active:scale-95"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -270,9 +270,9 @@ export default function ImageLightboxModal({
       {hasMultiple ? (
         <footer
           onClick={(e) => e.stopPropagation()}
-          className="relative z-20 w-full px-4 pb-4 pt-2 flex justify-center bg-gradient-to-t from-black/75 via-black/35 to-transparent"
+          className="relative z-20 w-full px-4 pb-4 pt-2 flex justify-center bg-gradient-to-t from-[#071B2B]/90 via-[#071B2B]/50 to-transparent"
         >
-          <div className="flex items-center gap-2 max-w-full overflow-x-auto p-1.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl shadow-2xl">
+          <div className="flex items-center gap-2 max-w-full overflow-x-auto p-1.5 rounded-2xl bg-[#0b2438]/85 border border-[#B9E4E8]/20 backdrop-blur-xl shadow-2xl">
             {validImages.map((img, idx) => {
               const active = currentIndex === idx;
               return (
@@ -286,8 +286,8 @@ export default function ImageLightboxModal({
                   aria-label={`View photo ${idx + 1}`}
                   className={`relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden transition-all duration-200 shrink-0 ${
                     active
-                      ? 'ring-2 ring-emerald-400 scale-105 opacity-100 shadow-lg shadow-emerald-500/20'
-                      : 'opacity-50 hover:opacity-90 border border-white/10'
+                      ? 'ring-2 ring-[#B9E4E8] scale-105 opacity-100 shadow-lg shadow-[#167D8D]/30'
+                      : 'opacity-50 hover:opacity-90 border border-[#B9E4E8]/15'
                   }`}
                 >
                   <img
@@ -308,9 +308,9 @@ export default function ImageLightboxModal({
           <button
             type="button"
             onClick={handleToggleDoubleZoom}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-slate-200 backdrop-blur-md"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0b2438]/90 border border-[#B9E4E8]/25 text-[11px] font-bold text-[#EEEEEE] backdrop-blur-md"
           >
-            <Maximize2 className="w-3 h-3 text-emerald-400" />
+            <Maximize2 className="w-3 h-3 text-[#B9E4E8]" />
             <span>{zoom > 1 ? 'Reset Zoom' : 'Tap to Zoom'}</span>
           </button>
         </div>

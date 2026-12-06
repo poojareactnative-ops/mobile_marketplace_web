@@ -112,28 +112,28 @@ export default function AdminBatchSettleModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 dark:bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto animate-in fade-in zoom-in-95">
+    <div className="fixed inset-0 z-50 bg-[#071B2B]/60 dark:bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-white dark:bg-[#0b2438] border border-[#167D8D]/20 dark:border-[#167D8D]/35 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto animate-in fade-in zoom-in-95">
         
         {/* Header */}
-        <div className="flex justify-between items-start border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div className="flex justify-between items-start border-b border-[#167D8D]/20 dark:border-[#167D8D]/30 pb-3">
           <div>
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="p-1.5 rounded-lg bg-[#167D8D]/10 text-[#167D8D] dark:text-[#B9E4E8] border border-[#167D8D]/20">
                 <Zap className="w-4 h-4" />
               </span>
-              <h3 className="text-base font-extrabold text-slate-950 dark:text-white">
+              <h3 className="text-base font-extrabold text-[#071B2B] dark:text-white">
                 1-Click Batch Settle 2% Balance
               </h3>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-              Beneficiary: <strong className="text-slate-950 dark:text-white">{seller.shop_name || seller.name}</strong> ({seller.name})
+            <p className="text-xs text-[#071B2B]/70 dark:text-[#B9E4E8]/75 mt-1">
+              Beneficiary: <strong className="text-[#071B2B] dark:text-white">{seller.shop_name || seller.name}</strong> ({seller.name})
             </p>
           </div>
           <button
             onClick={onClose}
             type="button"
-            className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-xl font-bold p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="text-[#071B2B]/60 hover:text-[#071B2B] dark:text-[#B9E4E8]/75 dark:hover:text-white text-xl font-bold p-1 rounded-lg hover:bg-[#EEEEEE] dark:hover:bg-[#0d2a42]"
           >
             &times;
           </button>
@@ -147,30 +147,30 @@ export default function AdminBatchSettleModal({
         )}
 
         {/* Balance Highlight Banner */}
-        <div className="bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+        <div className="bg-gradient-to-br from-[#EEEEEE] to-[#B9E4E8]/30 dark:from-[#071B2B] dark:to-[#0b2438] p-4 rounded-2xl border border-[#167D8D]/20 dark:border-[#167D8D]/30 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span className="text-[11px] font-bold text-[#071B2B]/70 dark:text-[#B9E4E8]/75 uppercase tracking-wider flex items-center gap-1.5">
+              <Layers className="w-3.5 h-3.5 text-[#167D8D] dark:text-[#B9E4E8]" />
               Total Accumulated 2% Commission
             </span>
-            <span className="text-[10px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full font-bold border border-emerald-500/30">
+            <span className="text-[10px] bg-[#167D8D]/15 text-[#071B2B] dark:text-[#B9E4E8] px-2 py-0.5 rounded-full font-bold border border-[#167D8D]/30">
               {pendingCommissions.length} Ticket{pendingCommissions.length === 1 ? '' : 's'} Ready
             </span>
           </div>
 
           <div className="flex items-baseline justify-between pt-1">
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">
+              <div className="text-3xl sm:text-4xl font-black text-[#167D8D] dark:text-[#B9E4E8] tracking-tight">
                 ₹{totalAmount.toLocaleString('en-IN')}
               </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+              <div className="text-[11px] text-[#071B2B]/60 dark:text-[#B9E4E8]/75 mt-0.5">
                 Total referred repairs volume: ₹{totalVolume.toLocaleString('en-IN')}
               </div>
             </div>
             <button
               type="button"
               onClick={() => setShowTicketsList(!showTicketsList)}
-              className="text-xs text-slate-700 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white flex items-center gap-1 bg-white dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-transparent px-2.5 py-1.5 rounded-xl transition"
+              className="text-xs text-[#071B2B]/80 dark:text-[#B9E4E8]/75 hover:text-[#071B2B] dark:hover:text-white flex items-center gap-1 bg-white dark:bg-[#0d2a42]/80 hover:bg-[#B9E4E8]/50 dark:hover:bg-[#0d2a42] border border-[#167D8D]/20 dark:border-transparent px-2.5 py-1.5 rounded-xl transition"
             >
               <span>{showTicketsList ? 'Hide Tickets' : 'View Tickets'}</span>
               {showTicketsList ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -179,19 +179,19 @@ export default function AdminBatchSettleModal({
 
           {/* Collapsible Tickets Details */}
           {showTicketsList && (
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80 space-y-1.5 max-h-40 overflow-y-auto pr-1">
+            <div className="pt-2 border-t border-[#167D8D]/20 dark:border-[#167D8D]/25 space-y-1.5 max-h-40 overflow-y-auto pr-1">
               {pendingCommissions.map((comm) => (
                 <div
                   key={comm.id}
-                  className="flex items-center justify-between text-[11px] bg-white dark:bg-slate-900/80 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800"
+                  className="flex items-center justify-between text-[11px] bg-white dark:bg-[#0b2438]/85 px-2.5 py-1.5 rounded-lg border border-[#167D8D]/20 dark:border-[#167D8D]/30"
                 >
-                  <span className="font-mono font-bold text-amber-600 dark:text-amber-400">
+                  <span className="font-mono font-bold text-[#167D8D] dark:text-[#B9E4E8]">
                     {comm.ticket_id}
                   </span>
-                  <span className="text-slate-600 dark:text-slate-400">
+                  <span className="text-[#071B2B]/70 dark:text-[#B9E4E8]/75">
                     Bill: ₹{Number(comm.final_repair_amount).toLocaleString('en-IN')}
                   </span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="font-bold text-[#167D8D] dark:text-[#B9E4E8]">
                     +₹{Number(comm.commission_amount).toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -206,12 +206,12 @@ export default function AdminBatchSettleModal({
           {/* UPI Virtual Payment Address Input with Validation */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                <Smartphone className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <label className="text-xs font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/85 flex items-center gap-1.5">
+                <Smartphone className="w-3.5 h-3.5 text-[#167D8D] dark:text-[#B9E4E8]" />
                 Seller UPI ID (VPA)
               </label>
               {upiTouched && isUpiValid && (
-                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                <span className="text-[10px] text-[#167D8D] dark:text-[#B9E4E8] font-bold flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" />
                   Valid Format
                 </span>
@@ -228,12 +228,12 @@ export default function AdminBatchSettleModal({
                   setUpiTouched(true);
                 }}
                 placeholder="e.g. 9876543210@paytm or partner@okaxis"
-                className={`w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border rounded-xl text-xs sm:text-sm text-slate-900 dark:text-white font-mono focus:outline-none transition ${
+                className={`w-full px-3.5 py-2.5 bg-[#EEEEEE] dark:bg-[#071B2B] border rounded-xl text-xs sm:text-sm text-[#071B2B] dark:text-white font-mono focus:outline-none transition ${
                   upiTouched && !isUpiValid
                     ? 'border-rose-500 focus:border-rose-400'
                     : isUpiValid
-                    ? 'border-emerald-500/80 focus:border-emerald-400'
-                    : 'border-slate-200 dark:border-slate-700 focus:border-emerald-500'
+                    ? 'border-[#167D8D]/80 focus:border-[#B9E4E8]'
+                    : 'border-[#167D8D]/20 dark:border-[#167D8D]/35 focus:border-[#167D8D]'
                 }`}
               />
             </div>
@@ -247,13 +247,13 @@ export default function AdminBatchSettleModal({
 
             {/* Quick Handle Chips */}
             <div className="flex items-center gap-1.5 flex-wrap pt-1">
-              <span className="text-[10px] text-slate-500 font-semibold mr-1">Quick handle:</span>
+              <span className="text-[10px] text-[#071B2B]/60 font-semibold mr-1">Quick handle:</span>
               {POPULAR_UPI_HANDLES.slice(0, 5).map((handle) => (
                 <button
                   key={handle}
                   type="button"
                   onClick={() => handleHandleClick(handle)}
-                  className="text-[10px] px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono transition"
+                  className="text-[10px] px-2 py-0.5 rounded-lg bg-[#EEEEEE] hover:bg-[#B9E4E8]/50 dark:bg-[#0d2a42] dark:hover:bg-[#167D8D]/30 text-[#071B2B]/80 dark:text-[#EEEEEE]/85 font-mono transition"
                 >
                   {handle}
                 </button>
@@ -264,13 +264,13 @@ export default function AdminBatchSettleModal({
           {/* Payment Reference / UTR Input */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label className="text-xs font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/85">
                 Payment Ref / Bank UTR / Transaction No.
               </label>
               <button
                 type="button"
                 onClick={handleAutoGenerateRef}
-                className="text-[10px] text-amber-600 dark:text-amber-400 hover:text-amber-500 dark:hover:text-amber-300 flex items-center gap-1 font-semibold"
+                className="text-[10px] text-[#167D8D] dark:text-[#B9E4E8] hover:text-[#167D8D] dark:hover:text-[#EEEEEE] flex items-center gap-1 font-semibold"
               >
                 <Sparkles className="w-3 h-3" />
                 Auto-generate Ref
@@ -281,27 +281,27 @@ export default function AdminBatchSettleModal({
               value={paymentRef}
               onChange={(e) => setPaymentRef(e.target.value)}
               placeholder="e.g. UPI-9876543210 or 324128912301"
-              className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs sm:text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+              className="w-full px-3.5 py-2.5 bg-[#EEEEEE] dark:bg-[#071B2B] border border-[#167D8D]/20 dark:border-[#167D8D]/35 rounded-xl text-xs sm:text-sm text-[#071B2B] dark:text-white font-mono focus:outline-none focus:border-[#167D8D]"
             />
-            <p className="text-[10px] text-slate-500">
-              Transfer ₹{totalAmount} to <span className="text-slate-800 dark:text-slate-300 font-mono">{upiId || 'seller UPI'}</span> via your UPI app (GPay, PhonePe, Paytm), then paste the reference here or click auto-generate.
+            <p className="text-[10px] text-[#071B2B]/60">
+              Transfer ₹{totalAmount} to <span className="text-[#071B2B] dark:text-[#EEEEEE]/85 font-mono">{upiId || 'seller UPI'}</span> via your UPI app (GPay, PhonePe, Paytm), then paste the reference here or click auto-generate.
             </p>
           </div>
 
           {/* Footer CTA Buttons */}
-          <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-end space-x-2 pt-3 border-t border-[#167D8D]/20 dark:border-[#167D8D]/30">
             <button
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="px-4 py-2.5 rounded-xl text-xs font-bold text-[#071B2B]/80 dark:text-[#EEEEEE]/85 hover:bg-[#EEEEEE] dark:hover:bg-[#0d2a42] transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading || !isUpiValid || totalAmount <= 0}
-              className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-400 text-white shadow-lg shadow-emerald-950/20 dark:shadow-emerald-950/50 flex items-center gap-2 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-[#167D8D] via-[#167D8D] to-[#167D8D] hover:from-[#071B2B] hover:to-[#B9E4E8] text-white shadow-lg shadow-[#071B2B]/25 dark:shadow-[#071B2B]/60 flex items-center gap-2 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>

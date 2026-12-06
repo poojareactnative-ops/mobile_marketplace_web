@@ -28,9 +28,9 @@ export default function GenericProfilePage() {
   }, [loading, isAuthenticated, role, user, router]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center text-slate-600 dark:text-slate-400 gap-3 transition-colors duration-200">
-      <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
-      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Loading your profile...</span>
+    <div className="min-h-screen bg-[#EEEEEE] dark:bg-[#071B2B] flex flex-col items-center justify-center text-[#071B2B]/70 dark:text-[#B9E4E8]/75 gap-3 transition-colors duration-200">
+      <div className="w-8 h-8 border-4 border-[#167D8D] border-t-transparent rounded-full animate-spin"></div>
+      <span className="text-xs font-semibold text-[#071B2B]/60 dark:text-[#B9E4E8]/75">Loading your profile...</span>
     </div>
   );
 }

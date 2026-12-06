@@ -212,20 +212,20 @@ export default function ComingSoonSection() {
                     {/* Left Copy & Circular Arrow CTA */}
                     <div className="flex-1 flex flex-col justify-between h-full space-y-5 self-stretch min-w-0">
                       <div className="space-y-3">
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-700 text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 w-fit">
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/85 dark:bg-[#071B2B]/85 border border-[#167D8D]/25 text-[10px] font-black uppercase tracking-wider text-[#071B2B]/75 dark:text-[#B9E4E8] w-fit">
                           <span
                             className={`w-1.5 h-1.5 rounded-full animate-pulse ${
-                              isFault ? 'bg-amber-500' : 'bg-emerald-500'
+                              isFault ? 'bg-[#167D8D]' : 'bg-[#071B2B] dark:bg-[#B9E4E8]'
                             }`}
                           />
                           <span>Coming Soon &bull; {mod.badge}</span>
                         </div>
 
-                        <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-snug">
+                        <h3 className="text-xl sm:text-2xl font-black text-[#071B2B] dark:text-[#EEEEEE] tracking-tight leading-snug">
                           {mod.title}
                         </h3>
 
-                        <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-4">
+                        <p className="text-xs sm:text-[13px] text-[#071B2B]/70 dark:text-[#EEEEEE]/75 leading-relaxed line-clamp-4">
                           {mod.description}
                         </p>
                       </div>
@@ -238,7 +238,7 @@ export default function ComingSoonSection() {
                             onClick={(e) => e.stopPropagation()}
                             className="inline-flex items-center gap-3 group/link"
                           >
-                            <span className="text-xs font-extrabold text-slate-900 dark:text-white group-hover/link:underline">
+                            <span className="text-xs font-extrabold text-[#071B2B] dark:text-[#EEEEEE] group-hover/link:underline">
                               Explore More
                             </span>
                             <span
@@ -259,9 +259,9 @@ export default function ComingSoonSection() {
                             e.stopPropagation();
                             setActiveFeature(mod);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 transition shadow-sm"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 hover:bg-white dark:bg-[#071B2B] dark:hover:bg-[#167D8D]/30 border border-[#167D8D]/25 text-[11px] font-bold text-[#071B2B] dark:text-[#B9E4E8] transition shadow-sm"
                         >
-                          <Bell className="w-3 h-3 text-amber-500" />
+                          <Bell className="w-3 h-3 text-[#167D8D] dark:text-[#B9E4E8]" />
                           <span>Notify Me</span>
                         </button>
                       </div>
@@ -276,12 +276,12 @@ export default function ComingSoonSection() {
                   /* ================= COMPACT PASTEL CARD ================= */
                   <div className="p-6 sm:p-8 flex flex-col justify-between min-h-[260px] sm:min-h-[290px] h-full relative z-10">
                     <div className="space-y-3">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/60 dark:bg-slate-950/60 border border-black/5 dark:border-white/10 text-[10px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/75 dark:bg-[#071B2B]/70 border border-[#167D8D]/25 text-[10px] font-black uppercase tracking-wider text-[#071B2B] dark:text-[#B9E4E8]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#167D8D] dark:bg-[#B9E4E8] animate-pulse" />
                         <span>Coming Soon</span>
                       </span>
 
-                      <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-snug max-w-[14ch]">
+                      <h3 className="text-xl sm:text-2xl font-black text-[#071B2B] dark:text-[#EEEEEE] tracking-tight leading-snug max-w-[14ch]">
                         {mod.title}
                       </h3>
                     </div>
@@ -290,7 +290,7 @@ export default function ComingSoonSection() {
                       <Link
                         href={mod.previewUrl || '/'}
                         onClick={(e) => e.stopPropagation()}
-                        className="text-xs font-extrabold text-slate-800 dark:text-slate-200 hover:underline"
+                        className="text-xs font-extrabold text-[#071B2B] dark:text-[#EEEEEE] hover:underline"
                       >
                         Explore More
                       </Link>
@@ -299,7 +299,7 @@ export default function ComingSoonSection() {
                         href={mod.previewUrl || '/'}
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`Explore ${mod.title}`}
-                        className="w-10 h-10 rounded-full bg-white/90 hover:bg-white dark:bg-slate-950/80 dark:hover:bg-slate-900 border border-black/5 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105"
+                        className="w-10 h-10 rounded-full bg-white/90 hover:bg-white dark:bg-[#071B2B]/85 dark:hover:bg-[#167D8D] border border-[#167D8D]/25 text-[#071B2B] dark:text-[#EEEEEE] flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105"
                       >
                         <ArrowUpRight className="w-4 h-4" />
                       </Link>
